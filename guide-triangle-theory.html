@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>拡張・3軸三角形モデル 図解ビジュアル解説ガイド（面積・体積・歪み度・変位ベクトル）</title>
+  <style id="tailwind-offline-css">/* Offline Tailwind CSS */
+/*! tailwindcss v4.3.0 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-amber-50:#fffbeb;--color-amber-200:#fee685;--color-amber-300:#ffd236;--color-amber-500:#f99c00;--color-amber-800:#953d00;--color-amber-900:#7b3306;--color-emerald-50:#ecfdf5;--color-emerald-200:#a4f4cf;--color-emerald-300:#5ee9b5;--color-emerald-400:#00d294;--color-emerald-500:#00bb7f;--color-emerald-600:#009767;--color-emerald-700:#007956;--color-emerald-800:#005f46;--color-emerald-900:#004e3b;--color-teal-50:#f0fdfa;--color-teal-200:#96f7e4;--color-teal-600:#009588;--color-teal-700:#00776e;--color-teal-900:#0b4f4a;--color-cyan-50:#ecfeff;--color-cyan-200:#a2f4fd;--color-cyan-700:#007492;--color-cyan-950:#053345;--color-blue-50:#eff6ff;--color-blue-200:#bedbff;--color-blue-300:#90c5ff;--color-blue-800:#193cb8;--color-indigo-50:#eef2ff;--color-indigo-200:#c7d2ff;--color-indigo-600:#4f39f6;--color-indigo-700:#432dd7;--color-indigo-800:#372aac;--color-indigo-900:#312c85;--color-purple-50:#faf5ff;--color-purple-200:#e9d5ff;--color-purple-300:#d9b3ff;--color-purple-800:#6e11b0;--color-pink-50:#fdf2f8;--color-pink-200:#fccee8;--color-pink-300:#fda5d5;--color-pink-800:#a2004c;--color-rose-50:#fff1f2;--color-rose-200:#ffccd3;--color-rose-300:#ffa2ae;--color-rose-700:#c20039;--color-rose-800:#a30037;--color-slate-50:#f8fafc;--color-slate-100:#f1f5f9;--color-slate-200:#e2e8f0;--color-slate-300:#cad5e2;--color-slate-500:#62748e;--color-slate-600:#45556c;--color-slate-700:#314158;--color-slate-800:#1d293d;--color-slate-900:#0f172b;--color-slate-950:#020618;--color-gray-200:#e5e7eb;--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--font-weight-normal:400;--font-weight-bold:700;--font-weight-black:900;--tracking-widest:.1em;--leading-snug:1.375;--leading-relaxed:1.625;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}@supports (color:lab(0% 0 0)){:root,:host{--color-amber-50:lab(98.6252% -.635922 8.42309);--color-amber-200:lab(91.7203% -.505269 49.9084);--color-amber-300:lab(86.4156% 6.13147 78.3961);--color-amber-500:lab(72.7183% 31.8672 97.9407);--color-amber-800:lab(37.8822% 37.1699 52.2718);--color-amber-900:lab(31.2288% 30.2627 40.0378);--color-emerald-50:lab(97.8462% -6.94966 1.85487);--color-emerald-200:lab(90.2247% -31.039 9.47084);--color-emerald-300:lab(83.9203% -48.7124 13.8849);--color-emerald-400:lab(75.0771% -60.7313 19.4147);--color-emerald-500:lab(66.9756% -58.27 19.5419);--color-emerald-600:lab(55.0481% -49.9246 15.93);--color-emerald-700:lab(44.4871% -41.0396 11.0361);--color-emerald-800:lab(35.3675% -33.1188 8.04002);--color-emerald-900:lab(28.8637% -26.9249 5.45986);--color-teal-50:lab(98.3189% -4.74921 -.111711);--color-teal-200:lab(90.7612% -33.1343 -.542295);--color-teal-600:lab(55.0223% -41.0774 -3.90277);--color-teal-700:lab(44.4134% -33.1436 -4.22149);--color-teal-900:lab(29.506% -21.4706 -3.59886);--color-cyan-50:lab(98.3304% -5.97432 -2.62108);--color-cyan-200:lab(91.0821% -24.0435 -12.8306);--color-cyan-700:lab(44.7267% -21.5987 -26.118);--color-cyan-950:lab(19.1528% -9.68757 -15.5267);--color-blue-50:lab(96.492% -1.14644 -5.11479);--color-blue-200:lab(86.15% -4.04379 -21.0797);--color-blue-300:lab(77.5052% -6.4629 -36.42);--color-blue-800:lab(30.2514% 27.7853 -70.2699);--color-indigo-50:lab(95.4818% .411302 -6.78529);--color-indigo-200:lab(84.4329% 3.18977 -23.9688);--color-indigo-600:lab(38.4009% 52.6132 -92.3857);--color-indigo-700:lab(32.4486% 49.2217 -84.6695);--color-indigo-800:lab(26.6645% 37.9804 -68.6402);--color-indigo-900:lab(23.3911% 24.6978 -50.4718);--color-purple-50:lab(97.1627% 2.99937 -4.13398);--color-purple-200:lab(87.8405% 13.4282 -18.7159);--color-purple-300:lab(78.3298% 26.2195 -34.9499);--color-purple-800:lab(30.6017% 56.7637 -64.4751);--color-pink-50:lab(96.4459% 4.53997 -1.49434);--color-pink-200:lab(87.4504% 19.6 -6.46662);--color-pink-300:lab(77.8308% 38.525 -10.5394);--color-pink-800:lab(34.9559% 60.2885 5.99639);--color-rose-50:lab(96.2369% 4.94155 1.28011);--color-rose-200:lab(86.806% 19.1909 4.07754);--color-rose-300:lab(76.6339% 38.3549 9.68835);--color-rose-700:lab(41.1651% 71.6251 30.3087);--color-rose-800:lab(34.6481% 60.802 20.1957);--color-slate-50:lab(98.1434% -.369519 -1.05966);--color-slate-100:lab(96.286% -.852436 -2.46847);--color-slate-200:lab(91.7353% -.998765 -4.76968);--color-slate-300:lab(84.7652% -1.94535 -7.93337);--color-slate-500:lab(48.0876% -2.03595 -16.5814);--color-slate-600:lab(35.5623% -1.74978 -15.4316);--color-slate-700:lab(26.9569% -1.47016 -15.6993);--color-slate-800:lab(16.132% -.318035 -14.6672);--color-slate-900:lab(7.78673% 1.82345 -15.0537);--color-slate-950:lab(1.76974% 1.32743 -9.28855);--color-gray-200:lab(91.6229% -.159115 -2.26791)}}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}*,:after,:before,::backdrop{border-color:var(--color-gray-200,currentColor)}::file-selector-button{border-color:var(--color-gray-200,currentColor)}button:not(:disabled),[role=button]:not(:disabled){cursor:pointer}}@layer components;@layer utilities{.sticky{position:sticky}.top-0{top:calc(var(--spacing) * 0)}.z-30{z-index:30}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mb-1{margin-bottom:calc(var(--spacing) * 1)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-2\.5{margin-bottom:calc(var(--spacing) * 2.5)}.flex{display:flex}.grid{display:grid}.h-5{height:calc(var(--spacing) * 5)}.h-6{height:calc(var(--spacing) * 6)}.h-8{height:calc(var(--spacing) * 8)}.h-auto{height:auto}.w-5{width:calc(var(--spacing) * 5)}.w-6{width:calc(var(--spacing) * 6)}.w-8{width:calc(var(--spacing) * 8)}.w-32{width:calc(var(--spacing) * 32)}.w-full{width:100%}.border-collapse{border-collapse:collapse}.transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-2\.5{gap:calc(var(--spacing) * 2.5)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-3\.5{gap:calc(var(--spacing) * 3.5)}.gap-4{gap:calc(var(--spacing) * 4)}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 1) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-1\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)))}:where(.divide-y>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(1px * var(--tw-divide-y-reverse));border-bottom-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-slate-200>:not(:last-child)){border-color:var(--color-slate-200)}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-full{border-radius:3.40282e38px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-b-2{border-bottom-style:var(--tw-border-style);border-bottom-width:2px}.border-amber-200{border-color:var(--color-amber-200)}.border-amber-300{border-color:var(--color-amber-300)}.border-blue-200{border-color:var(--color-blue-200)}.border-blue-300{border-color:var(--color-blue-300)}.border-cyan-200{border-color:var(--color-cyan-200)}.border-emerald-200{border-color:var(--color-emerald-200)}.border-emerald-300{border-color:var(--color-emerald-300)}.border-indigo-200{border-color:var(--color-indigo-200)}.border-pink-200{border-color:var(--color-pink-200)}.border-pink-300{border-color:var(--color-pink-300)}.border-purple-200{border-color:var(--color-purple-200)}.border-purple-300{border-color:var(--color-purple-300)}.border-rose-200{border-color:var(--color-rose-200)}.border-rose-300{border-color:var(--color-rose-300)}.border-slate-200{border-color:var(--color-slate-200)}.border-slate-300{border-color:var(--color-slate-300)}.border-slate-900{border-color:var(--color-slate-900)}.border-teal-200{border-color:var(--color-teal-200)}.bg-amber-50{background-color:var(--color-amber-50)}.bg-amber-50\/50{background-color:#fffbeb80}@supports (color:color-mix(in lab, red, red)){.bg-amber-50\/50{background-color:color-mix(in oklab, var(--color-amber-50) 50%, transparent)}}.bg-amber-50\/70{background-color:#fffbebb3}@supports (color:color-mix(in lab, red, red)){.bg-amber-50\/70{background-color:color-mix(in oklab, var(--color-amber-50) 70%, transparent)}}.bg-amber-500{background-color:var(--color-amber-500)}.bg-blue-50\/50{background-color:#eff6ff80}@supports (color:color-mix(in lab, red, red)){.bg-blue-50\/50{background-color:color-mix(in oklab, var(--color-blue-50) 50%, transparent)}}.bg-cyan-50{background-color:var(--color-cyan-50)}.bg-emerald-50{background-color:var(--color-emerald-50)}.bg-emerald-50\/50{background-color:#ecfdf580}@supports (color:color-mix(in lab, red, red)){.bg-emerald-50\/50{background-color:color-mix(in oklab, var(--color-emerald-50) 50%, transparent)}}.bg-emerald-50\/70{background-color:#ecfdf5b3}@supports (color:color-mix(in lab, red, red)){.bg-emerald-50\/70{background-color:color-mix(in oklab, var(--color-emerald-50) 70%, transparent)}}.bg-emerald-400{background-color:var(--color-emerald-400)}.bg-emerald-500{background-color:var(--color-emerald-500)}.bg-emerald-600{background-color:var(--color-emerald-600)}.bg-indigo-50{background-color:var(--color-indigo-50)}.bg-indigo-50\/50{background-color:#eef2ff80}@supports (color:color-mix(in lab, red, red)){.bg-indigo-50\/50{background-color:color-mix(in oklab, var(--color-indigo-50) 50%, transparent)}}.bg-indigo-600{background-color:var(--color-indigo-600)}.bg-pink-50\/50{background-color:#fdf2f880}@supports (color:color-mix(in lab, red, red)){.bg-pink-50\/50{background-color:color-mix(in oklab, var(--color-pink-50) 50%, transparent)}}.bg-purple-50\/50{background-color:#faf5ff80}@supports (color:color-mix(in lab, red, red)){.bg-purple-50\/50{background-color:color-mix(in oklab, var(--color-purple-50) 50%, transparent)}}.bg-rose-50{background-color:var(--color-rose-50)}.bg-rose-50\/50{background-color:#fff1f280}@supports (color:color-mix(in lab, red, red)){.bg-rose-50\/50{background-color:color-mix(in oklab, var(--color-rose-50) 50%, transparent)}}.bg-rose-50\/70{background-color:#fff1f2b3}@supports (color:color-mix(in lab, red, red)){.bg-rose-50\/70{background-color:color-mix(in oklab, var(--color-rose-50) 70%, transparent)}}.bg-slate-50{background-color:var(--color-slate-50)}.bg-slate-50\/70{background-color:#f8fafcb3}@supports (color:color-mix(in lab, red, red)){.bg-slate-50\/70{background-color:color-mix(in oklab, var(--color-slate-50) 70%, transparent)}}.bg-slate-100{background-color:var(--color-slate-100)}.bg-slate-800{background-color:var(--color-slate-800)}.bg-slate-900{background-color:var(--color-slate-900)}.bg-teal-50{background-color:var(--color-teal-50)}.bg-teal-600{background-color:var(--color-teal-600)}.bg-white{background-color:var(--color-white)}.bg-gradient-to-br{--tw-gradient-position:to bottom right in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.from-white{--tw-gradient-from:var(--color-white);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-amber-50\/30{--tw-gradient-to:#fffbeb4d}@supports (color:color-mix(in lab, red, red)){.to-amber-50\/30{--tw-gradient-to:color-mix(in oklab, var(--color-amber-50) 30%, transparent)}}.to-amber-50\/30{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-emerald-50\/30{--tw-gradient-to:#ecfdf54d}@supports (color:color-mix(in lab, red, red)){.to-emerald-50\/30{--tw-gradient-to:color-mix(in oklab, var(--color-emerald-50) 30%, transparent)}}.to-emerald-50\/30{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-indigo-50\/30{--tw-gradient-to:#eef2ff4d}@supports (color:color-mix(in lab, red, red)){.to-indigo-50\/30{--tw-gradient-to:color-mix(in oklab, var(--color-indigo-50) 30%, transparent)}}.to-indigo-50\/30{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-teal-50\/30{--tw-gradient-to:#f0fdfa4d}@supports (color:color-mix(in lab, red, red)){.to-teal-50\/30{--tw-gradient-to:color-mix(in oklab, var(--color-teal-50) 30%, transparent)}}.to-teal-50\/30{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.p-2{padding:calc(var(--spacing) * 2)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-3\.5{padding:calc(var(--spacing) * 3.5)}.p-4{padding:calc(var(--spacing) * 4)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:calc(var(--spacing) * 1)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-3{padding-block:calc(var(--spacing) * 3)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pb-3{padding-bottom:calc(var(--spacing) * 3)}.pb-12{padding-bottom:calc(var(--spacing) * 12)}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:var(--font-mono)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.leading-snug{--tw-leading:var(--leading-snug);line-height:var(--leading-snug)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.text-amber-800{color:var(--color-amber-800)}.text-amber-900{color:var(--color-amber-900)}.text-blue-800{color:var(--color-blue-800)}.text-cyan-700{color:var(--color-cyan-700)}.text-cyan-950{color:var(--color-cyan-950)}.text-emerald-700{color:var(--color-emerald-700)}.text-emerald-800{color:var(--color-emerald-800)}.text-emerald-900{color:var(--color-emerald-900)}.text-indigo-700{color:var(--color-indigo-700)}.text-indigo-800{color:var(--color-indigo-800)}.text-indigo-900{color:var(--color-indigo-900)}.text-pink-800{color:var(--color-pink-800)}.text-purple-800{color:var(--color-purple-800)}.text-rose-700{color:var(--color-rose-700)}.text-rose-800{color:var(--color-rose-800)}.text-slate-300{color:var(--color-slate-300)}.text-slate-500{color:var(--color-slate-500)}.text-slate-600{color:var(--color-slate-600)}.text-slate-700{color:var(--color-slate-700)}.text-slate-800{color:var(--color-slate-800)}.text-slate-900{color:var(--color-slate-900)}.text-slate-950{color:var(--color-slate-950)}.text-teal-700{color:var(--color-teal-700)}.text-teal-900{color:var(--color-teal-900)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}.shadow-md{--tw-shadow:0 4px 6px -1px var(--tw-shadow-color,#0000001a), 0 2px 4px -2px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (hover:hover){.hover\:bg-emerald-400:hover{background-color:var(--color-emerald-400)}}@media (min-width:48rem){.md\:col-span-5{grid-column:span 5/span 5}}@media (min-width:48rem){.md\:col-span-7{grid-column:span 7/span 7}}@media (min-width:48rem){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:48rem){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:48rem){.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}@media (min-width:64rem){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+</style>
+  <style>
+    body {
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', -apple-system, BlinkMacSystemFont, 'Yu Gothic', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .sheet {
+      background: white;
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 34px 40px 26px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sheet-footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+    }
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      .sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 10px 14px !important;
+        max-width: 100% !important;
+        page-break-after: always;
+      }
+      .sheet:last-of-type { page-break-after: auto; }
+    }
+  </style>
+
+    <!-- iPad / PWA Offline Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="3軸三角形 理論・実践図解" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+</head>
+<body class="pb-12">
+
+<style id="ipad-guide-backbar-style">
+  #ipadGuideNavBar {
+    position: sticky;
+    top: 0;
+    z-index: 9600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  #ipadGuideNavBar .gnav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #ipadGuideNavBar a, #ipadGuideNavBar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    touch-action: manipulation;
+  }
+  #ipadGuideNavBar .gnav-back { background: #10b981; color: #052e16; }
+  #ipadGuideNavBar .gnav-home { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); }
+  @media print { #ipadGuideNavBar { display: none !important; } }
+</style>
+<nav id="ipadGuideNavBar" class="no-print" aria-label="ガイドナビゲーション">
+  <div class="gnav-group">
+    <a class="gnav-back" href="./triangle-school.html" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">← 学校版アプリへ戻る</a>
+    <a class="gnav-home" href="./index.html">🏠 アプリ一覧</a>
+  </div>
+</nav>
+
+
+  <!-- Top Utility Bar -->
+  <div class="no-print sticky top-0 z-30 bg-slate-900 text-white px-6 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-lg bg-emerald-400 text-slate-900 font-black flex items-center justify-center">図</span>
+      <div>
+        <div class="font-bold text-sm">拡張・3軸三角形モデル 図解ビジュアル解説ガイド</div>
+        <div class="text-[11px] text-slate-300">面積（3つの掛け算）・部屋の隅90°と体積モデル・歪み度・変位ベクトル・場面別揺らぎ（全5シート／A4印刷対応）</div>
+      </div>
+    </div>
+    <button onclick="window.print()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+      🖨️ PDF保存 / A4印刷する
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SHEET 1: 面積（3つの掛け算エネルギー）と 歪み度（変化の兆し）
+       ========================================================= -->
+  <section class="sheet">
+    <div class="space-y-5">
+      <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black tracking-widest uppercase text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">VISUAL GUIDE 1 / 5</span>
+          <h1 class="text-2xl font-black text-slate-900 mt-1.5">三角形の「面積（3つの掛け算）」と「歪み度」の意味</h1>
+          <p class="text-xs text-slate-600 mt-0.5">学級の活力は「足し算」ではなく3つの力の「掛け算（相乗効果）」で生まれる</p>
+        </div>
+        <div class="text-right text-[11px] text-slate-500 font-bold">
+          拡張・3軸三角形モデル<br>桜美林大学　石黒康夫
+        </div>
+      </div>
+
+      <!-- Diagram 1A: 3 Sub-triangles Breakdown + Sum=15 Comparison -->
+      <div class="border border-slate-200 rounded-2xl p-4 bg-gradient-to-br from-white to-emerald-50/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">1</span>
+            面積 ＝ 中心角120°の「3つの小三角形（掛け算エリア）」の総和
+          </h2>
+          <span class="text-[11px] font-mono bg-white border border-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg font-bold">
+            面積率 S = (受×開 + 開×規 + 規×受) ÷ 243 × 100%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Left SVG: 3 Sub-Triangles Decomposition -->
+          <div class="md:col-span-5">
+            <svg viewBox="0 0 340 250" class="w-full h-auto">
+              <!-- Center(170, 140), R=88 -->
+              <!-- Top(170, 52), BL(93.8, 184), BR(246.2, 184) -->
+              <!-- Bottom Sub-triangle: 受容×開示 (Pink-Orange) -->
+              <polygon points="170,140 93.8,184 246.2,184" fill="rgba(244,63,94,0.20)" stroke="#e11d48" stroke-width="1.8"/>
+              <!-- Left Sub-triangle: 開示×規律 (Amber-Cyan) -->
+              <polygon points="170,140 170,52 93.8,184" fill="rgba(245,158,11,0.20)" stroke="#d97706" stroke-width="1.8"/>
+              <!-- Right Sub-triangle: 規律×受容 (Emerald) -->
+              <polygon points="170,140 246.2,184 170,52" fill="rgba(16,185,129,0.20)" stroke="#059669" stroke-width="1.8"/>
+
+              <!-- Center 120° Arcs -->
+              <circle cx="170" cy="140" r="14" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <text x="170" y="143" text-anchor="middle" font-size="8.5" font-weight="900" fill="#334155">120°</text>
+
+              <!-- Sub-triangle Labels -->
+              <text x="170" y="172" text-anchor="middle" font-size="10.5" font-weight="900" fill="#9f1239">受容 × 開示</text>
+              <text x="170" y="182" text-anchor="middle" font-size="8.5" font-weight="700" fill="#be123c">安心基地の厚み</text>
+
+              <text x="135" y="122" text-anchor="middle" font-size="10" font-weight="900" fill="#9a3412">開示 × 規律</text>
+              <text x="135" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">共創・挑戦</text>
+
+              <text x="206" y="122" text-anchor="middle" font-size="10" font-weight="900" fill="#065f46">規律 × 受容</text>
+              <text x="206" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">温かい相互統制</text>
+
+              <!-- Vertex Labels -->
+              <text x="170" y="39" text-anchor="middle" font-size="11" font-weight="900" fill="#065f46">規律性 (R)</text>
+              <text x="64" y="202" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">自己開示性 (D)</text>
+              <text x="276" y="202" text-anchor="middle" font-size="11" font-weight="900" fill="#9f1239">他者受容性 (A)</text>
+
+              <!-- Caption -->
+              <rect x="28" y="216" width="284" height="24" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="170" y="232" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">3つの掛け算が響き合うほど「正の強化の循環」が広がる</text>
+            </svg>
+          </div>
+
+          <!-- Right SVG: Sum 15 Comparison -->
+          <div class="md:col-span-7 space-y-2.5">
+            <svg viewBox="0 0 510 182" class="w-full h-auto">
+              <!-- Box 1: 9-3-3 -->
+              <g transform="translate(4, 4)">
+                <rect width="154" height="172" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                <text x="77" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#2563eb">管理・萎縮 (合計15)</text>
+                <text x="77" y="31" text-anchor="middle" font-size="9.5" fill="#64748b">規9 / 受3 / 開3</text>
+                <polygon points="77,52 36,123 118,123" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+                <polygon points="77,52 63,107 91,107" fill="rgba(59,130,246,0.32)" stroke="#2563eb" stroke-width="2.2"/>
+                <rect x="18" y="138" width="118" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="77" y="153" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1d4ed8">面積率 25.9%</text>
+              </g>
+              <text x="168" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="#94a3b8">&lt;</text>
+
+              <!-- Box 2: 5-5-5 -->
+              <g transform="translate(178, 4)">
+                <rect width="154" height="172" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+                <text x="77" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#059669">バランス型 (同じ15!)</text>
+                <text x="77" y="31" text-anchor="middle" font-size="9.5" fill="#64748b">規5 / 受5 / 開5</text>
+                <polygon points="77,52 36,123 118,123" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+                <polygon points="77,73 54,113 100,113" fill="rgba(16,185,129,0.35)" stroke="#059669" stroke-width="2.2"/>
+                <rect x="16" y="138" width="122" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+                <text x="77" y="153" text-anchor="middle" font-size="10.5" font-weight="900" fill="#047857">面積率 30.9% (+5%)</text>
+              </g>
+              <text x="342" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="#94a3b8">&lt;&lt;</text>
+
+              <!-- Box 3: 8-8-8 -->
+              <g transform="translate(352, 4)">
+                <rect width="154" height="172" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <text x="77" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#047857">類型1：自律的安心</text>
+                <text x="77" y="31" text-anchor="middle" font-size="9.5" fill="#065f46">規8 / 受8 / 開8</text>
+                <polygon points="77,52 36,123 118,123" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+                <polygon points="77,57 41,120 113,120" fill="rgba(16,185,129,0.45)" stroke="#047857" stroke-width="2.6"/>
+                <rect x="18" y="138" width="118" height="22" rx="6" fill="#059669"/>
+                <text x="77" y="153" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">面積率 79.0%</text>
+              </g>
+            </svg>
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div class="bg-rose-50/70 border border-rose-200 rounded-lg p-2">
+                <div class="font-black text-rose-800">① 受容×開示 (AD)</div>
+                <div class="text-slate-700 leading-snug mt-0.5">本物の心理的安全性。信頼が往復する安心基地。</div>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-lg p-2">
+                <div class="font-black text-amber-800">② 開示×規律 (DR)</div>
+                <div class="text-slate-700 leading-snug mt-0.5">意見表出と自律が噛み合う共創・挑戦の推進力。</div>
+              </div>
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2">
+                <div class="font-black text-emerald-800">③ 規律×受容 (RA)</div>
+                <div class="text-slate-700 leading-snug mt-0.5">恐怖ではなく優しさの声かけで保つ相互統制。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram 1B: DISTORTION (Sign of Change & Growth Spiral) -->
+      <div class="border border-slate-200 rounded-2xl p-4 bg-gradient-to-br from-white to-amber-50/30">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-500 text-white text-xs flex items-center justify-center">2</span>
+            「歪み度」はなぜ「変化の兆し」なのか？ ― 均衡 → 歪み（解凍） → 拡大 → 再均衡の螺旋
+          </h2>
+          <span class="text-[11px] font-mono bg-white border border-amber-200 text-amber-800 px-2.5 py-1 rounded-lg font-bold">
+            歪み度 Δ = 最大軸 − 最小軸 (0〜6)
+          </span>
+        </div>
+
+        <svg viewBox="0 0 920 198" class="w-full h-auto">
+          <defs>
+            <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b" />
+            </marker>
+            <marker id="arrowEmerald" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <!-- Step 1: Type 6 -->
+          <g transform="translate(5, 6)">
+            <rect width="195" height="184" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+            <text x="97" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#be123c">STEP 1：類型6（無関心・孤立）</text>
+            <text x="97" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e11d48">低位均衡（凍結状態）</text>
+            <polygon points="97,52 61,115 133,115" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+            <polygon points="97,78 83,102 111,102" fill="rgba(225,29,72,0.35)" stroke="#e11d48" stroke-width="2"/>
+            <text x="97" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">面積：極小(15%) ／ 歪み：0</text>
+            <text x="97" y="155" text-anchor="middle" font-size="9.5" fill="#475569">歪みは小さいがエネルギー枯渇。</text>
+            <text x="97" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">まず安全確保で「受容」を動かす！</text>
+          </g>
+
+          <path d="M204,98 L236,98" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)"/>
+          <text x="220" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#d97706">解凍</text>
+
+          <!-- Step 2: Type 4 -->
+          <g transform="translate(242, 6)">
+            <rect width="195" height="184" rx="12" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+            <text x="97" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#be185d">STEP 2：類型4（受容先行）</text>
+            <text x="97" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#db2777">右下に歪む（変化の兆し！）</text>
+            <polygon points="97,52 61,115 133,115" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+            <polygon points="97,75 81,103 125,110" fill="rgba(219,39,119,0.35)" stroke="#db2777" stroke-width="2"/>
+            <text x="97" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">面積：29%↑ ／ 歪み：3↑</text>
+            <text x="97" y="155" text-anchor="middle" font-size="9.5" fill="#475569">「聴き合う安心感」が先に芽生えた</text>
+            <text x="97" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be185d">ポジティブな非平衡（成長痛）</text>
+          </g>
+
+          <path d="M441,98 L473,98" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)"/>
+          <text x="457" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#d97706">表出</text>
+
+          <!-- Step 3: Type 2 -->
+          <g transform="translate(479, 6)">
+            <rect width="195" height="184" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="97" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309">STEP 3：類型2（なれ合い）</text>
+            <text x="97" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706">安心の床(A×D)が拡大（通過点）</text>
+            <polygon points="97,52 61,115 133,115" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+            <polygon points="97,75 65,112 129,112" fill="rgba(245,158,11,0.35)" stroke="#d97706" stroke-width="2"/>
+            <text x="97" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">面積：53%↑ ／ 歪み：4↑</text>
+            <text x="97" y="155" text-anchor="middle" font-size="9.5" fill="#475569">仲の良さが爆発！ここで怒鳴らず</text>
+            <text x="97" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">A/N分析で規律の柱を引き上げる</text>
+          </g>
+
+          <path d="M678,98 L710,98" stroke="#059669" stroke-width="3" marker-end="url(#arrowEmerald)"/>
+          <text x="694" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#047857">統合</text>
+
+          <!-- Step 4: Type 1 -->
+          <g transform="translate(716, 6)">
+            <rect width="198" height="184" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+            <text x="99" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#047857">STEP 4：類型1（自律的安心）</text>
+            <text x="99" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">高位均衡（ラーニング・ゾーン）</text>
+            <polygon points="99,52 63,115 135,115" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+            <polygon points="99,57 67,112 131,112" fill="rgba(16,185,129,0.45)" stroke="#059669" stroke-width="2.5"/>
+            <text x="99" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">面積：79%↑ ／ 歪み：0↓</text>
+            <text x="99" y="155" text-anchor="middle" font-size="9.5" fill="#065f46">大きな面積のまま歪みが解消！</text>
+            <text x="99" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">権限委譲と共創のステージへ</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>拡張・3軸三角形モデル 図解ビジュアル解説ガイド (1/5)</span>
+      <span>桜美林大学　石黒康夫</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       SHEET 2 (NEW!): 3次元直交（90°）と2次元等角投影（120°）・体積モデル
+       ========================================================= -->
+  <section class="sheet">
+    <div class="space-y-4">
+      <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black tracking-widest uppercase text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">VISUAL GUIDE 2 / 5</span>
+          <h1 class="text-2xl font-black text-slate-900 mt-1.5">「部屋の隅（90°立体）」と「体積モデル（学びの器）」</h1>
+          <p class="text-xs text-slate-600 mt-0.5">数学が苦手でも直感でわかる！ なぜ紙の上では120°になるのか？ そして「安心の床 × 規律の柱」が器を広げる仕組み</p>
+        </div>
+        <div class="text-right text-[11px] font-mono font-bold bg-teal-50 text-teal-900 px-3 py-1 rounded-lg border border-teal-200">
+          体積率 V = (A × D × R) ÷ 729 × 100%
+        </div>
+      </div>
+
+      <!-- Diagram 2A: Room Corner (90° 3D) -> Isometric Projection -> Flat Paper (120° 2D) -->
+      <div class="border border-slate-200 rounded-2xl p-4 bg-gradient-to-br from-white to-teal-50/30">
+        <h2 class="text-sm font-black text-slate-900 mb-2 flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs flex items-center justify-center">1</span>
+          同じ学級を見る角度の違い：「部屋の隅（3次元 90°）」を斜め正面から写すと「紙の上では 120°」になる
+        </h2>
+
+        <svg viewBox="0 0 920 220" class="w-full h-auto">
+          <defs>
+            <marker id="arrTeal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,1 L8,4.5 L0,8 Z" fill="#0d9488"/>
+            </marker>
+            <marker id="arrReg3d" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#059669"/>
+            </marker>
+            <marker id="arrAcc3d" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#e11d48"/>
+            </marker>
+            <marker id="arrDis3d" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#ea580c"/>
+            </marker>
+          </defs>
+
+          <!-- Left Panel: 3D Room Corner (90° orthogonal) -->
+          <g transform="translate(10, 6)">
+            <rect width="340" height="206" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="170" y="21" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">理論の本質：部屋の隅（互いに 90° で直交）</text>
+
+            <!-- Room Walls & Floor (Isometric room corner) -->
+            <!-- Center corner O = (170, 134) -->
+            <!-- Left Wall -->
+            <polygon points="170,134 170,44 92,89 92,179" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <!-- Right Wall -->
+            <polygon points="170,134 170,44 248,89 248,179" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+            <!-- Floor (Warm safety floor) -->
+            <polygon points="170,134 92,179 170,200 248,179" fill="#fff1f2" fill-opacity="0.7" stroke="#fecdd3" stroke-width="1"/>
+
+            <!-- Right-angle 90° symbols -->
+            <polyline points="170,120 182,127 182,141" fill="none" stroke="#64748b" stroke-width="1.2"/>
+            <polyline points="170,120 158,127 158,141" fill="none" stroke="#64748b" stroke-width="1.2"/>
+            <polyline points="159,140 170,147 181,140" fill="none" stroke="#e11d48" stroke-width="1.2"/>
+
+            <!-- 3 Orthogonal Axes -->
+            <line x1="170" y1="134" x2="170" y2="48" stroke="#059669" stroke-width="3" marker-end="url(#arrReg3d)"/>
+            <line x1="170" y1="134" x2="97" y2="176" stroke="#ea580c" stroke-width="3" marker-end="url(#arrDis3d)"/>
+            <line x1="170" y1="134" x2="243" y2="176" stroke="#e11d48" stroke-width="3" marker-end="url(#arrAcc3d)"/>
+
+            <!-- 90° labels -->
+            <text x="190" y="131" font-size="9" font-weight="800" fill="#475569">90°</text>
+            <text x="148" y="131" text-anchor="end" font-size="9" font-weight="800" fill="#475569">90°</text>
+            <text x="170" y="160" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">90°</text>
+
+            <!-- Axis Titles -->
+            <text x="170" y="38" text-anchor="middle" font-size="10.5" font-weight="900" fill="#065f46">壁の柱：規律性 (R)</text>
+            <text x="54" y="182" text-anchor="middle" font-size="10" font-weight="900" fill="#9a3412">床の左：開示(D)</text>
+            <text x="286" y="182" text-anchor="middle" font-size="10" font-weight="900" fill="#9f1239">床の右：受容(A)</text>
+            <text x="170" y="196" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9f1239">3つは独立した別々の力！</text>
+          </g>
+
+          <!-- Center Transition: Minimalist Hand-drawn Stick Figure observing from isometric angle -->
+          <g transform="translate(362, 32)">
+            <rect width="196" height="154" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+            <!-- Minimalist hand-drawn stick figure (spiky hair) looking through lens -->
+            <g transform="translate(98, 42)" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Head -->
+              <circle cx="0" cy="0" r="11" fill="#ffffff"/>
+              <!-- Short spiky hair -->
+              <path d="M-8,-8 L-10,-15 L-4,-11 L0,-17 L4,-11 L10,-15 L8,-8"/>
+              <!-- Friendly eyes & smile -->
+              <circle cx="-3.5" cy="-1" r="1" fill="#1e293b"/>
+              <circle cx="3.5" cy="-1" r="1" fill="#1e293b"/>
+              <path d="M-3,4 Q0,7 3,4" stroke-width="1.4"/>
+              <!-- Body & pointing arm -->
+              <line x1="0" y1="11" x2="0" y2="34"/>
+              <path d="M0,18 L-14,26 M0,18 L18,14"/>
+              <path d="M0,34 L-9,48 M0,34 L9,48"/>
+            </g>
+            <text x="98" y="109" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f766e">3本が同じ長さに見える</text>
+            <text x="98" y="123" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f766e">斜め正面から写す（等角投影）</text>
+            <path d="M36,138 L156,138" stroke="#0d9488" stroke-width="3" marker-end="url(#arrTeal)"/>
+          </g>
+
+          <!-- Right Panel: 2D Paper Projection (120° equilateral) -->
+          <g transform="translate(570, 6)">
+            <rect width="340" height="206" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+            <text x="170" y="21" text-anchor="middle" font-size="11.5" font-weight="900" fill="#047857">現場の地図：紙の上では 120° ずつに開く</text>
+
+            <!-- Center(170, 128), R=68 -->
+            <polygon points="170,60 111,162 229,162" fill="rgba(16,185,129,0.12)" stroke="#059669" stroke-width="2"/>
+            <line x1="170" y1="128" x2="170" y2="60" stroke="#059669" stroke-width="2.4"/>
+            <line x1="170" y1="128" x2="111" y2="162" stroke="#ea580c" stroke-width="2.4"/>
+            <line x1="170" y1="128" x2="229" y2="162" stroke="#e11d48" stroke-width="2.4"/>
+
+            <!-- 120° Angle Badges -->
+            <text x="193" y="114" font-size="9" font-weight="900" fill="#047857">120°</text>
+            <text x="147" y="114" text-anchor="end" font-size="9" font-weight="900" fill="#c2410c">120°</text>
+            <text x="170" y="153" text-anchor="middle" font-size="9" font-weight="900" fill="#be123c">120°</text>
+
+            <text x="170" y="49" text-anchor="middle" font-size="10.5" font-weight="900" fill="#065f46">規律性 (90°)</text>
+            <text x="72" y="176" text-anchor="middle" font-size="10" font-weight="900" fill="#9a3412">自己開示 (210°)</text>
+            <text x="268" y="176" text-anchor="middle" font-size="10" font-weight="900" fill="#9f1239">他者受容 (330°)</text>
+
+            <text x="170" y="196" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">3軸を公平に見比べ、歪みを一目で発見できる！</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Diagram 2B: Volume Model (Camp Tent / Learning Vessel) + Leverage Proof -->
+      <div class="border border-slate-200 rounded-2xl p-4 bg-gradient-to-br from-white to-indigo-50/30">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-sm font-black text-slate-900 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">2</span>
+            体積モデル（A × D × R）＝「安心の床」×「規律の柱」がつくる『学びの器（テント）』の大きさ
+          </h2>
+          <span class="text-[11px] font-bold text-indigo-800 bg-white border border-indigo-200 px-2.5 py-0.5 rounded-full">
+            一番低い軸（ボトルネック）を＋3点伸ばすと、器は一気に2倍へ！
+          </span>
+        </div>
+
+        <svg viewBox="0 0 920 228" class="w-full h-auto">
+          <defs>
+            <marker id="arrIndigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,1 L8,4.5 L0,8 Z" fill="#4f46e5"/>
+            </marker>
+          </defs>
+
+          <!-- Tent 1: Type 3 (3 / 3 / 9) -> Narrow Floor, Tall Pole -->
+          <g transform="translate(8, 6)">
+            <rect width="268" height="214" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="134" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#1d4ed8">類型3：管理・萎縮 (3 / 3 / 9)</text>
+            <text x="134" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">柱は高いが「床」が狭い針テント</text>
+
+            <!-- Tetrahedron: Origin(134, 134), Top(134, 52), BL(108, 149), BR(160, 149) -->
+            <polygon points="134,134 108,149 160,149" fill="#fda4af" fill-opacity="0.55" stroke="#e11d48" stroke-width="1.2"/>
+            <polygon points="134,52 108,149 160,149" fill="rgba(59,130,246,0.22)" stroke="#2563eb" stroke-width="2"/>
+            <line x1="134" y1="134" x2="134" y2="52" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="3,2"/>
+
+            <!-- Cramped stick figure inside -->
+            <g transform="translate(134, 128)" stroke="#334155" stroke-width="1.6" fill="none">
+              <circle cx="0" cy="-8" r="4.5" fill="#fff"/>
+              <line x1="0" y1="-3" x2="0" y2="8"/>
+              <path d="M-5,2 L0,-1 L5,2 M-4,14 L0,8 L4,14"/>
+            </g>
+
+            <rect x="24" y="162" width="220" height="40" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+            <text x="134" y="178" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1d4ed8">合計15点 ／ 体積率 11.1%</text>
+            <text x="134" y="194" text-anchor="middle" font-size="9.5" fill="#475569">狭すぎて身動きが取れず萎縮する器</text>
+          </g>
+
+          <!-- Tent 2: Type 2 (6 / 6 / 3) -> Wide Floor, Low Pole -->
+          <g transform="translate(292, 6)">
+            <rect width="268" height="214" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="134" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309">類型2：なれ合い (6 / 6 / 3)</text>
+            <text x="134" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">「安心の床」は広いが柱が低いテント</text>
+
+            <!-- Tetrahedron: Origin(134, 126), Top(134, 96), BL(68, 154), BR(200, 154) -->
+            <polygon points="134,126 68,154 200,154" fill="#fda4af" fill-opacity="0.55" stroke="#e11d48" stroke-width="1.4"/>
+            <polygon points="134,96 68,154 200,154" fill="rgba(245,158,11,0.24)" stroke="#d97706" stroke-width="2"/>
+            <line x1="134" y1="126" x2="134" y2="96" stroke="#b45309" stroke-width="2.4" stroke-dasharray="3,2"/>
+
+            <!-- Two crouching stick figures (one ponytail, one spiky) -->
+            <g transform="translate(112, 136)" stroke="#334155" stroke-width="1.6" fill="none">
+              <circle cx="0" cy="-7" r="4.5" fill="#fff"/>
+              <path d="M-3,-11 L0,-14 L3,-11" stroke-width="1.2"/>
+              <line x1="0" y1="-2" x2="0" y2="7"/>
+              <path d="M-6,1 L6,1 M-4,12 L0,7 L4,12"/>
+            </g>
+            <g transform="translate(156, 136)" stroke="#334155" stroke-width="1.6" fill="none">
+              <circle cx="0" cy="-7" r="4.5" fill="#fff"/>
+              <path d="M4,-9 Q9,-11 10,-5" stroke-width="1.3"/>
+              <line x1="0" y1="-2" x2="0" y2="7"/>
+              <path d="M-6,1 L6,1 M-4,12 L0,7 L4,12"/>
+            </g>
+
+            <rect x="24" y="162" width="220" height="40" rx="8" fill="#ffffff" stroke="#fde68a"/>
+            <text x="134" y="178" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b45309">合計15点 ／ 体積率 14.8%</text>
+            <text x="134" y="194" text-anchor="middle" font-size="9.5" fill="#475569">床の広さ（面積29.6%）という宝がある！</text>
+          </g>
+
+          <!-- Big Leverage Arrow -->
+          <g transform="translate(566, 62)">
+            <path d="M4,46 L60,46" stroke="#4f46e5" stroke-width="4" marker-end="url(#arrIndigo)"/>
+            <rect x="0" y="6" width="66" height="32" rx="8" fill="#4f46e5"/>
+            <text x="33" y="20" text-anchor="middle" font-size="9" font-weight="900" fill="#ffffff">規律の柱を</text>
+            <text x="33" y="33" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">＋3点だけ!</text>
+            <text x="33" y="68" text-anchor="middle" font-size="9.5" font-weight="900" fill="#4f46e5">器が 2.0倍!</text>
+          </g>
+
+          <!-- Tent 3: Balanced Expansion (6 / 6 / 6) -> Spacious Tent! -->
+          <g transform="translate(640, 6)">
+            <rect width="272" height="214" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+            <text x="136" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#047857">柱を引き上げ (6 / 6 / 6)</text>
+            <text x="136" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">広い床 × 高い柱 ＝ 大きな学びの器！</text>
+
+            <!-- Tetrahedron: Origin(136, 126), Top(136, 52), BL(70, 154), BR(202, 154) -->
+            <polygon points="136,126 70,154 202,154" fill="#fda4af" fill-opacity="0.55" stroke="#e11d48" stroke-width="1.4"/>
+            <polygon points="136,52 70,154 202,154" fill="rgba(16,185,129,0.28)" stroke="#059669" stroke-width="2.4"/>
+            <line x1="136" y1="126" x2="136" y2="52" stroke="#047857" stroke-width="2.6" stroke-dasharray="3,2"/>
+
+            <!-- Two happy standing stick figures with arms up -->
+            <g transform="translate(114, 125)" stroke="#065f46" stroke-width="1.8" fill="none">
+              <circle cx="0" cy="-10" r="5" fill="#fff"/>
+              <path d="M-4,-15 L0,-19 L4,-15" stroke-width="1.3"/>
+              <line x1="0" y1="-5" x2="0" y2="9"/>
+              <path d="M-8,-6 L0,-1 L8,-6 M-5,18 L0,9 L5,18"/>
+            </g>
+            <g transform="translate(158, 125)" stroke="#065f46" stroke-width="1.8" fill="none">
+              <circle cx="0" cy="-10" r="5" fill="#fff"/>
+              <path d="M5,-12 Q11,-14 12,-7" stroke-width="1.4"/>
+              <line x1="0" y1="-5" x2="0" y2="9"/>
+              <path d="M-8,-6 L0,-1 L8,-6 M-5,18 L0,9 L5,18"/>
+            </g>
+
+            <rect x="20" y="162" width="232" height="40" rx="8" fill="#059669"/>
+            <text x="136" y="178" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">合計18点 ／ 体積率 29.6% (2倍!)</text>
+            <text x="136" y="194" text-anchor="middle" font-size="9.5" fill="#d1fae5">伸び伸びと試行錯誤・共創できる空間へ</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Practical Usage Comparison: Area vs Volume -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
+          <div class="font-black text-emerald-900 mb-1">🟢 「面積（2次元）」の役割 ＝ 今すでにある『ある（A）』の発見</div>
+          <p class="text-slate-700 leading-relaxed">
+            たとえ1軸が低くても、他の2軸で育っている良さ（ガソリンの量）を温かく拾い上げます。「なれ合いだけど面積は大きい＝素晴らしい安心基地がある！」と希望を見つける視点です。
+          </p>
+        </div>
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5">
+          <div class="font-black text-indigo-900 mb-1">🔷 「体積（3次元）」の役割 ＝ 最優先ボトルネックの特定</div>
+          <p class="text-slate-700 leading-relaxed">
+            1軸でも低いと器の容量が大きく縮むため、「今どこを引き上げれば学級が最も劇的に伸びるか」を鋭く示します。<strong>面積で希望を認め、体積で次の一手を絞る</strong>のが最強の使い分けです。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>拡張・3軸三角形モデル 図解ビジュアル解説ガイド (2/5)</span>
+      <span>桜美林大学　石黒康夫</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       SHEET 3: 学級類型の変位ベクトル（4象限マップ）
+       ========================================================= -->
+  <section class="sheet">
+    <div class="space-y-5">
+      <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black tracking-widest uppercase text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">VISUAL GUIDE 3 / 5</span>
+          <h1 class="text-2xl font-black text-slate-900 mt-1.5">「学級類型の変位ベクトル」で変化の正体を見極める</h1>
+          <p class="text-xs text-slate-600 mt-0.5">2時点の比較（面積変化 ΔS × 歪み度変化 ΔD）から、今の変化が「成長痛」なのか「危険信号」なのかを科学的に識別する</p>
+        </div>
+        <div class="text-right text-xs font-mono font-bold bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+          変位ベクトル V = (ΔS, ΔD)
+        </div>
+      </div>
+
+      <!-- Main 4-Quadrant Vector Map SVG -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+        <svg viewBox="0 0 880 480" class="w-full h-auto">
+          <defs>
+            <marker id="vGreen" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#059669"/></marker>
+            <marker id="vAmber" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/></marker>
+            <marker id="vRose" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/></marker>
+            <marker id="vSlate" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#475569"/></marker>
+          </defs>
+
+          <rect x="55" y="42" width="385" height="198" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <rect x="440" y="42" width="385" height="198" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+          <rect x="55" y="240" width="385" height="198" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="440" y="240" width="385" height="198" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+
+          <line x1="40" y1="240" x2="840" y2="240" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="440" y1="28" x2="440" y2="452" stroke="#0f172a" stroke-width="2.5"/>
+
+          <rect x="330" y="4" width="220" height="25" rx="12.5" fill="#0f172a"/>
+          <text x="440" y="20" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">▲ 歪み度 増大 (ΔD ＞ 0)</text>
+
+          <rect x="330" y="452" width="220" height="25" rx="12.5" fill="#0f172a"/>
+          <text x="440" y="468" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">▼ 歪み度 減少 (ΔD ＜ 0)</text>
+
+          <rect x="58" y="227" width="142" height="25" rx="12.5" fill="#e11d48"/>
+          <text x="129" y="243" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">◀ 面積 縮小 (ΔS ＜ 0)</text>
+
+          <rect x="680" y="227" width="142" height="25" rx="12.5" fill="#059669"/>
+          <text x="751" y="243" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">面積 拡大 (ΔS ＞ 0) ▶</text>
+
+          <circle cx="440" cy="240" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+
+          <!-- ② 躍動・萌芽 -->
+          <line x1="440" y1="240" x2="545" y2="152" stroke="#d97706" stroke-width="5" marker-end="url(#vAmber)"/>
+          <g transform="translate(555, 58)">
+            <rect width="255" height="146" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect width="255" height="30" rx="10" fill="#f59e0b"/>
+            <text x="12" y="20" font-size="12.5" font-weight="900" fill="#ffffff">② 躍動・萌芽ベクトル（解凍）</text>
+            <text x="12" y="49" font-size="11" font-weight="800" fill="#b45309">面積 UP ＆ 歪み UP ＝ ポジティブな成長痛！</text>
+            <text x="12" y="68" font-size="10.5" fill="#334155">・停滞が破られ、特定の強み（受容や開示）が</text>
+            <text x="12" y="83" font-size="10.5" fill="#334155">　先行して一気に伸び始めたサイン。</text>
+            <text x="12" y="103" font-size="10.5" font-weight="700" fill="#0f172a">例：類型6 → 類型4 ／ 類型4 → 類型2</text>
+            <text x="12" y="123" font-size="10.5" font-weight="800" fill="#d97706">▶ 対応：歪みを恐れず「ある(A)」を足場にする</text>
+          </g>
+
+          <!-- ① 統合・成熟 -->
+          <line x1="440" y1="240" x2="545" y2="328" stroke="#059669" stroke-width="5" marker-end="url(#vGreen)"/>
+          <g transform="translate(555, 276)">
+            <rect width="255" height="146" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+            <rect width="255" height="30" rx="10" fill="#059669"/>
+            <text x="12" y="20" font-size="12.5" font-weight="900" fill="#ffffff">① 統合・成熟ベクトル（理想の成長）</text>
+            <text x="12" y="49" font-size="11" font-weight="800" fill="#047857">面積 UP ＆ 歪み DOWN ＝ 器が急拡大！</text>
+            <text x="12" y="68" font-size="10.5" fill="#334155">・ボトルネック軸が伸びて他軸に追いつき、</text>
+            <text x="12" y="83" font-size="10.5" fill="#334155">　体積（学びの器）も飛躍的に広がる。</text>
+            <text x="12" y="103" font-size="10.5" font-weight="700" fill="#0f172a">例：類型2 → 類型1 ／ 類型3・4 → 類型1</text>
+            <text x="12" y="123" font-size="10.5" font-weight="800" fill="#059669">▶ 対応：権限委譲・共創・メタ認知へ進める</text>
+          </g>
+
+          <!-- ③ 偏重・危機 -->
+          <line x1="440" y1="240" x2="335" y2="152" stroke="#e11d48" stroke-width="5" marker-end="url(#vRose)"/>
+          <g transform="translate(70, 58)">
+            <rect width="255" height="146" rx="10" fill="#ffffff" stroke="#f43f5e" stroke-width="1.5"/>
+            <rect width="255" height="30" rx="10" fill="#e11d48"/>
+            <text x="12" y="20" font-size="12.5" font-weight="900" fill="#ffffff">③ 偏重・危機ベクトル（要緊急修正）</text>
+            <text x="12" y="49" font-size="11" font-weight="800" fill="#be123c">面積 DOWN ＆ 歪み UP ＝ バックラッシュ！</text>
+            <text x="12" y="68" font-size="10.5" fill="#334155">・全体の活力が落ちながらバランスが崩壊。</text>
+            <text x="12" y="83" font-size="10.5" fill="#334155">・NG対応（怒鳴る・強要）の裏目の兆候。</text>
+            <text x="12" y="103" font-size="10.5" font-weight="700" fill="#0f172a">例：類型2 → 類型3 ／ 類型4 → 類型3</text>
+            <text x="12" y="123" font-size="10.5" font-weight="800" fill="#e11d48">▶ 対応：即座に指導方略を見直し緊張を解く</text>
+          </g>
+
+          <!-- ④ 縮小均衡・停滞 -->
+          <line x1="440" y1="240" x2="335" y2="328" stroke="#475569" stroke-width="5" marker-end="url(#vSlate)"/>
+          <g transform="translate(70, 276)">
+            <rect width="255" height="146" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <rect width="255" height="30" rx="10" fill="#475569"/>
+            <text x="12" y="20" font-size="12.5" font-weight="900" fill="#ffffff">④ 縮小均衡・停滞ベクトル（要注意）</text>
+            <text x="12" y="49" font-size="11" font-weight="800" fill="#334155">面積 DOWN ＆ 歪み DOWN ＝ 偽の安定！</text>
+            <text x="12" y="68" font-size="10.5" fill="#334155">・波風が立たず「落ち着いた」と誤認しやすい</text>
+            <text x="12" y="83" font-size="10.5" fill="#334155">　が、強みが削られて無気力へ沈降している。</text>
+            <text x="12" y="103" font-size="10.5" font-weight="700" fill="#0f172a">例：類型5 → 類型6 ／ 類型3 → 類型6</text>
+            <text x="12" y="123" font-size="10.5" font-weight="800" fill="#475569">▶ 対応：個別承認と安心の場づくりを再起動</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+          <div class="text-xs font-black text-amber-800 mb-1">💡 現場のよくある誤解①：「歪みが増えた＝悪化」ではない</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            少し賑やかになったり（類型2化）、意見がぶつかったりすると不安になりますが、<strong>面積が増えていれば「②躍動・萌芽」</strong>です。停滞が解凍された喜ばしい兆しとして捉えましょう。
+          </p>
+        </div>
+        <div class="bg-slate-100 border border-slate-300 rounded-xl p-3.5">
+          <div class="text-xs font-black text-slate-800 mb-1">⚠️ 現場のよくある誤解②：「静かになった＝改善」とは限らない</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            歪みが減って落ち着いて見えても、<strong>面積が縮んでいれば「④縮小均衡」</strong>です。伸びていた軸を削るのではなく、<strong>面積を広げながら歪みを減らす「①統合・成熟」</strong>を目指します。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>拡張・3軸三角形モデル 図解ビジュアル解説ガイド (3/5)</span>
+      <span>桜美林大学　石黒康夫</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       SHEET 4: 場面別の揺らぎ（5場面観察と汎化）
+       ========================================================= -->
+  <section class="sheet">
+    <div class="space-y-5">
+      <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black tracking-widest uppercase text-cyan-700 bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-200">VISUAL GUIDE 4 / 5</span>
+          <h1 class="text-2xl font-black text-slate-900 mt-1.5">場面別（コンテキスト別）の揺らぎと「汎化」の視点</h1>
+          <p class="text-xs text-slate-600 mt-0.5">同じクラスでも場面によって三角形の形は大きく変わる。「大きく広がっている場面」こそが他場面へ広げる宝（ある／A）になる</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 border border-slate-200 rounded-2xl p-4">
+        <div class="md:col-span-5">
+          <svg viewBox="0 0 320 230" class="w-full h-auto">
+            <text x="160" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">場面重ね合わせの例（同じ学級）</text>
+            <polygon points="160,50 91,170 229,170" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3,2"/>
+            <line x1="160" y1="130" x2="160" y2="50" stroke="#e2e8f0"/>
+            <line x1="160" y1="130" x2="91" y2="170" stroke="#e2e8f0"/>
+            <line x1="160" y1="130" x2="229" y2="170" stroke="#e2e8f0"/>
+
+            <polygon points="160,94 98,165 222,165" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <polygon points="160,63 133,145 191,148" fill="rgba(37,99,235,0.28)" stroke="#2563eb" stroke-width="2.5"/>
+
+            <text x="160" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">規律性</text>
+            <text x="65" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">自己開示性</text>
+            <text x="255" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">他者受容性</text>
+
+            <rect x="20" y="200" width="12" height="12" rx="2" fill="rgba(245,158,11,0.35)" stroke="#d97706" stroke-width="2"/>
+            <text x="37" y="210" font-size="10" font-weight="700" fill="#b45309">休み時間（類型2：面積53%）</text>
+            <rect x="178" y="200" width="12" height="12" rx="2" fill="rgba(37,99,235,0.35)" stroke="#2563eb" stroke-width="2"/>
+            <text x="195" y="210" font-size="10" font-weight="700" fill="#1d4ed8">授業中（類型3：面積29%）</text>
+          </svg>
+        </div>
+        <div class="md:col-span-7 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+          <div class="font-black text-sm text-slate-900">🔍 左の図から読み取れる「伸びしろ（汎化チャンス）」</div>
+          <p>授業中だけを見ると「静かで意見が出ない萎縮クラス（類型3）」に見えますが、休み時間を重ねると<strong>「本当は仲が良く、安心の床（受容×開示）がすでに育っている（類型2）」</strong>ことが一目瞭然になります。</p>
+          <div class="bg-white border border-cyan-200 rounded-xl p-3 text-cyan-950">
+            <strong>▶ 次の一手（汎化の設計）：</strong>人間関係を一から作り直す必要はありません。授業の冒頭に休み時間の温かさを持ち込む「1分間ペアトーク」と「誤答へのナイスチャレンジ承認」を入れるだけで、一気に類型1へ近づきます。
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-hidden border border-slate-200 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="p-2.5 w-32">観察場面</th>
+              <th class="p-2.5">他者受容性（右下）</th>
+              <th class="p-2.5">自己開示性（左下）</th>
+              <th class="p-2.5">規律性（上）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="bg-white">
+              <td class="p-2.5 font-black text-slate-800">① 授業中<br><span class="text-[10px] font-normal text-slate-500">一斉・協働</span></td>
+              <td class="p-2.5">誤答や言い淀みにうなずき・拍手が返る。発表者におへそを向ける。</td>
+              <td class="p-2.5">「わからない・教えて」と尋ねる。少数意見や仮説を班で口にする。</td>
+              <td class="p-2.5">チャイム前後に自ら用具を整え切り替える。班内役割を自律調整。</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-black text-slate-800">② 休み時間<br><span class="text-[10px] font-normal text-slate-500">非構造化場面</span></td>
+              <td class="p-2.5">固定グループを越えた挨拶・雑談。一人の子への自然な声かけ。</td>
+              <td class="p-2.5">好きなもの・弱音を自然体で語る。多様な遊びや会話が展開。</td>
+              <td class="p-2.5">教師の目がなくてもチャイム前に自ら切り替えて着席する。</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-2.5 font-black text-slate-800">③ 行事・特活<br><span class="text-[10px] font-normal text-slate-500">高負荷場面</span></td>
+              <td class="p-2.5">不調時に犯人捜しをせず改善策を協議。裏方の努力に感謝する。</td>
+              <td class="p-2.5">「こうしたい」「負担が大きい」と本音の提案。付箋で全員表現。</td>
+              <td class="p-2.5">実行委員の呼びかけに迅速に呼応し、合間にも自ら課題改善。</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-black text-slate-800">④ ICT協働<br><span class="text-[10px] font-normal text-slate-500">端末・共有</span></td>
+              <td class="p-2.5">共有ボードに温かいコメントや「いいね」。無断削除や茶化し無し。</td>
+              <td class="p-2.5">挙手では黙る子もデジタル付箋で言語化。途中案も恐れず投稿。</td>
+              <td class="p-2.5">目的外閲覧に流れず集中。「画面を伏せて」で即座に切り替え。</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-2.5 font-black text-slate-800">⑤ 生活・当番<br><span class="text-[10px] font-normal text-slate-500">給食・掃除</span></td>
+              <td class="p-2.5">配膳ミス等を責めずサッと助け合う。「ありがとう」が飛び交う。</td>
+              <td class="p-2.5">体調不良や苦手な作業を「手伝って」と素直に頼める。工夫提案。</td>
+              <td class="p-2.5">自分の分担後に未完了の仲間を手伝う。教師不在でも時間内完了。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>拡張・3軸三角形モデル 図解ビジュアル解説ガイド (4/5)</span>
+      <span>桜美林大学　石黒康夫</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       SHEET 5: 全6類型 × 面積 × 体積 × 歪み度 クイック処方箋一覧
+       ========================================================= -->
+  <section class="sheet">
+    <div class="space-y-5">
+      <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black tracking-widest uppercase text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">VISUAL GUIDE 5 / 5</span>
+          <h1 class="text-2xl font-black text-slate-900 mt-1.5">全6類型 × 面積 × 体積 × 歪み度 クイック処方箋 ＆ 多層診断</h1>
+          <p class="text-xs text-slate-600 mt-0.5">校内研修・学年団カンファレンス・学級会での共通言語として活用する一枚まとめ</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+        <!-- Type 1 -->
+        <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-emerald-800 text-sm">🟢 類型1：自律的安心集団</span>
+            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-emerald-200">高位均衡</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-600">面積：大(60%↑) ／ 体積：大(47%↑) ／ 歪み：極小</div>
+          <p class="text-slate-700"><strong>⭕ OK：</strong>伴走者に徹し権限委譲・共創・メタ認知へ。</p>
+          <p class="text-rose-700"><strong>❌ NG：</strong>細かい再管理（類型3へ後退）。</p>
+        </div>
+
+        <!-- Type 2 -->
+        <div class="rounded-xl border-2 border-amber-300 bg-amber-50/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-amber-800 text-sm">🟠 類型2：なれ合い</span>
+            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-amber-200">広い床・低柱</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-600">面積：中〜大 ／ 体積：小〜中 ／ 歪み：中〜大</div>
+          <p class="text-slate-700"><strong>⭕ OK：</strong>安心の床を認め、A/N分析で規律の柱を立てる。</p>
+          <p class="text-rose-700"><strong>❌ NG：</strong>感情的な叱責（③危機ベクトルへ）。</p>
+        </div>
+
+        <!-- Type 3 -->
+        <div class="rounded-xl border-2 border-blue-300 bg-blue-50/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-blue-800 text-sm">🔵 類型3：管理・萎縮</span>
+            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-blue-200">狭い床・高柱</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-600">面積：小〜中 ／ 体積：極小〜小 ／ 歪み：大</div>
+          <p class="text-slate-700"><strong>⭕ OK：</strong>教師の失敗談・エラー歓迎・1分ペアトーク。</p>
+          <p class="text-rose-700"><strong>❌ NG：</strong>静かさを過信しさらに統制強化。</p>
+        </div>
+
+        <!-- Type 4 -->
+        <div class="rounded-xl border-2 border-pink-300 bg-pink-50/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-pink-800 text-sm">🩷 類型4：受容先行・過渡期</span>
+            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-pink-200">待機・芽生え</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-600">面積：小〜中 ／ 体積：極小〜小 ／ 歪み：中</div>
+          <p class="text-slate-700"><strong>⭕ OK：</strong>聴き上手を褒め、付箋・3人班でプチ開示。</p>
+          <p class="text-rose-700"><strong>❌ NG：</strong>全体発表の強要（安心感が萎縮）。</p>
+        </div>
+
+        <!-- Type 5 -->
+        <div class="rounded-xl border-2 border-purple-300 bg-purple-50/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-purple-800 text-sm">🟣 類型5：自己主張先行・衝突</span>
+            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-purple-200">摩擦・噴出</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-600">面積：小〜中 ／ 体積：極小〜小 ／ 歪み：中〜大</div>
+          <p class="text-slate-700"><strong>⭕ OK：</strong>発言力を肯定し、傾聴の型・Iメッセージ導入。</p>
+          <p class="text-rose-700"><strong>❌ NG：</strong>発言自体の封じ込め（④停滞へ）。</p>
+        </div>
+
+        <!-- Type 6 -->
+        <div class="rounded-xl border-2 border-rose-300 bg-rose-50/50 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-rose-800 text-sm">🔴 類型6：無関心・孤立</span>
+            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-rose-200">低位均衡SOS</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-600">面積：極小 ／ 体積：極小(4〜9%) ／ 歪み：極小</div>
+          <p class="text-slate-700"><strong>⭕ OK：</strong>環境構造化・1指示1行動・個別承認・学年連携。</p>
+          <p class="text-rose-700"><strong>❌ NG：</strong>全体への長時間説教・連帯責任。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+        <div class="border border-indigo-200 bg-indigo-50/50 rounded-xl p-3.5 text-xs space-y-1">
+          <div class="font-black text-indigo-900">🔍 ① 児童生徒の主観ギャップ診断</div>
+          <p class="text-slate-700 leading-relaxed">教師観察の三角形に「児童生徒の主観アンケート（9問）」を重ねる。主観の心理的安全性が1.5点以上低ければ<strong>「隠れ萎縮」</strong>の早期発見につながる。</p>
+        </div>
+        <div class="border border-amber-200 bg-amber-50/50 rounded-xl p-3.5 text-xs space-y-1">
+          <div class="font-black text-amber-900">🪞 ② 教師自身の鏡像モデル</div>
+          <p class="text-slate-700 leading-relaxed">教師自身の関わり方（受容・開示・規律）の三角形を重ねる。学級を変える最も確実な一手は、まず<strong>教師自身の欠けた頂点を意図的に伸ばす</strong>こと。</p>
+        </div>
+        <div class="border border-emerald-200 bg-emerald-50/50 rounded-xl p-3.5 text-xs space-y-1">
+          <div class="font-black text-emerald-900">🤝 ③ チーム学校・自治への展開</div>
+          <p class="text-slate-700 leading-relaxed">個人の力量ではなく「面積・体積・歪み度・変位ベクトル」という共通言語で語るため、学年団カンファレンスや学級会が安全で建設的な場に変わる。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>拡張・3軸三角形モデル 図解ビジュアル解説ガイド (5/5)</span>
+      <span>桜美林大学　石黒康夫</span>
+    </footer>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>拡張・3軸三角形モデル 学校現場統合版アプリ 使い方ガイドブック（授業観察＆統合診断・処方箋システム）</title>
+  <style>
+    /* =====================================================================
+       100% Offline Visual Guidebook Stylesheet (A4 Multi-Page Print Ready)
+       ===================================================================== */
+    :root {
+      --emerald-dark: #064e3b;
+      --emerald-mid: #047857;
+      --emerald-main: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --terra-dark: #9a3412;
+      --terra-main: #c2410c;
+      --terra-light: #fff7ed;
+
+      --indigo-dark: #312e81;
+      --indigo-main: #4f46e5;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --rose-dark: #9f1239;
+      --rose-main: #e11d48;
+      --rose-light: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --amber-dark: #92400e;
+      --amber-main: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 40px;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Top Utility Bar (Screen only) */
+    .guide-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, #020617 0%, #1e1b4b 55%, #064e3b 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guide-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #4f46e5);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-print-guide {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: 1px solid #6ee7b7;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+    }
+
+    .btn-print-guide:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-open-app {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-open-app:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* A4 Page Sheet Container */
+    .page-sheet {
+      background: #ffffff;
+      max-width: 960px;
+      margin: 22px auto;
+      padding: 36px 44px 28px;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .doc-title-banner {
+      border-top: 4px solid var(--emerald-dark);
+      border-bottom: 1.5px solid var(--border-mid);
+      padding: 14px 0 12px;
+      margin-bottom: 20px;
+    }
+
+    .doc-kicker {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--terra-main);
+      letter-spacing: 0.02em;
+    }
+
+    .doc-main-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin: 4px 0;
+      line-height: 1.3;
+    }
+
+    .doc-subtitle {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin: 0 0 8px;
+    }
+
+    .doc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* Typography & Headings */
+    h2.chapter-title {
+      font-size: 18.5px;
+      font-weight: 900;
+      color: var(--terra-main);
+      border-bottom: 2px solid var(--emerald-dark);
+      padding-bottom: 5px;
+      margin: 18px 0 10px;
+    }
+
+    h3.step-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      border-left: 4px solid var(--terra-main);
+      padding-left: 9px;
+      margin: 14px 0 8px;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 0 0 10px;
+    }
+
+    /* Tables */
+    table.guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+      margin: 10px 0 14px;
+    }
+
+    table.guide-table th {
+      background: var(--emerald-dark);
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 11px;
+      border: 1px solid var(--emerald-dark);
+    }
+
+    table.guide-table td {
+      padding: 9px 11px;
+      border: 1px solid var(--border-mid);
+      vertical-align: top;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    table.guide-table tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Callout Boxes */
+    .callout-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--emerald-dark);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .callout-box.indigo {
+      background: #f8faff;
+      border-color: #c7d2fe;
+      border-left-color: var(--indigo-main);
+    }
+
+    .callout-box.amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: var(--amber-main);
+    }
+
+    .ui-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
+      margin: 0 2px;
+    }
+
+    .page-footer {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 4px 6px !important;
+        max-width: 100% !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page-sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+
+    <!-- iPad / PWA Offline Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="3軸三角形 学校版ガイド" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+</head>
+<body>
+
+<style id="ipad-guide-backbar-style">
+  #ipadGuideNavBar {
+    position: sticky;
+    top: 0;
+    z-index: 9600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  #ipadGuideNavBar .gnav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #ipadGuideNavBar a, #ipadGuideNavBar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    touch-action: manipulation;
+  }
+  #ipadGuideNavBar .gnav-back { background: #10b981; color: #052e16; }
+  #ipadGuideNavBar .gnav-home { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); }
+  @media print { #ipadGuideNavBar { display: none !important; } }
+</style>
+<nav id="ipadGuideNavBar" class="no-print" aria-label="ガイドナビゲーション">
+  <div class="gnav-group">
+    <a class="gnav-back" href="./triangle-school.html" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">← 学校版アプリへ戻る</a>
+    <a class="gnav-home" href="./index.html">🏠 アプリ一覧</a>
+  </div>
+</nav>
+
+
+  <!-- Top Utility Bar -->
+  <header class="guide-topbar no-print">
+    <div class="guide-topbar-left">
+      <div class="guide-badge-icon">冊</div>
+      <div>
+        <div style="font-size:14px;font-weight:900;">拡張・3軸三角形モデル 学校現場統合版アプリ 使い方ガイドブック</div>
+        <div style="font-size:11px;color:#cbd5e1;">リアルタイム授業観察 ＆ 統合診断・処方箋システム（データ連携・統合デモモード・体積率対応｜全6ページ・A4印刷対応）</div>
+      </div>
+    </div>
+    <div class="guide-topbar-actions">
+      <a href="./triangle-school.html" class="btn-open-app">
+        🚀 統合版アプリを開く
+      </a>
+      <button type="button" class="btn-print-guide" onclick="window.print()">
+        🖨️ A4印刷 ／ PDFとして保存
+      </button>
+      <span style="font-size:11.5px;font-weight:900;background:rgba(255,255,255,0.12);padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);">桜美林大学　石黒康夫</span>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       PAGE 1: 第1章 統合版アプリの全体像・タイトル画面・統合デモモード
+       ================================================================= -->
+  <section class="page-sheet">
+    <div>
+      <div class="doc-title-banner">
+        <div class="doc-kicker">自律的安心集団の三軸統合モデル（3軸三角形モデル）実践マニュアル</div>
+        <h1 class="doc-main-title">学校現場統合版アプリ 使い方ガイドブック</h1>
+        <div class="doc-subtitle">リアルタイム授業観察＆リフレクション × 統合診断＆処方箋システム（体積率・学びの器対応）</div>
+        <div class="doc-meta-row">
+          <span><strong>対象：</strong>小・中・高等学校の担任教員・学年団・校内研修担当</span>
+          <span><strong>理論・監修：</strong>桜美林大学　石黒康夫</span>
+        </div>
+      </div>
+
+      <!-- 30秒クイックスタート早見ボックス -->
+      <div style="background:linear-gradient(135deg,#ecfdf5 0%,#eef2ff 100%);border:2px solid #6ee7b7;border-radius:14px;padding:12px 15px;margin-bottom:14px;">
+        <div style="font-size:13.5px;font-weight:900;color:#064e3b;margin-bottom:6px;">⚡ 30秒でわかる！はじめての方の超かんたん早見（まずこれだけでOK）</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:12px;color:#1e293b;">
+          <div style="background:#fff;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px;">
+            <strong style="color:#047857;display:block;margin-bottom:2px;">① 授業を見ながら使いたいとき</strong>
+            「① 授業観察」を開き、子どもの良い姿・SOS・教師のナイス関わりを見つけたらボタンを<strong>ポンと押すだけ</strong>。
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:10px;padding:8px 10px;">
+            <strong style="color:#3730a3;display:block;margin-bottom:2px;">② 放課後に学級を振り返りたいとき</strong>
+            「② 診断＆処方箋」を開き、9つの項目を選ぶだけで<strong>学級の強みと次の一手（処方箋）</strong>が自動表示されます。
+          </div>
+          <div style="background:#fff;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;">
+            <strong style="color:#b45309;display:block;margin-bottom:2px;">③ 動きを1分で知りたいとき</strong>
+            アプリ上部の<strong>「🎬 デモモード」</strong>を押すと、授業観察〜処方箋までの流れを解説付きで自動実演します。
+          </div>
+        </div>
+      </div>
+
+      <h2 class="chapter-title">第1章 はじめに：統合版アプリの役割と画面の切り替え方</h2>
+      <p>
+        本アプリは、これまで別々に運用していた<strong>「① リアルタイム授業観察＆リフレクション（授業観察用）」</strong>と<strong>「② 拡張・3軸三角形モデル 統合診断＆処方箋システム（学校用）」</strong>を1つのファイルに統合し、<strong>授業観察で記録したデータをワンクリックで処方箋システムへ引き継げる</strong>ようにした学校現場用プラットフォームです。
+      </p>
+      <p>
+        特別なソフトのインストールやインターネット接続は不要で、PC・タブレット（iPad／Chromebook）・スマートフォンのブラウザで開くだけですぐに動作します。カメラやマイクによる録画・録音は一切行わず、児童生徒の個人名を入力せずに安全にお使いいただけます。
+      </p>
+
+      <!-- SVG Diagram: Integration Flow -->
+      <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;background:#f8fafc;margin:10px 0 12px;">
+        <div style="font-size:12px;font-weight:900;color:#0f172a;margin-bottom:6px;">🔄 統合版アプリの3ステップ連携フロー（画面最上部バーからいつでも切替可能）</div>
+        <svg viewBox="0 0 860 124" style="width:100%;height:auto;display:block;">
+          <defs>
+            <marker id="arrFlow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0.5 L7,4 L0,7.5 Z" fill="#4f46e5"/>
+            </marker>
+          </defs>
+          <!-- Box 1: Title Portal -->
+          <rect x="6" y="10" width="235" height="104" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="18" y="20" width="96" height="19" rx="9" fill="#0f172a"/>
+          <text x="66" y="33" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">🏠 タイトル画面</text>
+          <text x="18" y="54" font-size="11.5" font-weight="900" fill="#0f172a">使うアプリの選択・履歴呼出</text>
+          <text x="18" y="72" font-size="10" fill="#334155">・授業観察 or 処方箋を1クリック起動</text>
+          <text x="18" y="87" font-size="10" fill="#334155">・保存済み観察データから直接処方</text>
+          <text x="18" y="102" font-size="10" font-weight="800" fill="#d97706">・🎬 統合デモモード（全5ステップ）</text>
+
+          <line x1="244" y1="62" x2="282" y2="62" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+
+          <!-- Box 2: App 1 Observation -->
+          <rect x="288" y="10" width="256" height="104" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <rect x="300" y="20" width="142" height="19" rx="9" fill="#059669"/>
+          <text x="371" y="33" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">⏱️ ① 授業観察アプリ</text>
+          <text x="300" y="54" font-size="11.5" font-weight="900" fill="#064e3b">45分授業のワンタップ行動記録</text>
+          <text x="300" y="72" font-size="10" fill="#065f46">・3軸9観点「ある(A)」発見ボタン</text>
+          <text x="300" y="87" font-size="10" fill="#065f46">・⚠️SOSサイン＆3分以内リカバリー判定</text>
+          <text x="300" y="102" font-size="10" fill="#065f46">・★ナイス関わり＆時系列ABC・ギフト</text>
+
+          <line x1="547" y1="62" x2="592" y2="62" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrFlow)"/>
+          <rect x="551" y="36" width="38" height="16" rx="5" fill="#4f46e5"/>
+          <text x="570" y="47" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">🔗連携</text>
+
+          <!-- Box 3: App 2 Prescription -->
+          <rect x="598" y="10" width="256" height="104" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+          <rect x="610" y="20" width="166" height="19" rx="9" fill="#4f46e5"/>
+          <text x="693" y="33" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">🩺 ② 統合診断＆処方箋</text>
+          <text x="610" y="54" font-size="11.5" font-weight="900" fill="#1e1b4b">学びの器(体積)・多層診断・処方箋</text>
+          <text x="610" y="72" font-size="10" fill="#312e81">・面積率(3掛け算)＆体積率(器・伸びしろ)</text>
+          <text x="610" y="87" font-size="10" fill="#312e81">・児童生徒アンケート(隠れ萎縮)＆鏡像</text>
+          <text x="610" y="102" font-size="10" fill="#312e81">・導入➜まとめ変位ベクトル＆3段階処方箋</text>
+        </svg>
+      </div>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">画面・モード名</th>
+            <th style="width:24%;">主な使う場面</th>
+            <th style="width:13%;">所要時間</th>
+            <th>このモードでできること</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🏠 タイトル画面</strong><br/>（ホームポータル）</td>
+            <td>・アプリ起動時<br/>・保存記録からの再開<br/>・校内研修でのデモ実演</td>
+            <td>約30秒</td>
+            <td>2つのアプリの選択、現在の記録状況の確認、保存済みの授業観察記録からワンクリックで「観察の振り返り」または「処方箋の作成」を呼び出せます。</td>
+          </tr>
+          <tr>
+            <td><strong>⏱️ ① リアルタイム授業観察＆リフレクション</strong></td>
+            <td>・同僚の授業参観<br/>・校内研修・研究授業<br/>・授業後のブリーフ協議会</td>
+            <td>授業1時間<br/>＋振り返り5分</td>
+            <td>授業を見ながら「ある（A）」「⚠️SOS・安全サイン」「★教師のナイス関わり」をワンタップで記録。時系列の回復連鎖や場面間比較、授業者への温かいギフトカードを自動生成します。</td>
+          </tr>
+          <tr>
+            <td><strong>🩺 ② 統合診断＆処方箋システム</strong><br/>（体積率・学びの器対応）</td>
+            <td>・月1回の学級の定期見取り<br/>・観察データの深掘り診断<br/>・子どもアンケート比較</td>
+            <td>約3〜5分</td>
+            <td>観察データ（または9観点ルーブリック直接入力）から、三角形・全6類型・面積率・体積率（学びの器）・今週の処方箋（OK／NG対応・3段階ロードマップ）を自動出力します。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-box amber">
+        <div style="font-weight:900;color:#92400e;margin-bottom:4px;">🎬 まずは1分でお試し！「統合デモモード（実践ツアー＆ライブ倍速実演）」</div>
+        画面最上部バーの <span class="ui-pill">🎬 デモモード（実践ツアー）</span> またはタイトル画面の <span class="ui-pill">⚡ ライブ倍速実演付きでデモを開始</span> を押すと、<strong>3つの実践シナリオ（①SOSからの回復・器拡大、②静かな教室の隠れ萎縮発見、③未対応SOSと危機介入）</strong>を全5ステップの解説付きツアーで体験できます。Step 1で <span class="ui-pill">⚡ ライブ倍速実演</span> を押すと、45分間の授業記録と三角形が成長する様子が約10秒のアニメーションで実演されます。
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>学校現場統合版アプリ 使い方ガイドブック｜拡張・3軸三角形モデル（桜美林大学　石黒康夫）</span>
+      <span>Page 1 of 6</span>
+    </footer>
+  </section>
+
+  <!-- =================================================================
+       PAGE 2: 第2章 ① リアルタイム授業観察＆リフレクションアプリの使い方
+       ================================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2 class="chapter-title" style="margin-top:0;">第2章 ① リアルタイム授業観察＆リフレクションアプリの使い方</h2>
+      <p>
+        校内研修や同僚の授業参観の場で、教室の後ろからタブレットやPCでタップするだけで授業中の子どもの姿を記録できるモードです。映像や音声を残さないため心理的負担がなく、参観者の目線が自然と「ダメ出し」から<strong>「子どもの良さ（ある／A）と先生のナイス関わりの発見」</strong>へと切り替わります。
+      </p>
+
+      <h3 class="step-title">ステップ1：参観前の準備（30秒）</h3>
+      <p>
+        1. 画面上部の <span class="ui-pill">⏱️ ① リアルタイム授業観察＆リフレクション</span> を開き、授業名・単元（例：「国語・意見文」）、学級（例：「2年1組」）、観察者メモを入力します（※個人名は入力しません）。<br/>
+        2. 休み時間やチャイムのタイミングでタイマーの <span class="ui-pill">▶ 開始</span> を押し、4フェーズ切替バーから現在の場面（<span class="ui-pill">休み時間</span> <span class="ui-pill">導入</span> <span class="ui-pill">展開・協働</span> <span class="ui-pill">まとめ</span>）を選びます。
+      </p>
+
+      <h3 class="step-title">ステップ2：授業中の操作（見つけたらワンタップ）</h3>
+      <p>
+        授業を見ながら、左ペインに並んだ4種類のボタンを直感的にタップします。すべての行動を完璧に拾おうとせず、気づいた事実をポンポンと押すだけで十分です。
+      </p>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:25%;">画面のボタンエリア</th>
+            <th style="width:28%;">ボタンの種類</th>
+            <th>いつ押すか・操作のコツ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>4フェーズ切替バー</strong><br/>（タイマー下部）</td>
+            <td>休み時間 ／ 導入 ／<br/>展開・協働 ／ まとめ</td>
+            <td>授業の展開が切り替わったときにタップします。これにより、場面ごとの三角形の変化（変位ベクトル）が自動分析されます。</td>
+          </tr>
+          <tr>
+            <td><strong>3×3「ある（A）」ボタン</strong><br/>（画面中央・9観点）</td>
+            <td>第1軸（受容・ピンク）①〜③<br/>第2軸（開示・オレンジ）④〜⑥<br/>第3軸（規律・グリーン）⑦〜⑨</td>
+            <td>「温かい拍手が起きた」「『わからない』と言えた」「自分たちで切り替えた」など、子どもの肯定的な行動事実を見つけた瞬間にタップします。</td>
+          </tr>
+          <tr>
+            <td><strong>⚠️ SOS・安全サイン</strong><br/>（中央下部・3ボタン）</td>
+            <td>第1軸：冷笑・からかい・遮り<br/>第2軸：萎縮・顔色・発言回避<br/>第3軸：私語・立ち歩き・放置</td>
+            <td>安心や秩序が揺らぐサインに気づいたときにタップします。押した直後に詳細を選ぶクイックタグが出るので、当てはまるものを1つ選びます。</td>
+          </tr>
+          <tr>
+            <td><strong>教師の関わり・補助</strong><br/>（最下部アクションバー）</td>
+            <td><span class="ui-pill">★ 教師のナイス関わり</span><br/><span class="ui-pill">💡 メモ</span> ／ <span class="ui-pill">↩ 1件戻す</span></td>
+            <td>先生が誤答を価値づけたり、温かくストップをかけたりした瞬間に★を押します（直後のクイックタグで内容を選択）。押し間違えたら「↩ 1件戻す」で直前の記録を消せます。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title">ステップ3：授業後の分析・リフレクション画面の使い方</h3>
+      <p>
+        授業が終わったら <span class="ui-pill">⏹ 終了して振り返る</span> を押すと、「2. 分析・リフレクション」画面へ切り替わります。授業後の5分間ブリーフ・ミーティングですぐに使える分析結果が自動生成されます。
+      </p>
+      <p>
+        <strong>1. 3分以内リカバリー自動判定と非対称ブレーキを確認する：</strong>SOSが発生してから<strong>3分（180秒）以内</strong>に「★ 教師のナイス関わり」または「⑧ 相互統制」が記録されていれば<strong>「🛡️ 3分以内リカバリー済SOS」</strong>、なければ<strong>「🚨 未リカバリーSOS」</strong>と自動判定されます。未リカバリーSOSがある軸には、誤って良好と判定されないよう上限4点等の安全ブレーキと注意マーク（⚠️）が表示されます。<br/>
+        <strong>2. 観察者の目で最終微調整する（Human-in-the-Loop・1〜3点補正）：</strong>自動算出されたスコアはタップ回数に基づく仮スコアです。たとえば「一斉授業だったので『⑨ 自発的貢献』を見る場面がなかった」という場合は、最終微調整パネルで授業者と参観者の実感に合わせて1〜3点を手動補正して確定させます。<br/>
+        <strong>3. 上下分割のABC・リカバリー連鎖タイムラインを見る：</strong>中央線より上に「ある（A）」の積み上げ推移、中央線上に「★」、下に「⚠️SOS」と回復アークが描かれます。★やSOSの印をクリックすると、<strong>その直後5分間に子どもの「ある（A）」が何件増えたか（ABC連鎖）</strong>が一目でわかります。<br/>
+        <strong>4. 「授業者へのギフトカード」を渡す・同僚と比較する：</strong>授業で見つかった「ある（A）」トップ3、★の関わり、次の一手が温かいギフトカード形式で自動生成されます。また「3. 保存履歴・比較」画面で同僚のJSONファイルを読み込めば、複数人参観の見取りを重ねて比較できます。
+      </p>
+    </div>
+
+    <footer class="page-footer">
+      <span>学校現場統合版アプリ 使い方ガイドブック｜拡張・3軸三角形モデル（桜美林大学　石黒康夫）</span>
+      <span>Page 2 of 6</span>
+    </footer>
+  </section>
+
+  <!-- =================================================================
+       PAGE 3: 第3章 🔗 観察データから処方箋システムへのデータ連携方法
+       ================================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2 class="chapter-title" style="margin-top:0;">第3章 🔗 観察データから「統合診断＆処方箋システム」への連携方法</h2>
+      <p>
+        授業観察アプリで記録したデータは、手作業で再入力することなく、<strong>ワンクリックで「② 統合診断＆処方箋システム」へ引き継ぐ</strong>ことができます。引き継いだデータをもとに、3次元の「体積率（学びの器）」や「児童生徒アンケートとの隠れ萎縮ギャップ」「3段階改善ロードマップ」を即座に作成できます。
+      </p>
+
+      <h3 class="step-title">1. ワンクリックで処方箋システムへ送る「3つの入り口」</h3>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">連携ボタンの場所</th>
+            <th style="width:34%;">ボタンの表示名</th>
+            <th>おすすめの使い方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 画面最上部グローバルバー</strong><br/>（全画面共通・右端）</td>
+            <td><span class="ui-pill">🔗 観察データを処方箋へ反映 ➔</span></td>
+            <td>現在記録中のデータ（未記録時は直近の保存済み記録、または体験ガイドモーダル）をいつでも即座に処方箋システムへ反映します。</td>
+          </tr>
+          <tr>
+            <td><strong>② 分析・リフレクション画面</strong><br/>（最終微調整パネル直下）</td>
+            <td><span class="ui-pill">🩺 この9観点スコアで処方箋システムを開く ➔</span><br/><span class="ui-pill">🧭 導入➜まとめ変位・体積変化として送る</span></td>
+            <td>授業後に「観察者による最終微調整（1〜3点）」を確認・補正した直後に、そのまま処方箋作成や導入➜まとめの比較へ進む最短ルートです。</td>
+          </tr>
+          <tr>
+            <td><strong>③ タイトル画面・保存履歴一覧</strong><br/>（各保存記録の右ボタン）</td>
+            <td><span class="ui-pill">🩺 処方箋で診断</span></td>
+            <td>過去に保存した任意の授業観察記録や、同僚からJSON共有された記録を選んで処方箋システムで深掘り診断するときに使います。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title">2. 処方箋システム上部「🔗 授業観察データ連携パネル」の5つの取り込み対象</h3>
+      <p>
+        処方箋システム画面の最上部にある連携パネルでは、<strong>「① 観察データ（現在記録中／保存済み一覧）」</strong>と<strong>「② 対象場面（取り込みモード）」</strong>を自由に切り替えて <span class="ui-pill">📥 診断ルーブリックに反映</span> または <span class="ui-pill">➕ 比較履歴にも保存して反映</span> を押すことができます。
+      </p>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:38%;">② 対象場面（取り込みモード）</th>
+            <th>反映されるデータと活用のねらい</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>授業全体（標準：ある(A)＋SOSブレーキ＋微調整）</strong></td>
+            <td>授業1時間全体の「ある（A）」回数に、未対応SOSの安全ブレーキと観察者の手動微調整を反映した確定スコアを読み込みます（標準）。</td>
+          </tr>
+          <tr>
+            <td><strong>授業全体（ある(A)発見回数ベース・後半回復考慮）</strong></td>
+            <td>前半に緊張やSOSがあったものの後半に回復して「ある（A）」が多く出た授業で、発見された強みの総量をベースに評価したいときに選びます。</td>
+          </tr>
+          <tr>
+            <td><strong>★ 導入(比較元) ➜ まとめ(現在) で変位＆体積変化を比較</strong></td>
+            <td><strong>【推奨】</strong>「導入」を自動的に比較元履歴（破線）に登録し、「まとめ」を現在値（実線）に読み込みます。<strong>1時間授業の中で変位ベクトル（ΔS×ΔD）と学びの器の体積率（ΔV・倍率）がどう拡大したか</strong>を即座に可視化します。</td>
+          </tr>
+          <tr>
+            <td><strong>★ 休み時間(比較元) ➜ 授業全体(現在) で変位＆体積変化を比較</strong></td>
+            <td>素の人間関係が出る「休み時間」を比較元（破線）にセットし、「授業中」に入ったときに萎縮していないか・規律がどう変化するかを比較します。</td>
+          </tr>
+          <tr>
+            <td><strong>場面別：休み時間 ／ 導入 ／ 展開・協働 ／ まとめ のみ</strong></td>
+            <td>4つのフェーズのうち特定の場面だけを切り出して、その場面の学級類型とボトルネック課題を診断したいときに選びます。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-box indigo">
+        <div style="font-weight:900;color:#312e81;margin-bottom:4px;">💡 連携するとルーブリックとレポートに「観察エビデンス」が自動表示されます</div>
+        観察データを反映すると、処方箋システム上部に緑色の<strong>「🔗 授業観察データ連携中バナー」</strong>（ある(A)総数・★関わり数・SOS回復状況・タイムスタンプ付き観察メモ）が表示されます。さらに右側9観点ルーブリックの各項目タイトル横にも <span class="ui-pill">⏱️ ある(A) 5回</span> <span class="ui-pill">⚠️SOSブレーキ</span> <span class="ui-pill">✎微調整</span> のバッジが表示され、処方箋側で点数を変更すると観察側の微調整スコアにも双方向で自動同期されます。
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>学校現場統合版アプリ 使い方ガイドブック｜拡張・3軸三角形モデル（桜美林大学　石黒康夫）</span>
+      <span>Page 3 of 6</span>
+    </footer>
+  </section>
+
+  <!-- =================================================================
+       PAGE 4: 第4章 ② 拡張・3軸三角形モデル 統合診断＆処方箋システムの使い方（前編）
+       ================================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2 class="chapter-title" style="margin-top:0;">第4章 ② 統合診断＆処方箋システムの基本操作と幾何学指標</h2>
+      <p>
+        授業観察から引き継いだデータ、または日常の学級の様子から選んだ9観点ルーブリック（各1〜3点）をもとに、<strong>「面積率（3つの掛け算エリア）」「体積率（学びの器・伸びしろ予測）」「歪み度」「全6類型」</strong>を精密に診断します。
+      </p>
+
+      <h3 class="step-title">ステップ1：9つの行動観察ルーブリックを確認・選択する（各1〜3点）</h3>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:23%;">3つの軸（各3〜9点）</th>
+            <th style="width:25%;">9つの観察観点</th>
+            <th>行動事実の見取りのポイント（3点＝自律定着の目安）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3"><strong>第1軸：他者受容性 (A)</strong><br/>受け止める横糸<br/>（右下 330°・ピンク）</td>
+            <td>① 他者の失敗への寛容さ</td>
+            <td>誤答やミスが出たとき、冷やかしがなく「ナイスチャレンジ」と受容できる。</td>
+          </tr>
+          <tr>
+            <td>② 傾聴・共感のシグナル</td>
+            <td>発表する仲間へ身体（おへそ）を向けて聴き、うなずきや温かい拍手が自然に出る。</td>
+          </tr>
+          <tr>
+            <td>③ 良さの発見と承認</td>
+            <td>日常的に「ありがとう」や、仲間の良さ・努力を言葉にして認め合っている。</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>第2軸：自己開示性 (D)</strong><br/>表出する横糸<br/>（左下 210°・オレンジ）</td>
+            <td>④ 弱さの表出（教えて）</td>
+            <td>わからないときに隠さず、「ここ教えて」「手伝って」と素直に助けを求められる。</td>
+          </tr>
+          <tr>
+            <td>⑤ 異質性の表出（少数意見）</td>
+            <td>多数派と違う意見や別のアイデアでも、恐れずに自分の考えを述べられる。</td>
+          </tr>
+          <tr>
+            <td>⑥ 嗜好・価値観の表出</td>
+            <td>自分の好きなことや本音・個性を、我慢せず自然体で表現できている。</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>第3軸：規律性 (R)</strong><br/>自律・共創の縦糸<br/>（上 90°・グリーン）</td>
+            <td>⑦ 個人の自己統制</td>
+            <td>チャイム前後や活動の節目で、教師の強い指示がなくても自ら切り替えられる。</td>
+          </tr>
+          <tr>
+            <td>⑧ 集団の相互統制</td>
+            <td>私語やルール逸脱に気づいたとき、責めるのではなく温かく声をかけ合って直せる。</td>
+          </tr>
+          <tr>
+            <td>⑨ 自発的な貢献と共創</td>
+            <td>当番や係の仕事だけでなく、クラスが良くなるために自ら仕事を見つけ創意工夫する。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title">ステップ2：「面積率（2次元）」と「体積率（3次元・学びの器）」を読み解く</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px;">
+        <div style="border:1.5px solid #a7f3d0;background:#ecfdf5;border-radius:12px;padding:11px 13px;">
+          <div style="font-size:12.5px;font-weight:900;color:#065f46;margin-bottom:4px;">📐 面積率 S ＝ (A×D + D×R + R×A) ÷ 243 × 100%</div>
+          <div style="font-size:11.8px;color:#334155;line-height:1.55;">
+            中心角120°の<strong>3つの掛け算エリア（①安心基地 A×D、②共創・挑戦 D×R、③温かい相互統制 R×A）</strong>の総和です。たとえ1つの軸が低くても、<strong>今すでに育っている「ある（A）」の総合エネルギー量（ガソリン）</strong>を温かく拾い上げます。
+          </div>
+        </div>
+        <div style="border:1.5px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:11px 13px;">
+          <div style="font-size:12.5px;font-weight:900;color:#312e81;margin-bottom:4px;">⛺ 体積率 V ＝ (A × D × R) ÷ 729 × 100%（学びの器）</div>
+          <div style="font-size:11.8px;color:#334155;line-height:1.55;">
+            部屋の隅（90°直交立体）における<strong>「安心の床（受容×開示）× 規律の柱」がつくるテント（学びの器）の容量</strong>です。最も低いボトルネック軸を<strong>＋3点</strong>伸ばすだけで、器が何倍に広がるか（例：6/6/3→6/6/6で14.8%→29.6%の<strong>2.0倍</strong>）を自動予測します。
+          </div>
+        </div>
+      </div>
+
+      <h3 class="step-title">ステップ3：全6類型の診断と処方箋（OK方略／NG対応／3段階ロードマップ）</h3>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">学級類型</th>
+            <th style="width:20%;">三角形の形・構造</th>
+            <th>学級の見立てと働きかけの基本方向（OK方略と避けるべきNG対応）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>類型1：自律的安心集団</strong></td>
+            <td>大きな正三角形<br/>（高位均衡）</td>
+            <td><strong>OK：</strong>伴走者に徹し、指示を3割減らして権限委譲と成功要因の言語化（メタ認知）を進める。<br/><strong>NG：</strong>すでに自律しているのに教師が細かい手順まで再管理すること（類型3へ後退）。</td>
+          </tr>
+          <tr>
+            <td><strong>類型2：なれ合い</strong><br/>（仲良しクラブ）</td>
+            <td>下底が広い平たい形<br/>（エネルギー拡散）</td>
+            <td><strong>OK：</strong>仲の良さ（広い安心の床）を認めた上で、A/N分析と先手承認で規律の柱を引き上げる。<br/><strong>NG：</strong>「静かにしなさい！」と怒鳴って恐怖で押さえつけること（類型3・6へ急悪化）。</td>
+          </tr>
+          <tr>
+            <td><strong>類型3：管理・萎縮</strong><br/>（不安・防衛空間）</td>
+            <td>頂点のみ高い縦長形<br/>（内圧蓄積型）</td>
+            <td><strong>OK：</strong>教師の失敗談の自己開示、誤答や「わからない」の全力称賛、1分間ペアトークで安心を解凍。<br/><strong>NG：</strong>静かなのを「良い状態」と過信し、さらに厳しいルールや叱責で統制を強めること。</td>
+          </tr>
+          <tr>
+            <td><strong>類型4：受容先行・過渡期</strong></td>
+            <td>右下に偏った形<br/>（潜在待機型）</td>
+            <td><strong>OK：</strong>聴き上手な優しさを褒めて確信を持たせ、付箋共有や3人班・一人一役で自己開示を促す。<br/><strong>NG：</strong>「なぜもっと手を挙げない！」と全体発表を強要すること（類型3へ萎縮）。</td>
+          </tr>
+          <tr>
+            <td><strong>類型5：自己主張先行・衝突</strong></td>
+            <td>左下に偏った形<br/>（摩擦・衝突型）</td>
+            <td><strong>OK：</strong>発言エネルギーを肯定しつつ、遮りには温かいストップをかけて「最後まで聴く型」を整える。<br/><strong>NG：</strong>騒がしさを抑えようとして「余計なことを言うな」と発言自体を封じること（類型6へ）。</td>
+          </tr>
+          <tr>
+            <td><strong>類型6：無関心・孤立</strong><br/>（アパシー・SOS）</td>
+            <td>中心の極小三角形<br/>（低位均衡・凍結）</td>
+            <td><strong>OK：</strong>予定の板書・1指示1行動で安全な場を整え、小さな行動への1対1個別承認と学年団連携に集中。<br/><strong>NG：</strong>荒れや無関心に対して全体への長時間の説教や連帯責任を科すこと。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="page-footer">
+      <span>学校現場統合版アプリ 使い方ガイドブック｜拡張・3軸三角形モデル（桜美林大学　石黒康夫）</span>
+      <span>Page 4 of 6</span>
+    </footer>
+  </section>
+
+  <!-- =================================================================
+       PAGE 5: 第4章（後編）多層診断・変位ベクトル ＆ 第5章 実践サイクルとA/N分析
+       ================================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h3 class="step-title" style="margin-top:0;">ステップ4：見立てを深める「3つの重ね合わせ（多層診断・変位ベクトル）」</h3>
+      <p>
+        <strong>1. 児童生徒の主観アンケート（9問）との重ね合わせ（タブ②）：</strong>ヘッダーの <span class="ui-pill">📋 主観アンケート用紙</span> から9問をコピーして子どもに回答してもらい、平均値を入力します。教師の行動観察より子どもの主観（受容・開示）が1.5点以上低い場合、<strong>「🚨 隠れ萎縮（主観ギャップ）アラート」</strong>が自動発動します。<br/>
+        <strong>2. 教師自身の鏡像との重ね合わせ（タブ②）：</strong>先生自身の関わり方を3軸スライダーで自己点検して重ねると、「自分が規律偏重だったからクラスも縦長（類型3）になっていた」といった<strong>鏡像フィードバック</strong>が得られます。<br/>
+        <strong>3. 過去・5場面の比較と「学級類型の変位ベクトル（ΔS×ΔD）＆体積変化（ΔV）」（タブ③）：</strong>記録を5場面タグ付きで保存し、比較元として重ねると、以下の4つの変位ベクトルと体積率の拡大倍率が自動判定されます。
+      </p>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">学級類型の変位ベクトル</th>
+            <th style="width:20%;">面積 ΔS ／ 歪み ΔD</th>
+            <th>起きている変化の意味と先生の受け止め方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 統合・成熟ベクトル</strong></td>
+            <td>面積 ＋ ／ 歪み −</td>
+            <td>ボトルネックだった軸が伸びて他軸に追いつき、学びの器（体積率）も飛躍的に拡大する理想の成長です。権限委譲や成長の言語化（メタ認知）へ進めます。</td>
+          </tr>
+          <tr>
+            <td><strong>② 躍動・萌芽ベクトル</strong></td>
+            <td>面積 ＋ ／ 歪み ＋</td>
+            <td>停滞が解凍され、新しい強み（ある／A）が先行して伸び始めたポジティブな「成長痛」です。歪みが増えても焦らず、伸びた軸を足場に次の軸を引き上げます。</td>
+          </tr>
+          <tr>
+            <td><strong>③ 偏重・危機ベクトル</strong></td>
+            <td>面積 − ／ 歪み ＋</td>
+            <td>エネルギーや学びの器が縮小しながら歪みが増大しています。未対応SOSやNG対応によるバックラッシュの危険信号のため、早めに関わり方を見直します。</td>
+          </tr>
+          <tr>
+            <td><strong>④ 縮小均衡・停滞ベクトル</strong></td>
+            <td>面積 − ／ 歪み −</td>
+            <td>一見「静かで落ち着いた」ように見えますが、強みが削られて無気力へ沈降する「偽の安定」です。外発的抑制を緩め、個別承認と安心基地づくりを再起動します。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="chapter-title">第5章 2つの機能を連動させる「現場の実践サイクル」とA/N分析</h2>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">段階</th>
+            <th style="width:24%;">使う画面・機能</th>
+            <th>現場での具体的な取り組み</th>
+            <th style="width:15%;">タイミング</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Step 1：見取り</strong></td>
+            <td>🩺 統合診断＆処方箋</td>
+            <td>9観点を入力し、現在の学級類型と「今週の最優先ボトルネック課題」を1つ決める。「休み時間」と「授業中」を比べると伸ばしやすい足場が見つかる。</td>
+            <td>月初め<br/>（約3分）</td>
+          </tr>
+          <tr>
+            <td><strong>Step 2：参観</strong></td>
+            <td>⏱️ リアルタイム授業観察</td>
+            <td>学年団や同僚と1時間参観し合い、「ある（A）」「⚠️SOS」「★関わり」を記録。事後研の5分で「🎁ギフトカード」を渡し、良かった事実を共有する。</td>
+            <td>授業参観・<br/>校内研修時</td>
+          </tr>
+          <tr>
+            <td><strong>Step 3：連携診断</strong></td>
+            <td>🔗 連携 ➔ 🩺 処方箋</td>
+            <td><span class="ui-pill">🔗 観察データを処方箋へ反映</span> で引き継ぎ、導入➜まとめの体積拡大を確認。児童生徒アンケート（9問）と教師の鏡像を重ねて隠れ萎縮を点検する。</td>
+            <td>参観直後・<br/>学期中盤</td>
+          </tr>
+          <tr>
+            <td><strong>Step 4：変容検証</strong></td>
+            <td>🩺 処方箋（履歴比較）</td>
+            <td>学級会でA/N分析を行い、2〜4週間後に過去記録と現在を重ねて変位ベクトルと体積率（学びの器）の拡大を確認し、子どもや同僚と成長を喜び合う。</td>
+            <td>月末・学期末<br/>（約3分）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title">A/N分析（あるない分析）4象限を用いた学級自治の手順</h3>
+      <table class="guide-table" style="margin-bottom:0;">
+        <thead>
+          <tr>
+            <th style="width:25%;">4象限（過去 → 現在）</th>
+            <th style="width:24%;">意味づけ（比喩）</th>
+            <th>3軸モデルでの見方と学級会での活かし方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NA（なかった → ある）</strong></td>
+            <td>新規獲得・成長（新しく咲いた花）</td>
+            <td>面積・体積拡大や「躍動・萌芽」「統合・成熟」ベクトルの質的な裏づけ。最優先で認め合い価値づけます。</td>
+          </tr>
+          <tr>
+            <td><strong>AA（あった → ある）</strong></td>
+            <td>維持・定着（以前から咲いている花）</td>
+            <td>すでに育っている安心基地や規律の土台。当たり前と見過ごさず強みとして承認し、次の挑戦の足場にします。</td>
+          </tr>
+          <tr>
+            <td><strong>NN（なかった → ない）</strong></td>
+            <td>未獲得・可能性の種（これから咲く種）</td>
+            <td>抽出された最優先ボトルネック課題。欠点として責めず、学級会の熟議で1つに絞り、子ども主体で育て方を共創します。</td>
+          </tr>
+          <tr>
+            <td><strong>AN（あった → ない）</strong></td>
+            <td>消失・後退（しぼみかけの花）</td>
+            <td>「③偏重・危機」「④縮小均衡」ベクトルの早期警報。犯人捜しをせず、環境や見通し（先行事象）を整え直します。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="page-footer">
+      <span>学校現場統合版アプリ 使い方ガイドブック｜拡張・3軸三角形モデル（桜美林大学　石黒康夫）</span>
+      <span>Page 5 of 6</span>
+    </footer>
+  </section>
+
+  <!-- =================================================================
+       PAGE 6: 第6章 安心して運用するための約束とよくある質問（Q&A）
+       ================================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2 class="chapter-title" style="margin-top:0;">第6章 安心して運用するための約束とよくある質問（Q&A）</h2>
+
+      <h3 class="step-title">現場で守りたい4つの運用ルール</h3>
+      <div class="callout-box">
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:12.8px;color:#1e293b;">
+          <li><strong>1. レッテル貼りに使わない：</strong>類型や面積率・体積率は、学級や担任の優劣をつける評価表ではありません。「今どこにいて、次にどこを1センチ伸ばすか」をチームで共有する<strong>現在地の地図</strong>として使います。</li>
+          <li><strong>2. 必ず「ある（A）」から語り始める：</strong>事後研や学年団の相談では、課題やSOSから切り出すのではなく、まず「今日見つけた子どもの良さ（ある／A）」と「先生のナイス関わり（★）」の事実から共有します。</li>
+          <li><strong>3. 自動算出を鵜呑みにせず、人の目で補完する（Human-in-the-Loop）：</strong>アプリが出す数値はあくまで見立ての補助線です。ノートや付箋への記述、その日の行事や体調など、画面に映らない文脈を先生の目で補って最終判断してください。</li>
+          <li><strong>4. SOSは「個人攻撃」ではなく「環境調整のヒント」にする：</strong>SOSボタンは特定の子を責める記録ではありません。「どのタイミングで起きやすかったか」「どんな声かけ（★）で3分以内に回復したか」という環境と関わりの工夫を見つけるために活用します。</li>
+        </ul>
+      </div>
+
+      <h3 class="step-title">よくある質問（Q&A）</h3>
+
+      <div style="display:flex;flex-direction:column;gap:11px;margin-top:10px;">
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#ffffff;">
+          <div style="font-size:13px;font-weight:900;color:#064e3b;margin-bottom:3px;">Q1．インターネットにつながらない教室でも使えますか？</div>
+          <p style="margin:0;font-size:12.4px;">
+            <strong>はい、100%オフラインで動作します。</strong>HTMLファイルを端末に保存しておけば、Wi-Fiがない教室でもそのままブラウザで開いてすべての機能（リアルタイム観察・デモツアー・データ連携・処方箋作成・A4印刷）を使えます。入力データが外部サーバーへ送信されることも一切ありません。
+          </p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#ffffff;">
+          <div style="font-size:13px;font-weight:900;color:#064e3b;margin-bottom:3px;">Q2．以前、別々のアプリ（授業観察用単体／処方箋システム単体）で保存したデータはどうなりますか？</div>
+          <p style="margin:0;font-size:12.4px;">
+            同じブラウザであれば、これまでの単体アプリと同じ保存領域（localStorage）を共有しているため、<strong>過去に保存した授業観察記録や処方箋履歴もそのまま自動的に引き継がれて一覧に表示</strong>されます。
+          </p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#ffffff;">
+          <div style="font-size:13px;font-weight:900;color:#064e3b;margin-bottom:3px;">Q3．授業参観中、ボタンを押し損ねたり、起きる機会がなかった観点があった場合はどうすればいいですか？</div>
+          <p style="margin:0;font-size:12.4px;">
+            押し間違えた直後なら <span class="ui-pill">↩ 1件戻す</span> で取り消せます。また、一斉講義中心で「⑨自発的貢献」などが起きる機会がなかった場合も、分析画面の<strong>「🛠️ 観察者による最終微調整（Human-in-the-Loop）」</strong>または連携後の<strong>「処方箋システムの9観点ルーブリック」</strong>で普段の様子に合わせて1〜3点へ補正できます（どちらで補正しても双方向に同期されます）。
+          </p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#ffffff;">
+          <div style="font-size:13px;font-weight:900;color:#064e3b;margin-bottom:3px;">Q4．授業観察でまだ何も記録していない状態で「🔗 観察データを処方箋へ反映」を押すとどうなりますか？</div>
+          <p style="margin:0;font-size:12.4px;">
+            未記録のまま連携ボタンを押しても、現在の診断データが白紙で上書きされることはありません。保存済みの観察記録があれば直近の記録を自動選択し、保存記録もない場合は<strong>「🔗 授業観察データの引き継ぎガイド」モーダル</strong>が開き、サンプル授業（成長デモ）での連携体験や新規観察の開始を案内します。
+          </p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#ffffff;">
+          <div style="font-size:13px;font-weight:900;color:#064e3b;margin-bottom:3px;">Q5．「🖨️ A4印刷」を押したとき、どちらのアプリのレポートが印刷されますか？</div>
+          <p style="margin:0;font-size:12.4px;">
+            <strong>現在開いているモードに合わせて自動切替</strong>されます。「① リアルタイム授業観察」を開いているときは<strong>『授業観察＆ブリーフ・ミーティング・レポート（時系列ABCグラフ・ギフトカード入り）』</strong>が、「② 統合診断＆処方箋システム」を開いているときは<strong>『総合診断＆処方箋レポート（面積率・体積率・変位ベクトル・3段階処方箋入り）』</strong>がA4縦レイアウトで出力されます。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>学校現場統合版アプリ 使い方ガイドブック｜拡張・3軸三角形モデル（桜美林大学　石黒康夫）</span>
+      <span>Page 6 of 6</span>
+    </footer>
+  </section>
+
+</body>
+</html>

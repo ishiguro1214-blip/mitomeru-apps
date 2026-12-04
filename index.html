@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>認める指導・実践アプリセット（iPad・オフライン対応版）</title>
+  
+    <!-- iPad / PWA Offline Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="認める指導" />
+    <meta name="theme-color" content="#0f2042" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; overscroll-behavior-y: contain; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    button, a { touch-action: manipulation; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f2042 0%, #163a5f 52%, #065f46 100%);
+      color: #ffffff;
+      padding: calc(26px + env(safe-area-inset-top, 0px)) 20px 26px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .hero-btn:active { transform: scale(0.97); }
+    .hero-btn-accent {
+      background: #10b981;
+      border-color: #34d399;
+      color: #022c22;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.6vw, 29px);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+      max-width: 760px;
+    }
+
+    /* Offline Status Banner */
+    .status-banner {
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .status-banner.ready {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(110, 231, 183, 0.55);
+      color: #ecfdf5;
+    }
+    .status-banner.offline-now {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: rgba(252, 211, 77, 0.6);
+      color: #fef3c7;
+    }
+    .status-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+    .status-dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: #fbbf24; flex-shrink: 0;
+    }
+    .status-banner.ready .status-dot { background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); }
+    .status-mini-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+    }
+
+    main { padding: 24px 20px 44px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      margin: 26px 0 14px;
+      color: #0f172a;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .bar { width: 5px; height: 22px; border-radius: 4px; display: inline-block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag-teal { background: #ecfdf5; color: #065f46; }
+    .tag-amber { background: #fffbeb; color: #92400e; }
+    .tag-violet { background: #f5f3ff; color: #5b21b6; }
+    .tag-pink { background: #fdf2f8; color: #9d174d; }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .fpill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      min-height: 46px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #059669; color: #ffffff; flex: 1; min-width: 170px; }
+    .btn-amber { background: #d97706; color: #ffffff; flex: 1; min-width: 170px; }
+    .btn-violet { background: #7c3aed; color: #ffffff; flex: 1; min-width: 170px; }
+    .btn-pink { background: #db2777; color: #ffffff; flex: 1; min-width: 170px; }
+    .btn-sub {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      padding: 10px 13px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .tip-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .tip-card h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 900; color: #0f172a; }
+    .tip-card p { margin: 0; font-size: 12.8px; color: #475569; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 560px;
+      width: 100%;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 900; }
+    .close-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: none;
+      background: #f1f5f9; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .step-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .step-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: #059669; color: #fff; font-weight: 900; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-body { font-size: 13.5px; color: #1e293b; }
+    .step-body strong { color: #0f172a; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 18px 20px 34px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="kicker">📱 iPad・スマホ・PC対応 ／ 完全オフラインPWA対応</div>
+        <div class="hero-actions">
+          <button type="button" class="hero-btn hero-btn-accent" onclick="openInstallModal()">📲 ホーム画面に追加する方法</button>
+          <a class="hero-btn" href="./ipad-setup-guide.html">📘 はじめての使い方ガイド</a>
+        </div>
+      </div>
+      <h1>認める指導・実践アプリセット</h1>
+      <p class="subtitle">
+        「3軸三角形モデル（学校現場版・幼保版）」と「ある-ない分析（Pro版・幼保家庭版）」を、スマホ・iPad・PCですぐに使える統合ランチャーです。ホーム画面に追加すれば<strong>Wi-Fiなし（オフライン）</strong>でも動きます。
+      </p>
+
+      <div id="offlineStatusBanner" class="status-banner" role="status" aria-live="polite">
+        <div class="status-left">
+          <span class="status-dot"></span>
+          <span id="offlineStatusText">オフライン保存状態を確認しています...</span>
+        </div>
+        <button id="btnRefreshCache" type="button" class="status-mini-btn" onclick="forceRefreshCache()" style="display:none;">🔄 最新版に更新</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 3軸三角形モデル -->
+    <div class="section-title"><span class="bar" style="background:#059669;"></span>1. 拡張・3軸三角形モデル（授業観察・保育観察・診断）</div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag tag-teal">小・中・高校向け 統合版</span>
+          <h2>⏱️ 3軸三角形モデル（学校現場統合版）</h2>
+          <p>リアルタイム授業観察（SOS・3分リカバリー・★ナイス関わり）と統合診断＆処方箋（面積率・体積率「学びの器」・多層比較）を1本に統合。</p>
+          <div class="feature-pills">
+            <span class="fpill">🌱 シンプル / 🔬 詳細</span>
+            <span class="fpill">🌤️ 明るさ調節</span>
+            <span class="fpill">👆 連打タップ最適化</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="./triangle-school.html">🚀 アプリを開く</a>
+          <a class="btn btn-sub" href="./guide-triangle-school.html">📖 使い方ガイド</a>
+          <a class="btn btn-sub" href="./guide-triangle-theory.html">🧭 理論・実践図解</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag tag-amber">保育園・幼稚園向け 統合版（10の姿対応）</span>
+          <h2>🌷 3軸三角形モデル（保育園・幼稚園統合版）</h2>
+          <p>タブレット大きめ／特大ボタンUIで「保育観察」と「診断＆処方箋（幼児・乳児・職員チーム）」を統合。上部バーから「🌱 10の姿」をいつでも参照できます。</p>
+          <div class="feature-pills">
+            <span class="fpill">🌱 かんたん / 🔬 くわしく</span>
+            <span class="fpill">🌱 10の姿連動</span>
+            <span class="fpill">🌤️ あかるさ調節</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-amber" href="./triangle-nursery.html">🚀 アプリを開く</a>
+          <a class="btn btn-sub" href="./guide-triangle-nursery.html">📖 使い方ガイド</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- 2. ある-ない分析アプリ -->
+    <div class="section-title"><span class="bar" style="background:#7c3aed;"></span>2. ある-ない分析アプリ（行動事実の整理・成長可視化）</div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag tag-violet">小・中学校向け Pro版</span>
+          <h2>🧩 ある-ない分析（Pro版）</h2>
+          <p>子どもの行動事実を「ある／ない」2×2マトリクスで整理し、時系列レイヤー比較や3D表示で共有。iPadでも長押しドラッグ＆タップ移動で快適に操作できます。</p>
+          <div class="feature-pills">
+            <span class="fpill">✋ 長押しドラッグ対応</span>
+            <span class="fpill">👆 タップ移動対応</span>
+            <span class="fpill">📴 完全オフラインCSS</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-violet" href="./arunai-school.html">🚀 アプリを開く</a>
+          <a class="btn btn-sub" href="./guide-arunai-school.html">📖 使い方ガイド</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag tag-pink">幼稚園・保育園・家庭向け（10の姿対応）</span>
+          <h2>🌟 ある-ない分析（ようちえん・ほいくえん・おうち版）</h2>
+          <p>やさしい言葉とイラストカード、ごほうびシールで子どもの「できた！」を共有。「🌱 10の姿」カード配置・あったかメッセージ作成にも対応。</p>
+          <div class="feature-pills">
+            <span class="fpill">✋ 長押しドラッグ対応</span>
+            <span class="fpill">🌸 ごほうびシール</span>
+            <span class="fpill">🌱 10の姿 40カード</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-pink" href="./arunai-kids.html">🚀 アプリを開く</a>
+          <a class="btn btn-sub" href="./guide-arunai-kids.html">📖 使い方ガイド</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- iPad操作とデータ保存のヒント -->
+    <section class="tips-grid" aria-label="iPad利用のポイント">
+      <div class="tip-card">
+        <h3>📴 1回開けば、次からはWi-Fi不要</h3>
+        <p>HTTPSで公開したURLをiPadのSafariで一度開き「ホーム画面に追加」すると、全4アプリと使い方ガイドがiPad内に保存されます。電波のない教室・園庭でも起動できます。</p>
+      </div>
+      <div class="tip-card">
+        <h3>✋ iPadでのカード操作（ある-ない分析）</h3>
+        <p>カードは<strong>軽く長押し（約0.15秒）して指でドラッグ</strong>するとそのまま別のマスや別の時期の表へ移動できます。普通に<strong>ポンとタップ</strong>して移動先ボタンを選ぶこともできます。</p>
+      </div>
+      <div class="tip-card">
+        <h3>💾 データの保存と引き継ぎ</h3>
+        <p>入力データはすべてiPad本体（ブラウザ内）に自動保存され、外部サーバーへ送信されません。別の端末へ移したい場合は各アプリ内の「JSON保存／読込」をご利用ください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    認める指導・実践アプリセット（オフラインPWA版 2026.12.04-v15） ｜ 桜美林大学　石黒康夫
+  </footer>
+
+  <!-- iPadホーム画面追加ガイドモーダル -->
+  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" onclick="if (event.target === this) closeInstallModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="installModalTitle">📲 iPadの「ホーム画面」に追加する手順</h3>
+        <button type="button" class="close-btn" onclick="closeInstallModal()" aria-label="閉じる">✕</button>
+      </div>
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <div class="step-body"><strong>Safari</strong> でこのページを開きます（ChromeやLINE内ブラウザではなく、標準の青いコンパスアイコンのSafariを使ってください）。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <div class="step-body">画面右上の <strong>共有ボタン（□から↑が出ているアイコン）</strong> をタップします。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <div class="step-body">メニューを下へスクロールし、<strong>「ホーム画面に追加」</strong> → 右上の <strong>「追加」</strong> をタップします。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">4</span>
+          <div class="step-body">ホーム画面に「認める指導」アイコンが追加されます。<strong>一度オンラインで開いて「オフライン準備完了」になれば、その後は機内モードでも全4アプリが動きます！</strong><br><span style="font-size:12px;color:#475569;">※Android（Chrome）は右上の「⋮」→「アプリをインストール／ホーム画面に追加」から同様に追加できます。PCはそのままブラウザでご利用ください。</span></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    function openInstallModal() {
+      document.getElementById('installModal').classList.add('open');
+    }
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.remove('open');
+    }
+
+    var banner = document.getElementById('offlineStatusBanner');
+    var statusText = document.getElementById('offlineStatusText');
+    var btnRefresh = document.getElementById('btnRefreshCache');
+
+    function setStatus(cls, text, showRefresh) {
+      banner.className = 'status-banner ' + (cls || '');
+      statusText.textContent = text;
+      btnRefresh.style.display = showRefresh ? 'inline-block' : 'none';
+    }
+
+    function querySwStatus() {
+      if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function (ev) {
+        var d = ev.data || {};
+        if (d.ready) {
+          var offlineLabel = navigator.onLine ? '' : '（現在オフライン稼働中）';
+          setStatus(
+            navigator.onLine ? 'ready' : 'offline-now',
+            '✅ オフライン準備完了（全 ' + d.cachedCount + ' ファイルを端末に保存済）' + offlineLabel,
+            navigator.onLine
+          );
+        } else {
+          setStatus('', '⏳ オフライン用データを保存中...（' + (d.cachedCount || 0) + '/' + (d.totalCount || '?') + '）', false);
+        }
+      };
+      navigator.serviceWorker.controller.postMessage({ type: 'GET_CACHE_STATUS' }, [ch.port2]);
+    }
+
+    function forceRefreshCache() {
+      if (!navigator.serviceWorker || !navigator.serviceWorker.controller) {
+        location.reload();
+        return;
+      }
+      setStatus('', '🔄 最新版を確認・再保存しています...', false);
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function () {
+        setStatus('ready', '✅ 最新版へ更新しました！ページを再読み込みします...', false);
+        setTimeout(function () { location.reload(); }, 600);
+      };
+      navigator.serviceWorker.controller.postMessage({ type: 'FORCE_REFRESH' }, [ch.port2]);
+    }
+
+    (function initPwa() {
+      var isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!('serviceWorker' in navigator)) {
+        setStatus('', 'ℹ️ このブラウザはPWAキャッシュ非対応です。iPadのSafariで開いてください。', false);
+        return;
+      }
+      if (!isSecure) {
+        setStatus(
+          'offline-now',
+          'ℹ️ ローカルWi-Fi確認モードで表示中です（完全オフラインPWA化するには「導入・運用ガイド」のHTTPS公開を行ってください）',
+          false
+        );
+        return;
+      }
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        if (navigator.serviceWorker.controller) {
+          querySwStatus();
+        } else {
+          setStatus('', '⏳ 初回オフライン保存を実行しています...', false);
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            setTimeout(querySwStatus, 300);
+          });
+          // Fallback poll after install
+          setTimeout(querySwStatus, 1800);
+        }
+        reg.addEventListener('updatefound', function () {
+          setTimeout(querySwStatus, 1200);
+        });
+      }).catch(function () {
+        setStatus('', '⚠️ オフライン保存の初期化に失敗しました。SafariでHTTPS URLから開き直してください。', false);
+      });
+
+      window.addEventListener('online', querySwStatus);
+      window.addEventListener('offline', querySwStatus);
+    })();
+  </script>
+</body>
+</html>

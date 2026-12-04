@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>拡張・3軸三角形モデル 保育園・幼稚園統合版アプリ 使い方ガイドブック</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --sub: #334155;
+      --muted: #64748b;
+      --border: #e5e0d5;
+      --forest: #1b3b36;
+      --emerald: #059669;
+      --indigo: #4f46e5;
+      --rose: #e11d48;
+      --orange: #ea580c;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #1b3b36 0%, #244b5a 55%, #166534 100%);
+      color: #fff;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .topbar-title { font-weight: 900; font-size: 15px; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.primary { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
+    .wrap {
+      max-width: 960px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1b3b36 0%, #244b5a 60%, #166534 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+    }
+    .hero h1 { margin: 8px 0 6px; font-size: 24px; line-height: 1.35; }
+    .kicker {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--forest);
+      padding-left: 11px;
+      border-left: 5px solid var(--emerald);
+    }
+    h3 { margin: 16px 0 8px; font-size: 15.5px; color: #1e293b; }
+    p { margin: 0 0 10px; color: var(--sub); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f5f2eb; font-weight: 900; color: var(--forest); }
+    .tip {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin: 10px 0;
+      color: #78350f;
+      font-size: 13.5px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .mini-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #faf7f0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; color: var(--sub); }
+    li { margin-bottom: 5px; }
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; font-size: 12px; line-height: 1.5; }
+      .wrap { margin: 0; max-width: none; gap: 10px; }
+      .card { break-inside: avoid; box-shadow: none; padding: 13px 15px; }
+      .hero { background: #1b3b36 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 16px 18px; }
+    }
+  </style>
+
+    <!-- iPad / PWA Offline Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="3軸三角形 幼保版ガイド" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+</head>
+<body>
+
+<style id="ipad-guide-backbar-style">
+  #ipadGuideNavBar {
+    position: sticky;
+    top: 0;
+    z-index: 9600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  #ipadGuideNavBar .gnav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #ipadGuideNavBar a, #ipadGuideNavBar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    touch-action: manipulation;
+  }
+  #ipadGuideNavBar .gnav-back { background: #10b981; color: #052e16; }
+  #ipadGuideNavBar .gnav-home { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); }
+  @media print { #ipadGuideNavBar { display: none !important; } }
+</style>
+<nav id="ipadGuideNavBar" class="no-print" aria-label="ガイドナビゲーション">
+  <div class="gnav-group">
+    <a class="gnav-back" href="./triangle-nursery.html" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">← 幼保版アプリへ戻る</a>
+    <a class="gnav-home" href="./index.html">🏠 アプリ一覧</a>
+  </div>
+</nav>
+
+  <div class="topbar no-print">
+    <div class="topbar-title">📖 保育園・幼稚園統合版アプリ 使い方ガイドブック</div>
+    <div class="topbar-actions">
+      <a class="btn" href="./triangle-nursery.html">🏠 アプリ本体へ戻る</a>
+      <button type="button" class="btn primary" onclick="window.print()">🖨️ A4で印刷する</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">🌼 保育園・幼稚園・認定こども園 実践マニュアル（完全オフライン対応）</span>
+      <h1>拡張・3軸三角形モデル 保育観察＆統合診断・処方箋システム<br>使い方ガイドブック</h1>
+      <p style="color:#d1fae5;margin:0;font-size:13.5px;">対象：担任・副担任・フリー保育士・主任・園長 ｜ 理論・監修：桜美林大学　石黒康夫</p>
+    </section>
+
+    <section class="card" style="background:linear-gradient(135deg,#ecfdf5 0%,#fffbeb 100%);border:2px solid #6ee7b7;">
+      <h2 style="border-left-color:#059669;">⚡ 30秒でわかる！はじめての方の超かんたん早見</h2>
+      <p style="font-size:13.5px;margin-bottom:10px;">最初は画面上部の<strong>「🌱 かんたん」表示のまま</strong>で大丈夫です。使う場面に合わせて次の2つから選べます。</p>
+      <div class="grid-3">
+        <div class="mini-box" style="background:#fff;border-color:#a7f3d0;">
+          <span class="badge" style="background:#059669;">👀 保育を見ながら</span>
+          <strong style="display:block;font-size:14px;margin-bottom:4px;">① リアルタイム保育観察</strong>
+          <p style="font-size:12.5px;margin:0;">遊びや生活で子どもの良い姿・SOS・保育者の関わりを見つけたら、大きめボタンを<strong>ポンと押すだけ</strong>です。</p>
+        </div>
+        <div class="mini-box" style="background:#fff;border-color:#fcd34d;">
+          <span class="badge" style="background:#d97706;">🩺 あとで振り返るとき</span>
+          <strong style="display:block;font-size:14px;margin-bottom:4px;">② 統合診断＆処方箋</strong>
+          <p style="font-size:12.5px;margin:0;">9つの項目を選ぶだけで、クラスの強みと環境・声かけのヒントが自動で出ます（<strong>🌱 10の姿</strong>も上から参照できます）。</p>
+        </div>
+        <div class="mini-box" style="background:#fff;border-color:#c7d2fe;">
+          <span class="badge" style="background:#4f46e5;">🎬 まず見てみたい</span>
+          <strong style="display:block;font-size:14px;margin-bottom:4px;">1分デモツアー</strong>
+          <p style="font-size:12.5px;margin:0;">アプリ上部の<strong>「🎬 デモツアー」</strong>を押すと、保育観察から振り返りまでの流れを解説付きで自動実演します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>第1章 アプリの全体像とタブレット操作のコツ</h2>
+      <p>
+        本アプリは、保育室や園庭で子どもの良さを見つける<strong>「① リアルタイム保育観察＆リフレクション」</strong>と、クラスづくり・複数目線のすり合わせ・年長児ききとり・園内カンファレンスに活用できる<strong>「② 統合診断＆処方箋システム」</strong>を1つのHTMLファイルに統合した完全オフラインアプリです。録画・録音は一切行わず、園児の個人名も入力しません。
+      </p>
+      <div class="grid-3">
+        <div class="mini-box">
+          <span class="badge" style="background:#059669;">タブレット大きめUI</span>
+          <div style="font-weight:900;margin-bottom:4px;">片手・立ち姿勢でも押しやすい</div>
+          <div style="font-size:13px;">イラスト付きの大型ボタン（高さ112px以上）を採用。上部バーの「🔤 ボタン：おおきめ／特大」でいつでもさらに拡大できます。</div>
+        </div>
+        <div class="mini-box">
+          <span class="badge" style="background:#4f46e5;">幼児・乳児・職員 3モード</span>
+          <div style="font-weight:900;margin-bottom:4px;">全クラス＆職員室に対応</div>
+          <div style="font-size:13px;">幼児（3〜5歳）・乳児（1〜2歳）・保育士チーム（職員室の心理的安全性）の3モードをワンタップで切り替えられます。</div>
+        </div>
+        <div class="mini-box">
+          <span class="badge" style="background:#d97706;">W多層ギャップ診断</span>
+          <div style="font-weight:900;margin-bottom:4px;">複数目線 ＆ ニコニコ3択</div>
+          <div style="font-size:13px;">「副担任・同僚との見取り比較」と「年長児向け 絵文字3択ききとり（画面指差し可）」の両方を三角形チャートに重ねられます。</div>
+        </div>
+      </div>
+      <div class="tip">
+        <strong>💡 まずは1分でお試し！</strong> 画面最上部の「🎬 デモツアー」またはタイトル画面の「⚡ ライブ倍速実演付きでデモ開始（年長・成長）」を押すと、保育観察から処方箋作成までの全5ステップを音声なしの自動ガイドで体験できます。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>第2章 ① リアルタイム保育観察＆リフレクションの使い方</h2>
+      <h3>1. 保育中のワンタップ記録</h3>
+      <table>
+        <thead>
+          <tr><th style="width:24%;">ボタンエリア</th><th>ボタンの種類とタップするタイミング</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>4場面切替バー</strong></td>
+            <td><code>🧸 自由あそび</code> ／ <code>🎵 あつまり</code> ／ <code>🎨 主活動</code> ／ <code>🍽️ 生活・切替</code><br>活動の流れが切り替わったときにタップすると、場面ごとの三角形の変化（変位ベクトル）が自動分析されます。</td>
+          </tr>
+          <tr>
+            <td><strong>大きめ3×3<br>「ある（A）」ボタン</strong></td>
+            <td>
+              <strong style="color:#be123c;">第1軸（うけとめ・ピンク）：</strong>①🌷失敗へのやさしさ ／ ②👂きく・共感の反応 ／ ③💛ありがとう・承認<br>
+              <strong style="color:#c2410c;">第2軸（じぶん表出・オレンジ）：</strong>④🙋たすけて・いやだ表出 ／ ⑤💡「こう思う」の表出 ／ ⑥✨すき・ワクワク表現<br>
+              <strong style="color:#047857;">第3軸（見通し・自律・グリーン）：</strong>⑦⏰見通しで切り替え ／ ⑧🤝やさしい声かけ・順番 ／ ⑨🌱おてつだい・遊び工夫
+            </td>
+          </tr>
+          <tr>
+            <td><strong>⚠️ SOS・安全サイン</strong></td>
+            <td><strong>第1軸：</strong>からかい・仲間外れ・手が出る ／ <strong>第2軸：</strong>萎縮・顔色・がまん・入れない ／ <strong>第3軸：</strong>切替困難・混乱・危険行動<br>※発生から<strong>3分以内</strong>に「★保育者のナイス関わり」または「⑧やさしい声かけ」があれば<strong>🛡️リカバリー済</strong>と自動判定されます。</td>
+          </tr>
+          <tr>
+            <td><strong>下段アクションバー</strong></td>
+            <td><code>★ 保育者のナイス関わり</code>（気持ちの代弁・温かいストップ・環境調整等）／ <code>💡 メモ</code> ／ <code>↩ 1つ戻す</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>2. 観察後の「2. 分析・振り返り」画面</h3>
+      <ul>
+        <li><strong>🛠️ 保育者の目で最終微調整（Human-in-the-Loop）：</strong>自動算出された9観点（1〜3点）を、実際の保育の文脈に合わせてボタンで補正できます。</li>
+        <li><strong>📈 時系列ABC・リカバリー連鎖グラフ：</strong>「★保育者の関わり」直後5分間にどれだけ子どもの「ある（A）」が増えたかを可視化します。</li>
+        <li><strong>🎁 保育者へのギフトカード：</strong>今日光っていた「ある（A）トップ3」と「★ナイス関わり」を温かい文章で自動生成。コピーやA4印刷でそのまま担任へ手渡せます。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>第3章 ② 統合診断＆処方箋システム（3モード・W多層診断）</h2>
+      <p>
+        観察画面から <strong>「🔗 観察を処方箋へ ➔」</strong> でデータを引き継ぐか、右側の9観点ルーブリック（1〜3点）を直接タップして診断します。
+      </p>
+      <table>
+        <thead>
+          <tr><th style="width:26%;">機能・指標</th><th>保育現場での読み解き方と活用ポイント</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>📐 面積率（2次元）<br>⛺ 体積率（育ちの器）</strong></td>
+            <td>面積率は3つの掛け算エリア（安心基地・遊び共創・温かい伝え合い）のエネルギー総量。体積率は「安心の床 × 見通し・規律の柱」がつくる<strong>育ちの器</strong>の容量で、「最小軸を＋3点支えると器が何倍に広がるか」を自動予測します。</td>
+          </tr>
+          <tr>
+            <td><strong>👥 副担任・同僚の見取り<br>（複数目線ギャップ）</strong></td>
+            <td>タブ②「多層診断」で副担任・主任・フリー保育士の見取りを重ね合わせます。主担任より受容・開示が1.5点以上低い場合、<strong>🚨隠れ萎縮（見落とし）アラート</strong>が自動発動します。</td>
+          </tr>
+          <tr>
+            <td><strong>😊 年長児ニコニコ3択<br>（タブレット指差し可）</strong></td>
+            <td>タブ②で「😊 年長児ニコニコ3択」へ切替、または上部の「📋 複数目線・ニコニコシート」を開くと、年長児に画面を見せて「😢あんまり ／ 🙂ときどき ／ 😄いつも・だいすき」を指差し回答してもらえ、そのままチャートに重ねられます。</td>
+          </tr>
+          <tr>
+            <td><strong>🪞 保育者自身の鏡像</strong></td>
+            <td>保育者自身の関わり（受容・自己開示・見通しと環境構成）を3軸で振り返って重ねると、クラスの姿との鏡像フィードバックが得られます。</td>
+          </tr>
+          <tr>
+            <td><strong>🗺️ 全6類型の処方箋</strong></td>
+            <td>類型1（自律的安心集団）〜類型6（無関心・孤立）ごとに、OK/NG関わり・今週〜1ヶ月後の3段階ロードマップ・保育室ですぐ使える声かけ例を自動出力します。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>第4章 園内で安心して運用するための4つの約束</h2>
+      <ol>
+        <li><strong>担任の評価やレッテル貼りに使わない：</strong>優劣をつける評価表ではなく、環境構成と関わりをチームで工夫するための「現在地の地図」として使います。</li>
+        <li><strong>必ず「ある（A）」から語り始める：</strong>園内カンファレンスでは、まず「今日見つけた子どもの良さ（ある／A）」と「先生のナイス関わり（★）」の事実から共有します。</li>
+        <li><strong>保育者の目で温かく補完する（Human-in-the-Loop）：</strong>数値はあくまで補助線です。体調・季節・行事などの文脈に合わせて微調整して活用してください。</li>
+        <li><strong>SOSは「環境調整のヒント」にする：</strong>特定の子を責める記録ではなく、「どの場面・どの道具配置で起きやすかったか」「どんな代弁で3分以内に落ち着いたか」を見つける手がかりにします。</li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      拡張・3軸三角形モデル 保育園・幼稚園統合版アプリ 使い方ガイドブック ｜ 桜美林大学　石黒康夫
+    </div>
+  </main>
+</body>
+</html>

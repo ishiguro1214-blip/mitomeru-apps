@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ある-ない分析（幼稚園・保育園・おうち版）使い方ガイド</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#db2777" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: #fffcf7;
+      color: #3b2f2f;
+      line-height: 1.75;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(90deg, #be185d 0%, #db2777 55%, #f59e0b 100%);
+      color: #fff;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 2px 10px rgba(190, 24, 93, 0.2);
+    }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(255,255,255,0.16); color: #fff; cursor: pointer;
+    }
+    .btn-primary { background: #fef08a; border-color: #fde047; color: #713f12; }
+    .wrap { max-width: 880px; margin: 22px auto; padding: 0 16px; }
+    .card {
+      background: #fff; border: 1.5px solid #fed7aa; border-radius: 20px;
+      padding: 20px 22px; margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.05);
+    }
+    .quick-card {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fffbeb 100%);
+      border: 2px solid #f9a8d4;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 24px); font-weight: 900; color: #9d174d; }
+    h2 { margin: 0 0 12px; font-size: 17px; font-weight: 900; color: #9d174d; border-left: 5px solid #ec4899; padding-left: 10px; }
+    p, li { font-size: 14px; color: #44403c; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .step {
+      background: #fff; border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 14px 15px;
+    }
+    .step-num {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      background: #ec4899; color: #fff; font-size: 11px; font-weight: 900; margin-bottom: 6px;
+    }
+    .step strong { display: block; font-size: 14.5px; color: #3b2f2f; margin-bottom: 4px; }
+    .quad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+    .qbox { border-radius: 16px; padding: 14px 16px; border: 2px solid; }
+    .q-aa { background: #ecfdf5; border-color: #6ee7b7; }
+    .q-na { background: #f0f9ff; border-color: #7dd3fc; }
+    .q-an { background: #fff1f2; border-color: #fda4af; }
+    .q-nn { background: #fffbeb; border-color: #fcd34d; }
+    .qbox strong { display: block; font-size: 14.5px; margin-bottom: 4px; color: #1c1917; }
+    .voice { background: rgba(255,255,255,0.88); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #292524; }
+    .tip {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 14px;
+      padding: 12px 14px; font-size: 13.5px; color: #78350f; font-weight: 700; margin-top: 12px;
+    }
+    ul { padding-left: 20px; margin: 6px 0; }
+    li { margin-bottom: 6px; }
+    @media print { .topbar { display: none; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>🌸 ある-ない分析（幼稚園・保育園・おうち版）使い方ガイド</strong>
+    <div class="topbar-actions">
+      <a class="btn btn-primary" href="./arunai-kids.html">🚀 アプリをひらく</a>
+      <button type="button" class="btn" onclick="window.print()">🖨️ A4いんさつ</button>
+      <a class="btn" href="./index.html">🏠 いちらんへ</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="card quick-card">
+      <h1>🌟 いっしょに楽しむ 3ステップ</h1>
+      <p>「できなかったこと」を叱るのではなく、<strong>「できるようになったこと」「いつもがんばっていること」</strong>を親子や園で一緒に見つけて喜ぶアプリです。</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">ステップ 1</span>
+          <strong>ばめん（テーマ）をえらぶ</strong>
+          「朝のじゅんび」「お片づけ」「お友だちとのあそび」など、身近な1つの場面から始めましょう。
+        </div>
+        <div class="step">
+          <span class="step-num">ステップ 2</span>
+          <strong>カードを置いてシールをはろう</strong>
+          4つのおへやへカードを並べます（iPadは<strong>軽く長押しでドラッグ</strong>または<strong>タップ</strong>）。置いたカードをタップすると🌸ごほうびシールも貼れます！
+        </div>
+        <div class="step">
+          <span class="step-num">ステップ 3</span>
+          <strong>あったかメッセージを贈る</strong>
+          下の欄にメッセージを書いて「🖨️ シート印刷」を押すと、<strong>A4「わたしの・ぼくのある-ないシート」</strong>をそのまま印刷・PDF保存できます。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. 4つのおへやの見かた ＆ やさしい声かけ例</h2>
+      <div class="quad-grid">
+        <div class="qbox q-aa">
+          <strong>🍀 いつもできてるね（AA）</strong>
+          まえからずっと続けているすてきな姿。「当たり前」と思わず認めてあげましょう。
+          <div class="voice">💬「毎日くつをそろえていて、すごくかっこいいよ！」</div>
+        </div>
+        <div class="qbox q-na">
+          <strong>🌟 できるようになったね（NA）</strong>
+          新しくできるようになった成長の証！いちばん大きく喜んでほめるおへやです。
+          <div class="voice">💬「まえはむずかしかったのに、ひとりで着替えられたね！うれしいな！」</div>
+        </div>
+        <div class="qbox q-an">
+          <strong>☁️ ちょっとお休み中（AN）</strong>
+          まえはできていたけれど少しお休み中。できた経験があるので、あせらず応援します。
+          <div class="voice">💬「お片づけ、ちょっとお休み中かな？まえみたいに上手にできるから、いっしょにやってみようか」</div>
+        </div>
+        <div class="qbox q-nn">
+          <strong>🎀 これができるとうれしい!!（NN）</strong>
+          これから挑戦したいワクワクの目標。大人がやり方をやさしく見せながら練習します。
+          <div class="voice">💬「次は『自分からあいさつ』ができるとすてきだね。明日の朝、いっしょにチャレンジしよう！」</div>
+        </div>
+      </div>
+      <div class="tip">💡 <strong>はじめて触るときは</strong>：タイトル画面の「✨ はなちゃんの成長サンプルを見る」から、ごほうびシールやメッセージが入った実例をすぐ体験できます。</div>
+    </div>
+
+    <div class="card">
+      <h2>2. 園・おうちでうれしい機能</h2>
+      <ul>
+        <li><strong>🧒 こどもモード（ひらがな表示）</strong>：上部の「こどもモード」を押すとひらがな中心・大きめ表示になり、子どもと画面を一緒に見やすくなります。</li>
+        <li><strong>🌱 10の姿 参照モーダル</strong>：保育所保育指針・幼稚園教育要領の「幼児期の終わりまでに育ってほしい姿（10の姿）」と40カードが連動しており、その場でボードに配置できます。</li>
+        <li><strong>✨ 声かけ自動提案</strong>：あったかメッセージ欄の「できたことから声かけ例をつくる」を押すと、並んだカードに合わせた声かけ文を自動作成します。</li>
+        <li><strong>☀️ あかるさ・あたたかい色味</strong>：寝る前に親子で見るときは「ねんね前（65%＋暖色）」で目にやさしく表示できます（印刷時は通常の明るさになります）。</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

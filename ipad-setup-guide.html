@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>はじめての使い方・ホーム画面追加ガイド｜認める指導・実践アプリセット</title>
+  <!-- iPad / PWA Offline Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="使い方ガイド" />
+  <meta name="theme-color" content="#0f2042" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.75;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(90deg, #0f2042 0%, #163a5f 60%, #065f46 100%);
+      color: #fff;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+    }
+    .topbar a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px;
+      background: #10b981; color: #052e16; font-weight: 900; font-size: 13px; text-decoration: none;
+    }
+    .wrap { max-width: 860px; margin: 22px auto; padding: 0 16px; }
+    .card {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 18px;
+      padding: 20px 22px; margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(20px, 3vw, 24px); font-weight: 900; color: #0f2042; }
+    h2 { margin: 0 0 12px; font-size: 17px; font-weight: 900; color: #0f2042; border-left: 5px solid #059669; padding-left: 10px; }
+    h3 { margin: 16px 0 6px; font-size: 15px; font-weight: 800; color: #1e293b; }
+    p, li { font-size: 14px; color: #334155; }
+    ol, ul { padding-left: 20px; margin: 6px 0; }
+    li { margin-bottom: 6px; }
+    .note {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 12px;
+      padding: 12px 14px; font-size: 13.5px; color: #065f46; font-weight: 700; margin-top: 10px;
+    }
+    .warn {
+      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px;
+      padding: 12px 14px; font-size: 13.5px; color: #92400e; font-weight: 700; margin-top: 10px;
+    }
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px;
+    }
+    .mini {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px;
+    }
+    .mini strong { display: block; font-size: 14.5px; color: #0f2042; margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 900; color: #0f2042; }
+    @media print { .topbar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>📘 はじめての使い方・ホーム画面追加ガイド</strong>
+    <a href="./index.html">🏠 アプリ一覧へ戻る</a>
+  </div>
+
+  <main class="wrap">
+    <div class="card">
+      <h1>認める指導・実践アプリセットの使い方</h1>
+      <p>このアプリセットには、<strong>「3軸三角形モデル（学校版・幼保版）」</strong>と<strong>「ある-ない分析（小中学校Pro版・幼稚園/保育園/おうち版）」</strong>の4つのアプリと使い方ガイドが入っています。会員登録やログインは不要で、QRコードやURLを開いてすぐに使えます。</p>
+      <div class="note">✅ iPad・iPhone・Android・パソコンのどれでも動作します。一度オンラインで開いて「ホーム画面に追加」すると、全4アプリが端末内に保存され、<strong>Wi-Fiのない教室・体育館・園庭でもオフラインで利用可能</strong>です。</div>
+    </div>
+
+    <div class="card">
+      <h2>1. どのアプリを選べばいい？（早見表）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>お使いの場面・対象</th>
+            <th>おすすめのアプリ</th>
+            <th>できること</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>小・中・高校の先生・教職学生</strong><br>授業観察や学級づくりの振り返り</td>
+            <td><strong>3軸三角形（学校現場統合版）</strong></td>
+            <td>授業を見ながらワンタップ観察／9問答えるだけで学級の強みと次の一手（処方箋）を提示</td>
+          </tr>
+          <tr>
+            <td><strong>保育園・幼稚園の先生</strong><br>保育の振り返り・園内カンファレンス</td>
+            <td><strong>3軸三角形（保育園・幼稚園統合版）</strong></td>
+            <td>大きめボタンで保育観察／幼児・乳児・職員チーム別の診断＆「10の姿」参照</td>
+          </tr>
+          <tr>
+            <td><strong>小・中学校の先生・児童生徒</strong><br>学期ごとの行動変化・面談資料づくり</td>
+            <td><strong>ある-ない分析（Pro版）</strong></td>
+            <td>適切な行動を「過去×現在」の4象限に整理し、成長推移やA4成長レポートを出力</td>
+          </tr>
+          <tr>
+            <td><strong>幼稚園・保育園の先生・保護者の方</strong><br>子どもと一緒に「できた！」を喜ぶ</td>
+            <td><strong>ある-ない分析（幼保・おうち版）</strong></td>
+            <td>ひらがな切替・ごほうびシール・あったかメッセージ付きA4シート作成＆「10の姿」連動</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. ホーム画面に追加して「オフライン」で使う手順</h2>
+
+      <h3>📱 iPad・iPhone の場合（Safari）</h3>
+      <ol>
+        <li>標準ブラウザの <strong>Safari（青いコンパスアイコン）</strong> でトップページを開きます。<br><span style="font-size:12.5px;color:#64748b;">※LINEやメール内の簡易ブラウザで開いた場合は、右下のコンパスマーク等から「Safariで開く」を選んでください。</span></li>
+        <li>上部バナーが <strong>「✅ オフライン準備完了」</strong> になったことを確認します（約1〜2秒）。</li>
+        <li>画面右上（iPhoneは画面下部中央）の <strong>共有ボタン（□から↑が出ているマーク）</strong> をタップします。</li>
+        <li>メニュー内の <strong>「ホーム画面に追加」</strong> → 右上の <strong>「追加」</strong> をタップします。</li>
+      </ol>
+      <div class="note">🎉 完了！ホーム画面の「認める指導」アイコンからいつでも全画面アプリとして起動でき、Wi-Fiなし・機内モードでもそのまま動きます。</div>
+
+      <h3>🤖 Androidスマホ・タブレット の場合（Chrome）</h3>
+      <ol>
+        <li><strong>Google Chrome</strong> でトップページを開き、「✅ オフライン準備完了」の表示を待ちます。</li>
+        <li>右上のメニュー（<strong>⋮</strong>）→ <strong>「アプリをインストール」</strong>（または「ホーム画面に追加」）をタップします。</li>
+      </ol>
+
+      <h3>💻 パソコン（Mac / Windows）の場合</h3>
+      <p>そのまま Chrome / Edge / Safari などのブラウザでご利用いただけます。よく使う場合はブックマーク（お気に入り）に登録しておくと便利です。</p>
+    </div>
+
+    <div class="card">
+      <h2>3. 安心して使うためのポイント（プライバシー・データ保存）</h2>
+      <div class="grid-2">
+        <div class="mini">
+          <strong>🔒 個人情報は外部へ一切送信されません</strong>
+          入力した観察記録やカード内容は、すべてお使いの端末（ブラウザ内）だけに保存されます。インターネット上のサーバーに子どもの情報が送られることはありません。
+        </div>
+        <div class="mini">
+          <strong>💾 データの保存と別の端末への引き継ぎ</strong>
+          同じ端末・同じブラウザで開けば前回の続きが自動で残ります。別の端末へ移したいときや大切な記録を残したいときは、各アプリ内の「JSON保存／読込」をご利用ください。
+        </div>
+        <div class="mini">
+          <strong>🌱 はじめての方は「シンプル／かんたん」のまま</strong>
+          全4アプリとも、最初は迷わず使える「シンプル／かんたん」表示になっています。慣れてきたら上部の「🔬 詳細／くわしく」に切り替えると高度な分析も使えます。
+        </div>
+        <div class="mini">
+          <strong>🌤️ 見やすい明るさ・暖色フィルター調節</strong>
+          各アプリ上部の「明るさ」ボタンから画面のまぶしさを調節できます。印刷・PDF出力時は自動で通常の明るさに戻ります。
+        </div>
+      </div>
+      <div class="warn">⚠️ ブラウザの「履歴とWebサイトデータを消去」を行うと端末内の記録も消える場合があります。長期保存したい記録は「JSON保存」または「印刷／PDF保存」で手元に残しておくと安心です。</div>
+    </div>
+  </main>
+</body>
+</html>
