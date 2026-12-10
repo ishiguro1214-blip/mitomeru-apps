@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>あるある発見ボード（幼稚園・保育園・低学年・おうち専用）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="あるある発見ボード" />
+  <meta name="theme-color" content="#f43f5e" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <style>
+    /* =====================================================================
+       1. Warm Design Tokens & Reset (100% Offline / Zero External CDN)
+       ===================================================================== */
+    :root {
+      --bg-page: #fffcf7;
+      --bg-card: #ffffff;
+      --bg-soft: #fef7ec;
+      --text-main: #292524;
+      --text-sub: #57534e;
+      --text-muted: #78716c;
+      --border-light: #f1e6d6;
+      --border-mid: #e7d5be;
+
+      /* AA: いつも「ある」ね！（左枠・リーフグリーン） */
+      --aa-main: #15803d;
+      --aa-accent: #10b981;
+      --aa-bg: #f0fdf4;
+      --aa-border: #86efac;
+      --aa-pill: #dcfce7;
+
+      /* NA: あたらしく「ある」ね！（右枠・コーラルピンク） */
+      --na-main: #be123c;
+      --na-accent: #f43f5e;
+      --na-bg: #fff1f2;
+      --na-border: #fda4af;
+      --na-pill: #ffe4e6;
+
+      /* Heart / Warm Amber */
+      --heart-main: #db2777;
+      --heart-bg: #fdf2f8;
+      --heart-border: #f9a8d4;
+      --amber-main: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(120, 82, 40, 0.06);
+      --shadow-md: 0 8px 24px rgba(120, 82, 40, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+      transition: filter 0.2s ease;
+    }
+
+    body.kids-mode {
+      font-size: 17px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* Brightness / Warm filter overlay */
+    #brightnessOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: background-color 0.25s ease;
+    }
+
+    /* =====================================================================
+       2. Sticky Header Bar
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #065f46 0%, #059669 36%, #ec4899 78%, #f59e0b 100%);
+      color: #ffffff;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .tbtn:hover { background: rgba(255, 255, 255, 0.28); }
+    .tbtn.active { background: #fef08a; color: #713f12; border-color: #fde047; }
+    .tbtn.print-cta { background: #ffffff; color: #be123c; border-color: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+
+    /* =====================================================================
+       3. Main Layout & Profile Strip
+       ===================================================================== */
+    .main-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .profile-strip {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .profile-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .field-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 12px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .field-pill input, .field-pill select {
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      outline: none;
+      min-width: 96px;
+    }
+
+    .profile-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .pill-btn:hover { background: var(--bg-soft); }
+    .pill-btn.sample { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .pill-btn.danger { color: #be123c; border-color: #fecdd3; }
+
+    /* =====================================================================
+       4. Four Rules Compact Ribbon (Slide 8 Core Rules)
+       ===================================================================== */
+    .rules-ribbon {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fffbeb 52%, #fdf2f8 100%);
+      border: 1.5px solid #e7d5be;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rules-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rule-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e7d5be;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .rule-chip .rnum {
+      background: #059669;
+      color: #ffffff;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rule-chip.c2 .rnum { background: #ea580c; }
+    .rule-chip.c3 .rnum { background: #db2777; }
+    .rule-chip.c4 .rnum { background: #2563eb; }
+
+    /* =====================================================================
+       5. Workspace Grid: Left 2-Zone Board + Right Card Palette
+       ===================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Main 2-Zone Board Card (Slide 8 Sheet Visual) */
+    .board-shell {
+      background: #ffffff;
+      border: 2px solid #f0dec8;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .board-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .board-heading {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #292524;
+      letter-spacing: 0.02em;
+    }
+
+    .board-counts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cnt-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cnt-pill.aa { background: var(--aa-pill); color: var(--aa-main); border: 1px solid var(--aa-border); }
+    .cnt-pill.na { background: var(--na-pill); color: var(--na-main); border: 1px solid var(--na-border); }
+
+    /* 2-Column Board with Center Moving Arrow */
+    .two-zones-wrap {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 680px) {
+      .two-zones-wrap {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .move-bridge {
+        flex-direction: row !important;
+        padding: 4px 0 !important;
+      }
+      .move-bridge svg {
+        transform: rotate(90deg);
+      }
+    }
+
+    .drop-zone {
+      border-radius: 18px;
+      padding: 12px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .drop-zone.aa {
+      background: var(--aa-bg);
+      border: 2.5px solid var(--aa-border);
+    }
+
+    .drop-zone.na {
+      background: var(--na-bg);
+      border: 2.5px solid var(--na-border);
+    }
+
+    .drop-zone.drag-over {
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
+      transform: scale(1.01);
+    }
+
+    .zone-head {
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed rgba(0, 0, 0, 0.1);
+    }
+
+    .zone-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .drop-zone.aa .zone-badge { background: #bbf7d0; color: #14532d; }
+    .drop-zone.na .zone-badge { background: #fecdd3; color: #881337; }
+
+    .zone-sub {
+      font-size: 11.2px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .move-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 0;
+      user-select: none;
+    }
+
+    .move-bridge-label {
+      font-size: 10px;
+      font-weight: 900;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    /* Sticky Note / Placed Card */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .empty-hint {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px dashed rgba(120, 113, 108, 0.3);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .placed-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 2px solid #e7e5e4;
+      box-shadow: 0 3px 10px rgba(41, 37, 36, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: grab;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .placed-card:hover {
+      box-shadow: 0 6px 16px rgba(41, 37, 36, 0.12);
+    }
+
+    .drop-zone.aa .placed-card { border-left: 6px solid var(--aa-accent); }
+    .drop-zone.na .placed-card { border-left: 6px solid var(--na-accent); }
+
+    .placed-card.move-wish {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3), 0 4px 12px rgba(180, 83, 9, 0.12);
+    }
+
+    .placed-card.pop-in {
+      animation: popCelebrate 0.38s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+
+    @keyframes popCelebrate {
+      0% { transform: scale(0.86); opacity: 0.4; }
+      65% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .placed-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .placed-emoji {
+      font-size: 22px;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+
+    .placed-text {
+      font-size: 14px;
+      font-weight: 900;
+      color: #1c1917;
+      line-height: 1.4;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    body.kids-mode .placed-text {
+      font-size: 16px;
+    }
+
+    .placed-sticker-badge {
+      font-size: 19px;
+      line-height: 1;
+      flex-shrink: 0;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+
+    .placed-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed #f5f5f4;
+    }
+
+    .card-mini-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #d6d3d1;
+      background: #fafaf9;
+      color: #44403c;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-mini-btn:hover { background: #f5f5f4; }
+    .card-mini-btn.move-to-aa {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+    .card-mini-btn.wish-on {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    .card-mini-btn.del {
+      color: #be123c;
+      border-color: #fecdd3;
+      background: #fff1f2;
+    }
+
+    /* Heart Discovery Box (Inside Board Bottom) */
+    .heart-box {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #fffbeb 100%);
+      border: 2px solid var(--heart-border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .heart-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #9d174d;
+    }
+
+    .heart-sentence {
+      background: #ffffff;
+      border: 1.5px solid #fbcfe8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #292524;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .heart-input {
+      border: 2px solid #f472b6;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #be185d;
+      background: #fdf2f8;
+      min-width: 170px;
+      flex: 1;
+      outline: none;
+    }
+
+    .heart-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .heart-chip {
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #9d174d;
+      border: 1.5px solid #f9a8d4;
+    }
+
+    .heart-chip.active {
+      background: #db2777;
+      color: #ffffff;
+      border-color: #db2777;
+    }
+
+    .feedback-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 1.5px solid #e7d5be;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #ffffff;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* =====================================================================
+       6. Three Parent-Child Questions Panel (Slide 8 Section 2)
+       ===================================================================== */
+    .questions-card {
+      background: #ffffff;
+      border: 2px solid #fde68a;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .questions-title {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .q-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .q-box.q2 { background: #f0f9ff; border-color: #7dd3fc; }
+    .q-box.q3 { background: #f0fdf4; border-color: #86efac; }
+
+    .q-kicker {
+      font-size: 11px;
+      font-weight: 900;
+      color: #b45309;
+    }
+    .q-box.q2 .q-kicker { color: #0369a1; }
+    .q-box.q3 .q-kicker { color: #15803d; }
+
+    .q-prompt {
+      font-size: 13.2px;
+      font-weight: 900;
+      color: #1c1917;
+      line-height: 1.45;
+    }
+
+    .q-input {
+      width: 100%;
+      border: 1.5px solid rgba(0, 0, 0, 0.14);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .q-add-btn {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      background: #f43f5e;
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       7. Right Pane: Living Action Card Palette & Custom Card Creator
+       ===================================================================== */
+    .palette-shell {
+      background: #ffffff;
+      border: 2px solid #f0dec8;
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .palette-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .palette-head h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #292524;
+    }
+
+    /* Custom Card Form with Doll Test Checker */
+    .custom-creator {
+      background: #fef7ec;
+      border: 1.5px solid #f0dec8;
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .creator-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .emoji-select {
+      width: 52px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-mid);
+      background: #ffffff;
+      font-size: 19px;
+      text-align: center;
+    }
+
+    .custom-text-input {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-mid);
+      background: #ffffff;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .doll-hint {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.8px;
+      font-weight: 800;
+      color: #92400e;
+      line-height: 1.48;
+    }
+
+    .doll-hint.show { display: block; }
+
+    .creator-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .add-zone-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .add-zone-btn.aa { background: #15803d; }
+    .add-zone-btn.na { background: #e11d48; }
+
+    /* Category Tabs */
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .cat-tab {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f5f5f4;
+      color: #57534e;
+      border: 1px solid #e7e5e4;
+    }
+
+    .cat-tab.active {
+      background: #292524;
+      color: #ffffff;
+      border-color: #292524;
+    }
+
+    .palette-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .preset-item {
+      background: #fafaf9;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: grab;
+    }
+
+    .preset-item.placed {
+      opacity: 0.62;
+      background: #f5f5f4;
+    }
+
+    .preset-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #292524;
+    }
+
+    .preset-actions {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
+    .p-add {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .p-add.aa { background: var(--aa-pill); color: var(--aa-main); border: 1px solid var(--aa-border); }
+    .p-add.na { background: var(--na-pill); color: var(--na-main); border: 1px solid var(--na-border); }
+
+    /* Touch Drag Ghost */
+    .touch-ghost {
+      position: fixed;
+      z-index: 9500;
+      pointer-events: none;
+      background: #ffffff;
+      border: 2.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+      transform: translate(-50%, -65%) scale(1.04);
+      max-width: 260px;
+    }
+
+    /* =====================================================================
+       8. Modals & Toast
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f5f5f4;
+      font-size: 16px;
+      font-weight: 900;
+      color: #57534e;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sticker-opt {
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 2px solid #e7e5e4;
+      background: #fafaf9;
+      font-size: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .sticker-opt span { font-size: 11px; font-weight: 800; color: #57534e; }
+    .sticker-opt.active { border-color: #f59e0b; background: #fffbeb; }
+
+    .rule-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 580px) {
+      .rule-detail-grid { grid-template-columns: 1fr; }
+    }
+    .rule-card {
+      background: #fffcf7;
+      border: 1.5px solid #e7d5be;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.8px;
+    }
+    .rule-card strong { display: block; font-size: 14px; margin-bottom: 4px; color: #1c1917; }
+
+    .doll-compare {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 580px) {
+      .doll-compare { grid-template-columns: 1fr; }
+    }
+    .doll-ng { background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; }
+    .doll-ok { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #1c1917;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9800;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .app-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 16px 12px 24px;
+      border-top: 1px solid var(--border-light);
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       9. Print-Only A4 Landscape Sheet ("あるある発見シート" Slide 8 Style)
+       ===================================================================== */
+    #printSheetArea {
+      display: none;
+    }
+
+    .print-sheet-preview {
+      border: 2px solid #e7d5be;
+      border-radius: 16px;
+      padding: 14px;
+      background: #fffcf7;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print, #brightnessOverlay {
+        display: none !important;
+      }
+      #printSheetArea {
+        display: block !important;
+        width: 100%;
+      }
+    }
+
+    .a4-sheet {
+      background: #fffdf8;
+      border: 2.5px solid #e7d5be;
+      border-radius: 18px;
+      padding: 14px 18px 12px;
+      color: #292524;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .a4-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px dashed #e7d5be;
+      padding-bottom: 8px;
+    }
+
+    .a4-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .a4-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: #292524;
+      letter-spacing: 0.04em;
+    }
+
+    .a4-meta {
+      font-size: 13px;
+      font-weight: 800;
+      color: #44403c;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .a4-zones {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr;
+      gap: 6px;
+      align-items: stretch;
+      min-height: 112mm;
+    }
+
+    .a4-zone {
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .a4-zone.aa {
+      background: #f4fdf6;
+      border: 2.5px solid #86efac;
+    }
+
+    .a4-zone.na {
+      background: #fff5f6;
+      border: 2.5px solid #fda4af;
+    }
+
+    .a4-zone-tag {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin: 0 auto 4px;
+    }
+
+    .a4-zone.aa .a4-zone-tag { background: #bbf7d0; color: #14532d; }
+    .a4-zone.na .a4-zone-tag { background: #fecdd3; color: #881337; }
+
+    .a4-card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 7px;
+      align-content: start;
+    }
+
+    .a4-card {
+      background: #ffffff;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .a4-blank-note {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      color: #a8a29e;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding-bottom: 8px;
+    }
+
+    .a4-heart-bar {
+      background: #fdf2f8;
+      border: 2px solid #f9a8d4;
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #9d174d;
+    }
+
+    .a4-msg-box {
+      background: #ffffff;
+      border: 1.5px solid #e7d5be;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #44403c;
+      line-height: 1.5;
+    }
+
+    .a4-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #57534e;
+      background: #fef7ec;
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="brightnessOverlay"></div>
+
+  <!-- =================================================================
+       TOP BAR
+       ================================================================= -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🔍</div>
+        <div>
+          <div class="brand-title" id="uiAppTitle">あるある発見ボード</div>
+          <div class="brand-sub" id="uiAppSub">幼稚園・保育園・低学年・おうち専用 ｜ 桜美林大学　石黒康夫</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="tbtn" id="btnKidsMode" onclick="toggleKidsMode()">🧒 ひらがなモード</button>
+        <button type="button" class="tbtn" onclick="openModal('rulesModal')">📖 4つのルール</button>
+        <button type="button" class="tbtn" id="btnBrightness" onclick="cycleBrightness()">☀️ あかるさ 100%</button>
+        <button type="button" class="tbtn print-cta" onclick="openPrintModal()">🖨️ 発見シート印刷</button>
+        <a class="tbtn" href="./index.html" id="portalBackLink">🏠 一覧へ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       MAIN APP WORKSPACE
+       ================================================================= -->
+  <main class="main-wrap no-print">
+
+    <!-- Profile / Session Strip -->
+    <section class="profile-strip">
+      <div class="profile-inputs">
+        <label class="field-pill">
+          <span id="lblChildName">おなまえ・クラス</span>
+          <input type="text" id="childNameInput" placeholder="例：はなちゃん / さくら組" oninput="updateMeta('childName', this.value)" />
+        </label>
+        <label class="field-pill">
+          <span id="lblDate">ひづけ</span>
+          <input type="text" id="dateInput" placeholder="2026年12月" oninput="updateMeta('dateLabel', this.value)" />
+        </label>
+        <label class="field-pill">
+          <span>きろく切替</span>
+          <select id="recordSelect" onchange="switchRecord(this.value)"></select>
+        </label>
+      </div>
+
+      <div class="profile-right">
+        <button type="button" class="pill-btn" onclick="createNewRecord()">＋ あたらしいシート</button>
+        <button type="button" class="pill-btn sample" onclick="loadSampleBoard()">✨ サンプル体験</button>
+        <button type="button" class="pill-btn" onclick="exportJson()">💾 保存</button>
+        <label class="pill-btn" style="cursor:pointer;">
+          📂 読込
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="importJson(event)" />
+        </label>
+        <button type="button" class="pill-btn danger" onclick="openModal('resetModal')">↺ リセット</button>
+      </div>
+    </section>
+
+    <!-- 4 Rules Ribbon -->
+    <section class="rules-ribbon" aria-label="あるある発見ボード 4つのルール">
+      <div class="rules-chips">
+        <span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（生きた行動だけ）</span>
+        <span class="rule-chip c2"><span class="rnum">2</span>「だけど」はナシ！（100%喜ぶ）</span>
+        <span class="rule-chip c3"><span class="rnum">3</span>ハート発見ルール（素敵な心に名前）</span>
+        <span class="rule-chip c4"><span class="rnum">4</span>じぶんで選ぶ（自己決定）</span>
+      </div>
+      <button type="button" class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="openModal('rulesModal')">💡 くわしく見る</button>
+    </section>
+
+    <!-- Main Workspace: Left 2-Zone Board + Right Palette -->
+    <div class="workspace-grid">
+
+      <!-- LEFT: 2-Zone "Aru-Aru Discovery Board" -->
+      <section class="board-shell">
+        <div class="board-header">
+          <div class="board-title-group">
+            <!-- Friendly Magnifying Glass & Heart SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="20" cy="20" r="13" fill="#fef08a" stroke="#d97706" stroke-width="3" />
+              <path d="M16 18 C16 14 21 14 20 18 C19 14 24 14 24 18 C24 22 20 25 20 25 C20 25 16 22 16 18 Z" fill="#f43f5e" />
+              <line x1="30" y1="30" x2="42" y2="42" stroke="#b45309" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <div>
+              <h1 class="board-heading" id="uiBoardTitle">あるある発見ボード</h1>
+              <div style="font-size:11.5px;color:#78716c;font-weight:700;" id="uiBoardHint">
+                「ある（できた・やろうとしている）」2枠だけを見て、100%喜びましょう！
+              </div>
+            </div>
+          </div>
+          <div class="board-counts">
+            <span class="cnt-pill aa" id="aaCountBadge">🌱 いつも 0まい</span>
+            <span class="cnt-pill na" id="naCountBadge">🌷 あたらしく 0まい</span>
+          </div>
+        </div>
+
+        <!-- 2 Zones (Left: AA / Center: Move Arrow / Right: NA) -->
+        <div class="two-zones-wrap">
+          <!-- LEFT ZONE: AA -->
+          <div class="drop-zone aa" id="zone-AA" data-zone="AA" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDropZone(event, 'AA')">
+            <div class="zone-head">
+              <div class="zone-badge" id="uiZoneAA">🌱 いつも「ある」ね！</div>
+              <div class="zone-sub" id="uiZoneAASub">まえからずっと続けている良さ・強み【AA】</div>
+            </div>
+            <div class="cards-stack" id="stack-AA"></div>
+          </div>
+
+          <!-- CENTER BRIDGE: NA -> AA Moving Arrow -->
+          <div class="move-bridge" aria-hidden="true">
+            <svg width="42" height="34" viewBox="0 0 46 34">
+              <path d="M 40 24 Q 23 6 8 18" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <path d="M 15 10 L 6 19 L 17 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="move-bridge-label" id="uiMoveLabel">付箋の<br />お引越し</div>
+          </div>
+
+          <!-- RIGHT ZONE: NA -->
+          <div class="drop-zone na" id="zone-NA" data-zone="NA" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDropZone(event, 'NA')">
+            <div class="zone-head">
+              <div class="zone-badge" id="uiZoneNA">🌷 あたらしく「ある」ね！</div>
+              <div class="zone-sub" id="uiZoneNASub">新しく芽生えた行動・自発的なチャレンジ【NA】</div>
+            </div>
+            <div class="cards-stack" id="stack-NA"></div>
+          </div>
+        </div>
+
+        <!-- Heart Naming & 100% Positive Message Box -->
+        <div class="heart-box">
+          <div class="heart-heading">
+            <span id="uiHeartTitle">💖 ハート発見ルール：素敵な心に名前をつけよう！</span>
+            <button type="button" class="pill-btn" style="background:#ffffff;border-color:#f9a8d4;color:#9d174d;font-size:11.5px;" onclick="generateWarmFeedback()">
+              ✨ 「だけど」ナシの承認メッセージを作成
+            </button>
+          </div>
+
+          <div class="heart-sentence">
+            <span id="uiHeartPrefix">「それって、</span>
+            <input type="text" id="heartNameInput" class="heart-input" placeholder="例：やさしい心（ハート）" oninput="updateMeta('heartName', this.value)" />
+            <span id="uiHeartSuffix">があるってことだね！」</span>
+          </div>
+
+          <div class="heart-chips" id="heartChipList"></div>
+
+          <div class="feedback-row">
+            <label for="feedbackInput" style="font-size:11.8px;font-weight:800;color:#78716c;" id="uiFeedbackLabel">
+              💌 子ども・保護者へ届ける「あったかメッセージ」（※「だけど」は使わず100%喜ぶ！）
+            </label>
+            <textarea id="feedbackInput" class="feedback-textarea" placeholder="例：毎朝笑顔で靴箱に来られるのに加えて、泣いたお友だちにティッシュを渡す姿がありましたよ！やさしい心が育っていますね。" oninput="updateMeta('feedbackMsg', this.value)"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Living Action Card Palette & Custom Card Form -->
+      <aside class="palette-shell">
+        <div class="palette-head">
+          <h2 id="uiPaletteTitle">🃏 「ある（生きた行動）」カード</h2>
+          <span style="font-size:11px;font-weight:800;color:#78716c;">タップ or 長押しドラッグ</span>
+        </div>
+
+        <!-- Custom Living-Action Creator + Doll Test Checker -->
+        <div class="custom-creator">
+          <div style="font-size:12px;font-weight:900;color:#92400e;">✏️ じぶんでカードをつくる（お人形さんテスト付き）</div>
+          <div class="creator-row">
+            <select id="customEmoji" class="emoji-select" aria-label="アイコン">
+              <option value="🌟">🌟</option>
+              <option value="💖">💖</option>
+              <option value="🌱">🌱</option>
+              <option value="🌷">🌷</option>
+              <option value="👟">👟</option>
+              <option value="📖">📖</option>
+              <option value="🍽️">🍽️</option>
+              <option value="🤝">🤝</option>
+              <option value="🎨">🎨</option>
+              <option value="🎵">🎵</option>
+              <option value="🏃">🏃</option>
+              <option value="🧹">🧹</option>
+              <option value="😊">😊</option>
+              <option value="🦁">🦁</option>
+            </select>
+            <input type="text" id="customText" class="custom-text-input" placeholder="例：泣いたお友だちにハンカチを渡した" oninput="checkDollTest(this.value)" onkeydown="if(event.key==='Enter'){addCustomCard('NA');}" />
+          </div>
+          <div id="dollHintBox" class="doll-hint"></div>
+          <div class="creator-btns">
+            <button type="button" class="add-zone-btn aa" onclick="addCustomCard('AA')">＋ 🌱 いつも「ある」へ</button>
+            <button type="button" class="add-zone-btn na" onclick="addCustomCard('NA')">＋ 🌷 あたらしく「ある」へ</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="cat-tabs" id="catTabs"></div>
+
+        <!-- Preset Cards List -->
+        <div class="palette-list" id="paletteList"></div>
+      </aside>
+    </div>
+
+    <!-- =================================================================
+         THREE PARENT-CHILD QUESTIONS PANEL (Slide 8 Section 2)
+         ================================================================= -->
+    <section class="questions-card">
+      <h2 class="questions-title">
+        <span id="uiQuestionsTitle">💬 子どもの主体性をひらく「おやこの3つの問いかけ」</span>
+        <span style="font-size:11.5px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 10px;border-radius:999px;">
+          ④ じぶんで選んで決めることが大切！
+        </span>
+      </h2>
+      <div class="questions-grid">
+        <div class="q-box q1">
+          <div class="q-kicker">① 新行動の創出</div>
+          <div class="q-prompt" id="uiQ1">「つぎは『あたらしくあるね！』に何がいれられるかなぁ？」</div>
+          <input type="text" id="q1Input" class="q-input" placeholder="子どもが選んだ次のチャレンジ..." oninput="updateMeta('q1', this.value)" />
+          <button type="button" class="q-add-btn" onclick="promoteQ1ToBoard()">🌷 できた！右枠へカード追加</button>
+        </div>
+        <div class="q-box q2">
+          <div class="q-kicker">② 環境・工夫の作戦会議</div>
+          <div class="q-prompt" id="uiQ2">「どうすると、◇◇が入ってくるかな？」</div>
+          <input type="text" id="q2Input" class="q-input" placeholder="例：くつばこにシールをはる／いっしょに数える" oninput="updateMeta('q2', this.value)" />
+        </div>
+        <div class="q-box q3">
+          <div class="q-kicker">③ 付箋のお引越し</div>
+          <div class="q-prompt" id="uiQ3">「どれが『いつも“ある”ね！』に入ると嬉しい？」</div>
+          <div id="q3WishArea" style="font-size:12px;font-weight:800;color:#14532d;line-height:1.5;">
+            右枠（あたらしく「ある」ね！）のカードにある「⭐ お引越し目標」を押すと、ここに表示されます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      あるある発見ボード（幼稚園・保育園・低学年・おうち専用 ／ 完全オフライン動作・個人情報の外部送信ゼロ） ｜ 桜美林大学　石黒康夫
+    </footer>
+  </main>
+
+  <!-- =================================================================
+       PRINT-ONLY A4 LANDSCAPE SHEET AREA
+       ================================================================= -->
+  <div id="printSheetArea"></div>
+
+  <!-- =================================================================
+       MODALS
+       ================================================================= -->
+  <!-- 1. Four Rules & Doll Test Modal -->
+  <div id="rulesModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('rulesModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📖 あるある発見ボード 4つのルール ＆ お人形さんテスト</h3>
+        <button type="button" class="close-btn" onclick="closeModal('rulesModal')">✕</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:#44403c;">
+        A/N分析（あるない分析）の4マスのうち、幼児・低学年の園や家庭では<strong>左の2枠（🌱 いつも「ある」ね！ ／ 🌷 あたらしく「ある」ね！）</strong>だけを取り出して使います。
+      </p>
+      <div class="rule-detail-grid">
+        <div class="rule-card">
+          <strong>① お人形さんルール（生きた行動だけ）</strong>
+          お人形さんでもできること（ただ動かない・声を出さない）はカウントしません。子どもが生きて主体的に行った肯定的な行動を貼ります。
+        </div>
+        <div class="rule-card">
+          <strong>② 「だけど」はナシ！（100%喜ぶ）</strong>
+          「くつを揃えられたね、<em>だけど</em>片付けはまだだね」と付け足さず、見つけた「ある（A）」を100%丸ごと喜びます。
+        </div>
+        <div class="rule-card">
+          <strong>③ ハート発見ルール（素敵な心に名前）</strong>
+          「えらいね」で終わらせず、「それって、<strong>やさしい心（ハート）</strong>があるってことだね！」と温かい価値の名前を手渡します。
+        </div>
+        <div class="rule-card">
+          <strong>④ じぶんで選ぶ（自己決定）</strong>
+          大人が押し付けるのではなく、「次はどれを入れる？」「どれをお引越ししたい？」と子ども自身が選んで決めることで自発的な行動が広がります。
+        </div>
+      </div>
+
+      <div class="doll-compare">
+        <div class="doll-ng">
+          <strong style="color:#be123c;display:block;margin-bottom:4px;">✕ NG記述（お人形さんでもできる）</strong>
+          ・「イスから立ち歩かなかった」<br />
+          ・「大きな声を出さなかった」<br />
+          ・「静かに座っていた」
+        </div>
+        <div class="doll-ok">
+          <strong style="color:#15803d;display:block;margin-bottom:4px;">◎ OK記述（生きた事実＝A）</strong>
+          ・「10分間、自席で先生の絵カードを見ることができた」<br />
+          ・「好きな図鑑のページを集中してめくった」<br />
+          ・「泣いているお友だちにティッシュを渡した」
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Sticker Picker Modal -->
+  <div id="stickerModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('stickerModal')">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>🌸 ごほうびシールをはろう！</h3>
+        <button type="button" class="close-btn" onclick="closeModal('stickerModal')">✕</button>
+      </div>
+      <div id="stickerTargetName" style="font-size:13.5px;font-weight:900;color:#292524;background:#fef7ec;padding:8px 12px;border-radius:10px;"></div>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- 3. Print / Sheet Preview Modal -->
+  <div id="printModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('printModal')">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-head">
+        <h3>🖨️ 「あるある発見シート」A4印刷・PDF保存</h3>
+        <button type="button" class="close-btn" onclick="closeModal('printModal')">✕</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn" id="btnPrintFilled" onclick="setPrintMode('filled')">📝 現在のカード入りで印刷</button>
+          <button type="button" class="pill-btn" id="btnPrintBlank" onclick="setPrintMode('blank')">📄 白紙シート印刷（紙の付箋を貼る用）</button>
+        </div>
+        <button type="button" class="add-zone-btn na" style="padding:9px 18px;font-size:13px;" onclick="executePrint()">🖨️ この内容でA4印刷 / PDF保存</button>
+      </div>
+      <div id="printPreviewContainer" class="print-sheet-preview"></div>
+    </div>
+  </div>
+
+  <!-- 4. Reset Confirm Modal -->
+  <div id="resetModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('resetModal')">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>↺ このボードを白紙にもどしますか？</h3>
+        <button type="button" class="close-btn" onclick="closeModal('resetModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:#57534e;margin:0 0 16px;">
+        現在ひらいているシートのカードとメモを消去して、白紙のあるある発見ボードに戻します（他の保存シートは残ります）。
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="pill-btn" onclick="closeModal('resetModal')">キャンセル</button>
+        <button type="button" class="add-zone-btn na" onclick="confirmResetBoard()">白紙にもどす</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. Master Data: 32 Living-Action Cards (Doll-Test Passed) & Heart Chips
+       ========================================================================= */
+    const STORAGE_KEY = 'aruaru_discovery_board_v1';
+
+    const CATEGORIES = [
+      { id: 'all', label: 'すべて' },
+      { id: 'life', label: '🏠 せいかつ' },
+      { id: 'kind', label: '💖 やさしさ' },
+      { id: 'try', label: '🌟 チャレンジ' },
+      { id: 'help', label: '🌱 おてつだい' }
+    ];
+
+    const PRESET_CARDS = [
+      // 🏠 せいかつ・じゅんび
+      { id: 'p_life_1', cat: 'life', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた' },
+      { id: 'p_life_2', cat: 'life', emoji: '😊', text: '毎朝笑顔で靴箱に来られた', kana: 'まいあさ えがおで くつばこに こられた' },
+      { id: 'p_life_3', cat: 'life', emoji: '👕', text: 'じぶんで着替えができた', kana: 'じぶんで きがえが できた' },
+      { id: 'p_life_4', cat: 'life', emoji: '🍽️', text: '食べたあとのお皿を運んだ', kana: 'たべた あとの おさらを はこんだ' },
+      { id: 'p_life_5', cat: 'life', emoji: '🧸', text: 'おもちゃをおうちに戻した', kana: 'おもちゃを おうちに もどした' },
+      { id: 'p_life_6', cat: 'life', emoji: '🧼', text: '自分から手洗い・うがいをした', kana: 'じぶんから てあらい・うがいを した' },
+      { id: 'p_life_7', cat: 'life', emoji: '🎒', text: '明日の持ちものを準備した', kana: 'あしたの もちものを じゅんびした' },
+      { id: 'p_life_8', cat: 'life', emoji: '⏰', text: '時計や合図を見て切り替えた', kana: 'とけいや あいずを みて きりかえた' },
+
+      // 💖 ともだち・やさしさ
+      { id: 'p_kind_1', cat: 'kind', emoji: '🧻', text: '泣いている子にティッシュを渡した', kana: 'ないている こに ティッシュを わたした' },
+      { id: 'p_kind_2', cat: 'kind', emoji: '📚', text: 'お友だちに絵本を貸した', kana: 'おともだちに えほんを かした' },
+      { id: 'p_kind_3', cat: 'kind', emoji: '🌸', text: '「ありがとう」と笑顔で言えた', kana: '「ありがとう」と えがおで いえた' },
+      { id: 'p_kind_4', cat: 'kind', emoji: '🤝', text: '順番を待って「どうぞ」と言えた', kana: 'じゅんばんを まって「どうぞ」と いえた' },
+      { id: 'p_kind_5', cat: 'kind', emoji: '👂', text: 'お友だちの方を見てお話を聴いた', kana: 'おともだちの ほうを みて おはなしを きいた' },
+      { id: 'p_kind_6', cat: 'kind', emoji: '👏', text: 'お友だちの頑張りに拍手した', kana: 'おともだちの がんばりに はくしゅした' },
+      { id: 'p_kind_7', cat: 'kind', emoji: '💬', text: '「いっしょに遊ぼう」と声をかけた', kana: '「いっしょに あそぼう」と こえを かけた' },
+      { id: 'p_kind_8', cat: 'kind', emoji: '🫧', text: '転んだ子に「大丈夫？」と駆け寄った', kana: 'ころんだ こに「だいじょうぶ？」と かけよった' },
+
+      // 🌟 じぶん・チャレンジ
+      { id: 'p_try_1', cat: 'try', emoji: '📖', text: '好きな図鑑のページを集中してめくった', kana: 'すきな ずかんの ページを しゅうちゅうして めくった' },
+      { id: 'p_try_2', cat: 'try', emoji: '🖼️', text: '自席で先生の絵カードを見て楽しんだ', kana: 'じせきで せんせいの えカードを みて たのしんだ' },
+      { id: 'p_try_3', cat: 'try', emoji: '🙋', text: '「てつだって」「教えて」と言葉で言えた', kana: '「てつだって」「おしえて」と ことばで いえた' },
+      { id: 'p_try_4', cat: 'try', emoji: '💡', text: '「ぼく・わたしはこう思う」と伝えた', kana: '「ぼく・わたしは こうおもう」と つたえた' },
+      { id: 'p_try_5', cat: 'try', emoji: '🎨', text: '自分のアイデアで作品や遊びを工夫した', kana: 'じぶんの アイデアで さくひんや あそびを くふうした' },
+      { id: 'p_try_6', cat: 'try', emoji: '🔥', text: '間違えてももう一回チャレンジした', kana: 'まちがえても もういっかい チャレンジした' },
+      { id: 'p_try_7', cat: 'try', emoji: '🌞', text: '「おはよう！」と元気にあいさつした', kana: '「おはよう！」と げんきに あいさつした' },
+      { id: 'p_try_8', cat: 'try', emoji: '✨', text: '「いやだ・待って」を言葉で伝えられた', kana: '「いやだ・まって」を ことばで つたえられた' },
+
+      // 🌱 みんな・おてつだい
+      { id: 'p_help_1', cat: 'help', emoji: '🧹', text: 'お当番の仕事を張り切ってやり切った', kana: 'おとうばんの しごとを はりきって やりきった' },
+      { id: 'p_help_2', cat: 'help', emoji: '🪴', text: 'お花や生きもののお世話をした', kana: 'おはなや いきものの おせわを した' },
+      { id: 'p_help_3', cat: 'help', emoji: '📦', text: '落としたものを拾って渡してあげた', kana: 'おとした ものを ひろって わたしてあげた' },
+      { id: 'p_help_4', cat: 'help', emoji: '🍙', text: 'おうちのお手伝いを自分からした', kana: 'おうちの おてつだいを じぶんから した' },
+      { id: 'p_help_5', cat: 'help', emoji: '🎶', text: 'みんなで楽しく片付けられる工夫をした', kana: 'みんなで たのしく かたづけられる くふうを した' },
+      { id: 'p_help_6', cat: 'help', emoji: '🚪', text: '次の人のためにドアを押さえて待った', kana: 'つぎの ひとの ために ドアを おさえて まった' },
+      { id: 'p_help_7', cat: 'help', emoji: '🪑', text: 'みんなのイスや机を整えてくれた', kana: 'みんなの イスや つくえを ととのえて くれた' },
+      { id: 'p_help_8', cat: 'help', emoji: '🌈', text: '小さい子や困っている子に優しく教えた', kana: 'ちいさい こや こまっている こに やさしく おしえた' }
+    ];
+
+    const HEART_CHIPS = [
+      'やさしい心（ハート）',
+      '思いやりの心',
+      'がんばる心',
+      'チャレンジする心',
+      'ありがとうの心',
+      'みんなを大切にする心',
+      'じぶんを大切にする心',
+      'くふうする心'
+    ];
+
+    const STICKERS = [
+      { icon: '🌸', label: 'はなまる' },
+      { icon: '⭐', label: 'きらり' },
+      { icon: '💖', label: 'ハート' },
+      { icon: '👑', label: 'チャンピオン' },
+      { icon: '🌈', label: 'にじいろ' },
+      { icon: '🦁', label: 'ゆうき' },
+      { icon: '🌷', label: 'めばえ' },
+      { icon: '', label: 'はずす' }
+    ];
+
+    const BRIGHTNESS_LEVELS = [
+      { label: '☀️ あかるさ 100%', overlay: 'rgba(0,0,0,0)' },
+      { label: '🌤️ あかるさ 85%', overlay: 'rgba(30,20,10,0.14)' },
+      { label: '🌙 ねんね前 70%', overlay: 'rgba(60,35,10,0.28)' }
+    ];
+
+    /* =========================================================================
+       2. Application State & Persistence
+       ========================================================================= */
+    function todayLabel() {
+      const d = new Date();
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+
+    function createBlankRecord(name = '') {
+      return {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        childName: name,
+        dateLabel: todayLabel(),
+        cards: [], // { id, presetId?, emoji, text, kana?, zone: 'AA'|'NA', sticker: '', moveWish: false }
+        heartName: 'やさしい心（ハート）',
+        feedbackMsg: '',
+        q1: '',
+        q2: ''
+      };
+    }
+
+    function createSampleRecord() {
+      return {
+        id: 'rec_sample_' + Date.now(),
+        childName: 'はなちゃん（年長）',
+        dateLabel: todayLabel(),
+        cards: [
+          { id: 'sc1', presetId: 'p_life_2', emoji: '😊', text: '毎朝笑顔で靴箱に来られた', kana: 'まいあさ えがおで くつばこに こられた', zone: 'AA', sticker: '🌸', moveWish: false },
+          { id: 'sc2', presetId: 'p_life_1', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた', zone: 'AA', sticker: '⭐', moveWish: false },
+          { id: 'sc3', presetId: 'p_try_1', emoji: '📖', text: '好きな図鑑のページを集中してめくった', kana: 'すきな ずかんの ページを しゅうちゅうして めくった', zone: 'AA', sticker: '', moveWish: false },
+          { id: 'sc4', presetId: 'p_kind_1', emoji: '🧻', text: '泣いている子にティッシュを渡した', kana: 'ないている こに ティッシュを わたした', zone: 'NA', sticker: '💖', moveWish: true },
+          { id: 'sc5', presetId: 'p_kind_2', emoji: '📚', text: 'お友だちに絵本を貸した', kana: 'おともだちに えほんを かした', zone: 'NA', sticker: '🌷', moveWish: false },
+          { id: 'sc6', presetId: 'p_life_4', emoji: '🍽️', text: '食べたあとのお皿を運んだ', kana: 'たべた あとの おさらを はこんだ', zone: 'NA', sticker: '', moveWish: false }
+        ],
+        heartName: 'やさしい心（ハート）',
+        feedbackMsg: '毎朝笑顔で靴箱に来られるのに加え、泣いている子にティッシュを渡す姿やお友だちに絵本を貸す姿がありましたよ！はなちゃんの中に「やさしい心（ハート）」が大きく育っていますね。',
+        q1: 'あさ、「おはよう！」とげんきに あいさつする',
+        q2: 'げんかんに おはようシールを はってみる！'
+      };
+    }
+
+    let appState = loadState();
+    let activeCat = 'all';
+    let brightnessIdx = 0;
+    let printMode = 'filled'; // 'filled' | 'blank'
+    let stickerTargetId = null;
+    let draggedPayload = null;
+    let justMovedId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.records) && parsed.records.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const first = createBlankRecord('');
+      return {
+        kidsMode: false,
+        activeId: first.id,
+        records: [first]
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function currentRecord() {
+      let rec = appState.records.find(r => r.id === appState.activeId);
+      if (!rec) {
+        rec = appState.records[0] || createBlankRecord('');
+        if (!appState.records.length) appState.records.push(rec);
+        appState.activeId = rec.id;
+      }
+      return rec;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* =========================================================================
+       3. Doll Test Checker (Slide 6: Living Action vs Static/Negative)
+       ========================================================================= */
+    const DOLL_NG_PATTERNS = [
+      { re: /(しない|しなかった|なかった|出さない|出さなかった|歩かない|歩かなかった|騒がない|騒がなかった|泣かない|泣かなかった|怒らない|怒らなかった)/, hint: '「〜しない／〜なかった」はお人形さんでもできてしまいます。代わりに「お話を聴いた」「自分の席で図鑑を見た」など<strong>生きた行動</strong>で書いてみましょう！' },
+      { re: /(静かに座って|だまって座って|じっと座って|おとなしくして|動かずに)/, hint: '「静かに座っていた」だけだとお人形さんでもできます。「先生の絵カードを見ていた」「うなずいて聴いていた」など<strong>主体的な姿</strong>に言い換えるとさらに素敵です！' }
+    ];
+
+    function checkDollTest(text) {
+      const box = document.getElementById('dollHintBox');
+      const val = (text || '').trim();
+      if (!val) {
+        box.classList.remove('show');
+        return;
+      }
+      const hit = DOLL_NG_PATTERNS.find(p => p.re.test(val));
+      if (hit) {
+        box.innerHTML = `💡 <strong>お人形さんテストのヒント：</strong>${hit.hint}`;
+        box.classList.add('show');
+      } else {
+        box.classList.remove('show');
+      }
+    }
+
+    /* =========================================================================
+       4. Board Actions (Add, Move NA->AA, Sticker, Wish, Feedback, Records)
+       ========================================================================= */
+    function updateMeta(key, val) {
+      const rec = currentRecord();
+      rec[key] = val;
+      saveState();
+      if (key === 'childName' || key === 'dateLabel') {
+        renderRecordSelect();
+      }
+      if (key === 'heartName') {
+        renderHeartChips();
+      }
+    }
+
+    function addPresetCard(presetId, zone) {
+      const preset = PRESET_CARDS.find(p => p.id === presetId);
+      if (!preset) return;
+      const rec = currentRecord();
+      const existing = rec.cards.find(c => c.presetId === presetId);
+      if (existing) {
+        existing.zone = zone;
+        if (zone === 'AA') existing.moveWish = false;
+        justMovedId = existing.id;
+        saveState();
+        renderAll();
+        showToast(zone === 'AA' ? `🌱「${preset.text}」を いつも「ある」ね！へ移動しました` : `🌷「${preset.text}」を あたらしく「ある」ね！へ移動しました`);
+        return;
+      }
+      const card = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        presetId: preset.id,
+        emoji: preset.emoji,
+        text: preset.text,
+        kana: preset.kana,
+        zone,
+        sticker: '',
+        moveWish: false
+      };
+      rec.cards.push(card);
+      justMovedId = card.id;
+      saveState();
+      renderAll();
+      showToast(zone === 'AA' ? `🌱 いつも「ある」ね！に貼りました` : `🌷 あたらしく「ある」ね！に貼りました`);
+    }
+
+    function addCustomCard(zone) {
+      const textEl = document.getElementById('customText');
+      const emojiEl = document.getElementById('customEmoji');
+      const txt = textEl.value.trim();
+      if (!txt) {
+        showToast('カードの言葉を入力してください');
+        textEl.focus();
+        return;
+      }
+      const rec = currentRecord();
+      const card = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        emoji: emojiEl.value || '🌟',
+        text: txt,
+        kana: txt,
+        zone,
+        sticker: '',
+        moveWish: false
+      };
+      rec.cards.push(card);
+      justMovedId = card.id;
+      textEl.value = '';
+      document.getElementById('dollHintBox').classList.remove('show');
+      saveState();
+      renderAll();
+      showToast(zone === 'AA' ? `🌱「${txt}」を いつも「ある」ね！に追加しました` : `🌷「${txt}」を あたらしく「ある」ね！に追加しました`);
+    }
+
+    function moveCardZone(cardId, targetZone) {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === cardId);
+      if (!card || card.zone === targetZone) return;
+      const wasNA = card.zone === 'NA';
+      card.zone = targetZone;
+      if (targetZone === 'AA') {
+        card.moveWish = false;
+        if (!card.sticker) card.sticker = '🌸';
+      }
+      justMovedId = card.id;
+      saveState();
+      renderAll();
+      if (wasNA && targetZone === 'AA') {
+        showToast(`🎉 付箋のお引越し完了！「${card.text}」が いつも「ある」ね！になったよ🌸`);
+      } else {
+        showToast(`🌷「${card.text}」を あたらしく「ある」ね！へ移しました`);
+      }
+    }
+
+    function toggleMoveWish(cardId) {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === cardId);
+      if (!card) return;
+      card.moveWish = !card.moveWish;
+      saveState();
+      renderAll();
+      if (card.moveWish) showToast(`⭐「${card.text}」をお引越し目標にえらんだよ！`);
+    }
+
+    function removeCard(cardId) {
+      const rec = currentRecord();
+      rec.cards = rec.cards.filter(c => c.id !== cardId);
+      saveState();
+      renderAll();
+      showToast('カードをボードから外しました');
+    }
+
+    function promoteQ1ToBoard() {
+      const rec = currentRecord();
+      const txt = (rec.q1 || '').trim();
+      if (!txt) {
+        showToast('①の欄に子どもが選んだ行動を入力してください');
+        document.getElementById('q1Input').focus();
+        return;
+      }
+      const card = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        emoji: '🌷',
+        text: txt,
+        kana: txt,
+        zone: 'NA',
+        sticker: '⭐',
+        moveWish: false
+      };
+      rec.cards.push(card);
+      justMovedId = card.id;
+      rec.q1 = '';
+      saveState();
+      renderAll();
+      showToast(`🌷「${txt}」をあたらしく「ある」ね！に貼りました！`);
+    }
+
+    function selectHeartChip(name) {
+      const rec = currentRecord();
+      rec.heartName = name;
+      document.getElementById('heartNameInput').value = name;
+      saveState();
+      renderHeartChips();
+      showToast(`💖「${name}」をえらびました`);
+    }
+
+    function generateWarmFeedback() {
+      const rec = currentRecord();
+      const aaCards = rec.cards.filter(c => c.zone === 'AA');
+      const naCards = rec.cards.filter(c => c.zone === 'NA');
+      const who = rec.childName ? `${rec.childName}は、` : '';
+      const heart = rec.heartName || 'すてきな心（ハート）';
+
+      if (aaCards.length === 0 && naCards.length === 0) {
+        showToast('先にボードへカードを1枚以上貼ってみましょう');
+        return;
+      }
+      const aaText = aaCards.slice(0, 2).map(c => `「${c.text}」`).join('や');
+      const naText = naCards.slice(0, 2).map(c => `「${c.text}」`).join('や');
+
+      let msg = '';
+      if (aaText && naText) {
+        msg = `${who}いつもできている${aaText}に加えて、新しく${naText}という素敵な姿がありました！それって、${heart}が大きく育っているってことですね。`;
+      } else if (naText) {
+        msg = `${who}新しく${naText}という素晴らしい姿が見られました！それって、${heart}が芽生えているってことですね。これからも一緒に喜びを見つけていきましょう。`;
+      } else {
+        msg = `${who}${aaText}をいつも大切に続けられていますね！当たり前と思わず喜びたい強みであり、${heart}がしっかり根付いていますね。`;
+      }
+
+      rec.feedbackMsg = msg;
+      document.getElementById('feedbackInput').value = msg;
+      saveState();
+      showToast('✨ 「だけど」ナシの100%承認メッセージをつくりました！');
+    }
+
+    /* Sticker Modal */
+    function openStickerModal(cardId) {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === cardId);
+      if (!card) return;
+      stickerTargetId = cardId;
+      document.getElementById('stickerTargetName').textContent = `${card.emoji} ${card.text}`;
+      document.getElementById('stickerGrid').innerHTML = STICKERS.map(st => `
+        <button type="button" class="sticker-opt ${card.sticker === st.icon ? 'active' : ''}" onclick="applySticker('${st.icon}')">
+          <div>${st.icon || '✕'}</div>
+          <span>${st.label}</span>
+        </button>
+      `).join('');
+      openModal('stickerModal');
+    }
+
+    function applySticker(icon) {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === stickerTargetId);
+      if (card) {
+        card.sticker = icon;
+        saveState();
+        renderAll();
+        showToast(icon ? `${icon} ごほうびシールをはったよ！` : 'シールを外しました');
+      }
+      closeModal('stickerModal');
+    }
+
+    /* Record Management */
+    function createNewRecord() {
+      const rec = createBlankRecord('');
+      appState.records.unshift(rec);
+      appState.activeId = rec.id;
+      saveState();
+      renderAll();
+      showToast('あたらしい「あるある発見ボード」をつくりました');
+    }
+
+    function switchRecord(id) {
+      appState.activeId = id;
+      saveState();
+      renderAll();
+    }
+
+    function loadSampleBoard() {
+      const sample = createSampleRecord();
+      appState.records.unshift(sample);
+      appState.activeId = sample.id;
+      saveState();
+      renderAll();
+      showToast('✨ スライド8の面談・おうち実践サンプルを読み込みました！');
+    }
+
+    function confirmResetBoard() {
+      const rec = currentRecord();
+      rec.cards = [];
+      rec.feedbackMsg = '';
+      rec.q1 = '';
+      rec.q2 = '';
+      saveState();
+      closeModal('resetModal');
+      renderAll();
+      showToast('ボードを白紙に戻しました');
+    }
+
+    function exportJson() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const rec = currentRecord();
+      const safe = (rec.childName || 'aruaru_board').replace(/[\\/:*?"<>|]/g, '_').slice(0, 24);
+      a.href = url;
+      a.download = `aruaru_board_${safe}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('💾 記録データをJSONで保存しました');
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.records) && parsed.records.length > 0) {
+            appState = parsed;
+            saveState();
+            renderAll();
+            showToast('📂 記録データを読み込みました');
+          } else {
+            showToast('読み込めないファイル形式でした');
+          }
+        } catch (e) {
+          showToast('JSONファイルの読み込みに失敗しました');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    /* =========================================================================
+       5. Drag & Drop + iPad Long-Press Touch Drag
+       ========================================================================= */
+    function onDragStartPlaced(ev, cardId) {
+      draggedPayload = { type: 'placed', cardId };
+      if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', cardId);
+    }
+
+    function onDragStartPreset(ev, presetId) {
+      draggedPayload = { type: 'preset', presetId };
+      if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', presetId);
+    }
+
+    function onDragOver(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add('drag-over');
+    }
+
+    function onDragLeave(ev) {
+      ev.currentTarget.classList.remove('drag-over');
+    }
+
+    function onDropZone(ev, targetZone) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      if (!draggedPayload) return;
+      if (draggedPayload.type === 'placed') {
+        moveCardZone(draggedPayload.cardId, targetZone);
+      } else if (draggedPayload.type === 'preset') {
+        addPresetCard(draggedPayload.presetId, targetZone);
+      }
+      draggedPayload = null;
+    }
+
+    // Touch long-press drag (iPad Safari friendly)
+    let touchState = null;
+    function bindTouchDrag(el, payload, labelText) {
+      el.addEventListener('touchstart', (e) => {
+        if (e.target.closest('button')) return;
+        const t = e.touches[0];
+        const timer = setTimeout(() => {
+          const ghost = document.createElement('div');
+          ghost.className = 'touch-ghost';
+          ghost.textContent = labelText;
+          ghost.style.left = t.clientX + 'px';
+          ghost.style.top = t.clientY + 'px';
+          document.body.appendChild(ghost);
+          touchState = { payload, ghost, active: true };
+        }, 170);
+        touchState = { payload, timer, startX: t.clientX, startY: t.clientY, active: false };
+      }, { passive: true });
+    }
+
+    document.addEventListener('touchmove', (e) => {
+      if (!touchState) return;
+      const t = e.touches[0];
+      if (!touchState.active) {
+        if (Math.hypot(t.clientX - touchState.startX, t.clientY - touchState.startY) > 12) {
+          clearTimeout(touchState.timer);
+          touchState = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      touchState.ghost.style.left = t.clientX + 'px';
+      touchState.ghost.style.top = t.clientY + 'px';
+      document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+      const under = document.elementFromPoint(t.clientX, t.clientY);
+      const zoneEl = under && under.closest('.drop-zone');
+      if (zoneEl) zoneEl.classList.add('drag-over');
+    }, { passive: false });
+
+    document.addEventListener('touchend', (e) => {
+      if (!touchState) return;
+      clearTimeout(touchState.timer);
+      if (touchState.active) {
+        const t = e.changedTouches[0];
+        if (touchState.ghost) touchState.ghost.remove();
+        document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+        const under = document.elementFromPoint(t.clientX, t.clientY);
+        const zoneEl = under && under.closest('.drop-zone');
+        if (zoneEl) {
+          const targetZone = zoneEl.dataset.zone;
+          if (touchState.payload.type === 'placed') {
+            moveCardZone(touchState.payload.cardId, targetZone);
+          } else if (touchState.payload.type === 'preset') {
+            addPresetCard(touchState.payload.presetId, targetZone);
+          }
+        }
+      }
+      touchState = null;
+    });
+
+    /* =========================================================================
+       6. UI Modes (Kids Hiragana Mode, Brightness, Print Sheet Builder)
+       ========================================================================= */
+    function toggleKidsMode() {
+      appState.kidsMode = !appState.kidsMode;
+      saveState();
+      renderAll();
+      showToast(appState.kidsMode ? '🧒 ひらがなモード にしたよ！' : '通常表示にもどしました');
+    }
+
+    function cycleBrightness() {
+      brightnessIdx = (brightnessIdx + 1) % BRIGHTNESS_LEVELS.length;
+      const lv = BRIGHTNESS_LEVELS[brightnessIdx];
+      document.getElementById('btnBrightness').textContent = lv.label;
+      document.getElementById('brightnessOverlay').style.backgroundColor = lv.overlay;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function buildPrintSheetHtml(mode) {
+      const rec = currentRecord();
+      const isBlank = mode === 'blank';
+      const aaCards = rec.cards.filter(c => c.zone === 'AA');
+      const naCards = rec.cards.filter(c => c.zone === 'NA');
+      const k = appState.kidsMode;
+      const cardText = c => escapeHtml(k && c.kana ? c.kana : c.text);
+
+      const renderZoneBody = (cards, blankHint) => {
+        if (isBlank) {
+          return `<div class="a4-blank-note">${blankHint}</div>`;
+        }
+        if (cards.length === 0) {
+          return `<div class="a4-blank-note">（まだカードがありません）</div>`;
+        }
+        return `<div class="a4-card-list">${cards.map(c => `
+          <div class="a4-card">
+            <span style="font-size:17px;line-height:1.1;">${escapeHtml(c.emoji)}</span>
+            <span style="flex:1;">${cardText(c)}</span>
+            ${c.sticker ? `<span style="font-size:15px;">${escapeHtml(c.sticker)}</span>` : ''}
+          </div>
+        `).join('')}</div>`;
+      };
+
+      const nameDisp = isBlank ? '＿＿＿＿＿＿＿＿＿＿' : escapeHtml(rec.childName || '＿＿＿＿＿＿');
+      const dateDisp = isBlank ? '202＿年 ＿月 ＿日' : escapeHtml(rec.dateLabel || todayLabel());
+      const heartDisp = isBlank ? '＿＿＿＿＿＿＿＿＿＿' : escapeHtml(rec.heartName || 'すてきな心（ハート）');
+
+      return `
+        <div class="a4-sheet">
+          <div class="a4-head">
+            <div class="a4-title-wrap">
+              <svg width="34" height="34" viewBox="0 0 48 48">
+                <circle cx="20" cy="20" r="13" fill="#fef08a" stroke="#d97706" stroke-width="3" />
+                <path d="M16 18 C16 14 21 14 20 18 C19 14 24 14 24 18 C24 22 20 25 20 25 C20 25 16 22 16 18 Z" fill="#f43f5e" />
+                <line x1="30" y1="30" x2="42" y2="42" stroke="#b45309" stroke-width="5" stroke-linecap="round" />
+              </svg>
+              <div class="a4-title">あるある発見シート</div>
+              <span style="font-size:20px;">💖✨</span>
+            </div>
+            <div class="a4-meta">
+              <span>おなまえ：<strong>${nameDisp}</strong></span>
+              <span>ひづけ：<strong>${dateDisp}</strong></span>
+            </div>
+          </div>
+
+          <div class="a4-zones">
+            <div class="a4-zone aa">
+              <div class="a4-zone-tag">🌱 いつも「ある」ね！</div>
+              ${renderZoneBody(aaCards, 'まえから ずっとできていること の 付箋をはろう！')}
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+              <svg width="38" height="30" viewBox="0 0 46 34">
+                <path d="M 40 24 Q 23 6 8 18" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+                <path d="M 15 10 L 6 19 L 17 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span style="font-size:9px;font-weight:900;color:#b45309;text-align:center;">お引越し</span>
+            </div>
+
+            <div class="a4-zone na">
+              <div class="a4-zone-tag">🌷 あたらしく「ある」ね！</div>
+              ${renderZoneBody(naCards, 'あたらしく できるようになったこと の 付箋をはろう！')}
+            </div>
+          </div>
+
+          <div class="a4-heart-bar">
+            <span>💖「それって、<strong>${heartDisp}</strong> があるってことだね！」</span>
+            <span style="font-size:11.5px;color:#78716c;">おやこの問いかけ：①つぎは何が入れられる？ ②どうすると入るかな？ ③どれが「いつも」に入ると嬉しい？</span>
+          </div>
+
+          ${(!isBlank && (rec.feedbackMsg || rec.q2)) ? `
+            <div class="a4-msg-box">
+              ${rec.feedbackMsg ? `<div><strong>💌 あったかメッセージ：</strong>${escapeHtml(rec.feedbackMsg)}</div>` : ''}
+              ${rec.q2 ? `<div style="margin-top:3px;"><strong>🛠️ 工夫の作戦メモ：</strong>${escapeHtml(rec.q2)}</div>` : ''}
+            </div>
+          ` : ''}
+
+          <div class="a4-foot">
+            <span>4つのルール：①お人形さんルール（生きた行動だけ）　②「だけど」はナシ！（100%喜ぶ）　③ハート発見ルール　④じぶんで選ぶ</span>
+            <span>桜美林大学　石黒康夫</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPrintModal() {
+      setPrintMode(printMode);
+      openModal('printModal');
+    }
+
+    function setPrintMode(mode) {
+      printMode = mode;
+      document.getElementById('btnPrintFilled').style.background = mode === 'filled' ? '#fef3c7' : '#ffffff';
+      document.getElementById('btnPrintFilled').style.borderColor = mode === 'filled' ? '#f59e0b' : '#e7d5be';
+      document.getElementById('btnPrintBlank').style.background = mode === 'blank' ? '#fef3c7' : '#ffffff';
+      document.getElementById('btnPrintBlank').style.borderColor = mode === 'blank' ? '#f59e0b' : '#e7d5be';
+      const html = buildPrintSheetHtml(mode);
+      document.getElementById('printPreviewContainer').innerHTML = html;
+      document.getElementById('printSheetArea').innerHTML = html;
+    }
+
+    function executePrint() {
+      document.getElementById('printSheetArea').innerHTML = buildPrintSheetHtml(printMode);
+      window.print();
+    }
+
+    /* =========================================================================
+       7. Renderers
+       ========================================================================= */
+    function renderRecordSelect() {
+      const sel = document.getElementById('recordSelect');
+      sel.innerHTML = appState.records.map((r, i) => {
+        const label = (r.childName || `シート${i + 1}`) + (r.dateLabel ? ` (${r.dateLabel})` : '');
+        return `<option value="${escapeHtml(r.id)}" ${r.id === appState.activeId ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+      }).join('');
+    }
+
+    function renderHeartChips() {
+      const rec = currentRecord();
+      document.getElementById('heartChipList').innerHTML = HEART_CHIPS.map(name => `
+        <button type="button" class="heart-chip ${rec.heartName === name ? 'active' : ''}" onclick="selectHeartChip('${name}')">${name}</button>
+      `).join('');
+    }
+
+    function renderZoneCards(zone) {
+      const rec = currentRecord();
+      const k = appState.kidsMode;
+      const cards = rec.cards.filter(c => c.zone === zone);
+      const stack = document.getElementById('stack-' + zone);
+
+      if (cards.length === 0) {
+        stack.innerHTML = `
+          <div class="empty-hint">
+            <div style="font-size:26px;margin-bottom:4px;">${zone === 'AA' ? '🌱' : '🌷'}</div>
+            <div>${zone === 'AA'
+              ? (k ? 'まえから ずっとできている カードを ここに はろう！' : '以前からずっと続けている良さ・強み【AA】をここに貼ります')
+              : (k ? 'あたらしく できた カードを ここに はろう！' : '新しくできるようになった行動・チャレンジ【NA】をここに貼ります')}</div>
+          </div>
+        `;
+        return;
+      }
+
+      stack.innerHTML = '';
+      cards.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'placed-card' + (c.moveWish ? ' move-wish' : '') + (justMovedId === c.id ? ' pop-in' : '');
+        div.draggable = true;
+        div.ondragstart = (ev) => onDragStartPlaced(ev, c.id);
+        const disp = escapeHtml(k && c.kana ? c.kana : c.text);
+
+        div.innerHTML = `
+          <div class="placed-top">
+            <span class="placed-emoji">${escapeHtml(c.emoji)}</span>
+            <div class="placed-text">${disp}</div>
+            ${c.sticker ? `<span class="placed-sticker-badge" title="ごほうびシール">${escapeHtml(c.sticker)}</span>` : ''}
+          </div>
+          <div class="placed-actions">
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              ${zone === 'NA'
+                ? `<button type="button" class="card-mini-btn move-to-aa" onclick="moveCardZone('${c.id}', 'AA')">⬅️ ${k ? 'いつもへ おひっこし！' : 'いつもへお引越し'}</button>
+                   <button type="button" class="card-mini-btn ${c.moveWish ? 'wish-on' : ''}" onclick="toggleMoveWish('${c.id}')">⭐ ${k ? 'おひっこし もくひょう' : 'お引越し目標'}</button>`
+                : `<button type="button" class="card-mini-btn" onclick="moveCardZone('${c.id}', 'NA')">➡️ ${k ? 'あたらしくへ' : 'あたらしくへ戻す'}</button>`}
+              <button type="button" class="card-mini-btn" onclick="openStickerModal('${c.id}')">🌸 ${k ? 'シール' : 'シール'}</button>
+            </div>
+            <button type="button" class="card-mini-btn del" title="ボードから外す" onclick="removeCard('${c.id}')">✕</button>
+          </div>
+        `;
+        bindTouchDrag(div, { type: 'placed', cardId: c.id }, `${c.emoji} ${k && c.kana ? c.kana : c.text}`);
+        stack.appendChild(div);
+      });
+    }
+
+    function renderPalette() {
+      const rec = currentRecord();
+      const k = appState.kidsMode;
+      const placedSet = new Set(rec.cards.map(c => c.presetId).filter(Boolean));
+
+      document.getElementById('catTabs').innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="cat-tab ${activeCat === cat.id ? 'active' : ''}" onclick="activeCat='${cat.id}'; renderPalette();">${cat.label}</button>
+      `).join('');
+
+      const list = document.getElementById('paletteList');
+      list.innerHTML = '';
+      PRESET_CARDS.filter(p => activeCat === 'all' || p.cat === activeCat).forEach(p => {
+        const isPlaced = placedSet.has(p.id);
+        const disp = k && p.kana ? p.kana : p.text;
+        const item = document.createElement('div');
+        item.className = 'preset-item' + (isPlaced ? ' placed' : '');
+        item.draggable = true;
+        item.ondragstart = (ev) => onDragStartPreset(ev, p.id);
+        item.innerHTML = `
+          <div class="preset-top">
+            <span style="font-size:18px;">${p.emoji}</span>
+            <span style="flex:1;">${escapeHtml(disp)}</span>
+            ${isPlaced ? '<span style="font-size:10.5px;color:#059669;font-weight:900;">済</span>' : ''}
+          </div>
+          <div class="preset-actions">
+            <button type="button" class="p-add aa" onclick="addPresetCard('${p.id}', 'AA')">＋ 🌱 いつも</button>
+            <button type="button" class="p-add na" onclick="addPresetCard('${p.id}', 'NA')">＋ 🌷 あたらしく</button>
+          </div>
+        `;
+        bindTouchDrag(item, { type: 'preset', presetId: p.id }, `${p.emoji} ${disp}`);
+        list.appendChild(item);
+      });
+    }
+
+    function renderQ3WishArea() {
+      const rec = currentRecord();
+      const k = appState.kidsMode;
+      const wishes = rec.cards.filter(c => c.zone === 'NA' && c.moveWish);
+      const area = document.getElementById('q3WishArea');
+      if (wishes.length === 0) {
+        area.innerHTML = k
+          ? 'みぎの「あたらしく あるね！」カードの <strong>⭐おひっこし もくひょう</strong> を おすと ここに でるよ！'
+          : '右枠（あたらしく「ある」ね！）のカードにある <strong>⭐ お引越し目標</strong> を押すと、ここに表示されます。';
+        return;
+      }
+      area.innerHTML = wishes.map(c => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:#ffffff;border:1.5px solid #86efac;border-radius:10px;padding:6px 9px;margin-bottom:5px;">
+          <span>⭐ ${escapeHtml(c.emoji)} ${escapeHtml(k && c.kana ? c.kana : c.text)}</span>
+          <button type="button" class="card-mini-btn move-to-aa" onclick="moveCardZone('${c.id}', 'AA')">⬅️ お引越し！</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const rec = currentRecord();
+      const k = appState.kidsMode;
+
+      document.body.classList.toggle('kids-mode', k);
+      document.getElementById('btnKidsMode').classList.toggle('active', k);
+      document.getElementById('btnKidsMode').textContent = k ? '🧒 ひらがなON' : '🧒 ひらがなモード';
+      document.getElementById('uiAppTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
+      document.getElementById('uiBoardTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
+      document.getElementById('uiBoardHint').textContent = k
+        ? '「できた！」「がんばってる！」の 2つのおへやで いっぱい よろこぼう！'
+        : '「ある（できた・やろうとしている）」2枠だけを見て、100%喜びましょう！';
+      document.getElementById('uiZoneAA').textContent = k ? '🌱 いつも「ある」ね！' : '🌱 いつも「ある」ね！';
+      document.getElementById('uiZoneAASub').textContent = k ? 'まえから ずっと できている すごいところ' : 'まえからずっと続けている良さ・強み【AA】';
+      document.getElementById('uiZoneNA').textContent = k ? '🌷 あたらしく「ある」ね！' : '🌷 あたらしく「ある」ね！';
+      document.getElementById('uiZoneNASub').textContent = k ? 'あたらしく できた！がんばった！' : '新しく芽生えた行動・自発的なチャレンジ【NA】';
+      document.getElementById('uiHeartTitle').textContent = k ? '💖 すてきな こころ（ハート）に なまえを つけよう！' : '💖 ハート発見ルール：素敵な心に名前をつけよう！';
+      document.getElementById('uiQuestionsTitle').textContent = k ? '💬 おやこで おはなし 3つのといかけ' : '💬 子どもの主体性をひらく「おやこの3つの問いかけ」';
+
+      document.getElementById('childNameInput').value = rec.childName || '';
+      document.getElementById('dateInput').value = rec.dateLabel || '';
+      document.getElementById('heartNameInput').value = rec.heartName || '';
+      document.getElementById('feedbackInput').value = rec.feedbackMsg || '';
+      document.getElementById('q1Input').value = rec.q1 || '';
+      document.getElementById('q2Input').value = rec.q2 || '';
+
+      const aaCnt = rec.cards.filter(c => c.zone === 'AA').length;
+      const naCnt = rec.cards.filter(c => c.zone === 'NA').length;
+      document.getElementById('aaCountBadge').textContent = `🌱 いつも ${aaCnt}まい`;
+      document.getElementById('naCountBadge').textContent = `🌷 あたらしく ${naCnt}まい`;
+
+      renderRecordSelect();
+      renderHeartChips();
+      renderZoneCards('AA');
+      renderZoneCards('NA');
+      renderPalette();
+      renderQ3WishArea();
+
+      justMovedId = null;
+    }
+
+    // Hide portal link if opened directly from file:// inside standalone folder
+    if (location.protocol === 'file:' && !location.pathname.includes('04_iPad')) {
+      const back = document.getElementById('portalBackLink');
+      if (back) back.style.display = 'none';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

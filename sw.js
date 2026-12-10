@@ -1,5 +1,5 @@
 /* Service Worker for 認める指導・実践アプリセット (100% Offline PWA) */
-const CACHE_NAME = 'mitomeru-ipad-pwa-2026.12.10-v16';
+const CACHE_NAME = 'mitomeru-ipad-pwa-2026.12.10-v17';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   "./triangle-nursery.html",
   "./arunai-school.html",
   "./arunai-kids.html",
+  "./aruaru-board.html",
   "./guide-triangle-school.html",
   "./guide-triangle-nursery.html",
   "./guide-triangle-theory.html",
