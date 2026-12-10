@@ -1649,11 +1649,11 @@
     #app-obs .hitl-count { font-size: 10.2px; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
     #app-obs .hitl-btns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
     #app-obs .hitl-btn {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 4px 0;
       border-radius: 6px;
@@ -1664,6 +1664,7 @@
     #app-obs .hitl-btn.sel-1 { background: #e11d48; color: #fff; border-color: #e11d48; }
     #app-obs .hitl-btn.sel-2 { background: #f59e0b; color: #fff; border-color: #f59e0b; }
     #app-obs .hitl-btn.sel-3 { background: #059669; color: #fff; border-color: #059669; }
+    #app-obs .hitl-btn.sel-na { background: #475569; color: #fff; border-color: #475569; }
     #app-obs .svg-scroll-wrap {
       width: 100%;
       overflow-x: auto;
@@ -4438,7 +4439,7 @@
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-light);">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
               <span style="font-size:12.5px;font-weight:900;color:#0f172a;">🛠️ 観察者による最終微調整（Human-in-the-Loop）</span>
-              <span style="font-size:11px;color:#64748b;">ある(A)回数＋SOS非対称ブレーキから自動算出（観測機会なしの項目もボタンで1〜3点補正できます）</span>
+              <span style="font-size:11px;color:#64748b;">時間正規化・機会補完・軸別SOSブレーキから自動算出（場面がなかった項目は「機会なし」で同軸平均補完できます）</span>
             </div>
                         <div id="hitlGrid" class="hitl-grid"></div>
             <div class="no-print" style="margin-top:12px;padding:10px 14px;background:linear-gradient(135deg,#eef2ff 0%,#ecfdf5 100%);border:1.5px solid #a5b4fc;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
@@ -5591,26 +5592,44 @@
     }
 
     /* =========================================================================
-       3. Asymmetric Scoring, SOS Recovery Detection & Typology Engine
+       3. Asymmetric Scoring (v5 Balanced), SOS Recovery Detection & Typology Engine
        ========================================================================= */
+    // 授業中に発生機会自体が限られやすい観点（①失敗への寛容, ⑤少数意見, ⑧相互統制）
+    const EVENT_DEPENDENT_CRITERIA = new Set([0, 4, 7]);
+
+    // ★タグとSOS軸の適合マップ（タグ未選択 '' は汎用回復として全軸許容）
+    const STAR_RECOVERY_MATCH = {
+      acc: new Set(['', '温かいストップ(安全確保)', '誤答を価値づけ']),
+      dis: new Set(['', '誤答を価値づけ', '自己開示・ユーモア', 'ペア・SGE導入', '生徒に委ねる']),
+      reg: new Set(['', '温かいストップ(安全確保)', '先手承認', '生徒に委ねる'])
+    };
+    // ⑧相互統制がリカバリーとして有効なSOS軸（第2軸の「萎縮・沈黙」は注意し合いでは回復しない）
+    const PEER_REG_RECOVERY_AXES = new Set(['acc', 'reg']);
+
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
 
-    // Evaluate recovery status for every SOS event (within 180 seconds: ★ or ⑧相互統制)
+    // Evaluate recovery status for every SOS event (within 180s: axis-matched ★ or valid ⑧相互統制)
     function analyzeSosRecovery(events) {
       const sosEvents = events.filter(e => e.kind === 'sos');
       const map = {}; // sosId -> { recovered: bool, byEvent: ev|null, delaySec: number|null }
 
       sosEvents.forEach(sos => {
-        const match = events.find(ev =>
-          ev.id !== sos.id &&
-          ev.sec >= sos.sec &&
-          ev.sec <= sos.sec + 180 &&
-          (ev.kind === 'star' || (ev.kind === 'criterion' && ev.criterionId === 7))
-        );
+        const matchSet = STAR_RECOVERY_MATCH[sos.axis] || new Set(['']);
+        const match = events.find(ev => {
+          if (ev.id === sos.id) return false;
+          if (ev.sec < sos.sec || ev.sec > sos.sec + 180) return false;
+          if (ev.kind === 'star') {
+            return matchSet.has(ev.tag || '');
+          }
+          if (ev.kind === 'criterion' && ev.criterionId === 7) {
+            return PEER_REG_RECOVERY_AXES.has(sos.axis);
+          }
+          return false;
+        });
         if (match) {
           map[sos.id] = { recovered: true, byEvent: match, delaySec: match.sec - sos.sec };
         } else {
@@ -5655,53 +5674,158 @@
       return { summary, recoveryMap };
     }
 
+    // Apply manual overrides (1|2|3) and 'na' (機会なし ->同軸の有効観点平均で補完)
+    function applyManualOverridesWithNa(sourceScores, manualScores = {}) {
+      const out = sourceScores.map((val, idx) => {
+        const m = manualScores[idx];
+        return (typeof m === 'number' && m >= 1 && m <= 3) ? m : val;
+      });
+      for (let axIdx = 0; axIdx < 3; axIdx++) {
+        const start = axIdx * 3;
+        const naIdxs = [];
+        const validVals = [];
+        for (let j = 0; j < 3; j++) {
+          const cid = start + j;
+          if (manualScores[cid] === 'na') naIdxs.push(cid);
+          else validVals.push(out[cid]);
+        }
+        if (naIdxs.length > 0) {
+          const fillVal = validVals.length > 0
+            ? Math.max(1, Math.min(3, Math.round(validVals.reduce((a, b) => a + b, 0) / validVals.length)))
+            : 2;
+          naIdxs.forEach(cid => { out[cid] = fillVal; });
+        }
+      }
+      return out;
+    }
+
     /**
-     * Compute 9 criterion scores & 3 axis scores incorporating:
-     * 1) Base score from "ある（A）" tap counts (1-3)
-     * 2) Asymmetric SOS safety brake:
-     *    - Unrecovered SOS on an axis applies strong brake (reduces up to -2/-3 and caps axis <= 4)
-     *    - Recovered SOS only softens brake (1 recovered = 0 penalty with positive note; 2+ recovered = -1)
-     * 3) Human-in-the-Loop manual overrides (only when phaseFilter === null)
+     * Compute 9 criterion scores & 3 axis scores (Balanced Hybrid v5):
+     * 1) Time-normalized rate (12-50 min -> 45-min equivalent) + event-dependent criteria protection (①⑤⑧)
+     *    + burst-tap cap (<60s 3-tap cap) + low-density axis noise cap (30+ min & axis taps <= 2)
+     * 2) Axis-specific asymmetric SOS brake & axis-matched 3-min recovery
+     * 3) Human-in-the-Loop manual overrides including 'na' (機会なし -> same-axis mean)
      */
-    function computeDiagnosticProfile(events, manualScores = {}, phaseFilter = null) {
+    function computeDiagnosticProfile(events, manualScores = {}, phaseFilter = null, elapsedSec = null) {
       const isPhase = phaseFilter !== null;
       const counts = countCriterionTaps(events, phaseFilter);
-      const { summary: sosByAxis, recoveryMap } = summarizeSosByAxis(events, phaseFilter);
+      const timesByC = Array.from({ length: 9 }, () => []);
+      let maxEvSec = 0;
+      events.forEach(ev => {
+        if (typeof ev.sec === 'number' && ev.sec > maxEvSec) maxEvSec = ev.sec;
+        if (ev.kind === 'criterion' && (phaseFilter === null || ev.phase === phaseFilter)) {
+          if (ev.criterionId >= 0 && ev.criterionId < 9) timesByC[ev.criterionId].push(ev.sec || 0);
+        }
+      });
 
-      // Step 1: Base scores from Aru(A) counts
-      const baseScores = counts.map(c => {
-        if (isPhase) {
+      const refElapsed = (typeof elapsedSec === 'number')
+        ? elapsedSec
+        : (events === obsState.events ? (obsState.elapsedSec || 0) : 0);
+      const effSec = Math.max(refElapsed, maxEvSec);
+      const effMin = Math.max(12, Math.min(50, effSec / 60));
+
+      const { summary: sosByAxis, recoveryMap } = summarizeSosByAxis(events, phaseFilter);
+      const autoOppFilled = Array(9).fill(false);
+      const burstCapped = Array(9).fill(false);
+      const lowDensityCapped = { acc: false, dis: false, reg: false };
+
+      // Step 1: Base scores from Aru(A) counts with time normalization
+      let baseScores;
+      if (isPhase) {
+        baseScores = counts.map(c => (c <= 0 ? 1 : (c === 1 ? 2 : 3)));
+      } else {
+        const scale = 45 / effMin;
+        baseScores = counts.map((c, idx) => {
           if (c <= 0) return 1;
           if (c === 1) return 2;
-          return 3;
+          const ts = timesByC[idx];
+          const span = ts.length >= 2 ? (Math.max(...ts) - Math.min(...ts)) : 0;
+          if (effSec >= 1200 && c === 3 && span < 60) {
+            burstCapped[idx] = true;
+            return 2; // 60秒未満の単発3連打は一部児童の連続発言とみなし2点止め
+          }
+          const rate45 = c * scale;
+          const t3Rate = EVENT_DEPENDENT_CRITERIA.has(idx) ? 2.0 : 2.8;
+          return rate45 >= t3Rate ? 3 : 2;
+        });
+      }
+
+      // 機会依存観点（①失敗への寛容, ⑤少数意見, ⑧相互統制）の「0回＝機会なし」自動補完
+      const axisKeys = ['acc', 'dis', 'reg'];
+      axisKeys.forEach((axKey, axIdx) => {
+        const start = axIdx * 3;
+        const axTaps = counts[start] + counts[start + 1] + counts[start + 2];
+        const scaleChk = isPhase ? 1 : (45 / effMin);
+        if (sosByAxis[axKey].total === 0) {
+          for (let offset = 0; offset < 3; offset++) {
+            const cid = start + offset;
+            if (EVENT_DEPENDENT_CRITERIA.has(cid) && counts[cid] === 0) {
+              const others = [0, 1, 2].filter(j => j !== offset).map(j => baseScores[start + j]);
+              if (Math.min(...others) >= 2 && ((others[0] + others[1]) >= 5 || axTaps * scaleChk >= 5.0)) {
+                baseScores[cid] = 2;
+                autoOppFilled[cid] = true;
+              }
+            }
+          }
         }
-        if (c <= 0) return 1;
-        if (c <= 2) return 2;
-        return 3;
       });
+
+      // 軸単位の極低頻度ノイズ抑制（30分以上の観察で、軸合計2回以下かつ全観点0〜1回なら上限4点）
+      if (!isPhase && effMin >= 30) {
+        axisKeys.forEach((axKey, axIdx) => {
+          const start = axIdx * 3;
+          const axTaps = counts[start] + counts[start + 1] + counts[start + 2];
+          const maxC = Math.max(counts[start], counts[start + 1], counts[start + 2]);
+          if (axTaps <= 2 && maxC <= 1) {
+            let sum = baseScores[start] + baseScores[start + 1] + baseScores[start + 2];
+            while (sum > 4) {
+              for (let j = 0; j < 3; j++) {
+                if (baseScores[start + j] > 1) {
+                  baseScores[start + j]--;
+                  sum--;
+                  lowDensityCapped[axKey] = true;
+                  break;
+                }
+              }
+            }
+          }
+        });
+      }
 
       const autoScores = [...baseScores];
       const brakeInfo = { acc: 0, dis: 0, reg: 0 };
 
-      // Helper to apply axis brake cleanly across its 3 criteria (reducing highest items first)
+      // Step 2: Axis-specific asymmetric SOS safety brake
       function applyAxisBrake(startIdx, axisKey) {
         const s = sosByAxis[axisKey];
         let sum = autoScores[startIdx] + autoScores[startIdx + 1] + autoScores[startIdx + 2];
         let targetSum = sum;
 
-        if (s.unrecovered >= 2) {
-          targetSum = 3; // Severe unresolved safety threat
-        } else if (s.unrecovered === 1) {
-          targetSum = Math.min(4, Math.max(3, sum - 2)); // Strong brake + cap at 4
-        } else if (s.recovered >= 2) {
-          targetSum = Math.max(3, sum - 1); // Mild reminder even when recovered repeatedly
+        if (axisKey === 'acc' || axisKey === 'dis') {
+          if (s.unrecovered >= 2) {
+            targetSum = 3; // Severe unresolved psychological safety threat
+          } else if (s.unrecovered === 1) {
+            targetSum = Math.min(4, Math.max(3, sum - 2)); // Strong brake + cap at 4
+          } else if (s.recovered >= 2) {
+            targetSum = Math.max(3, sum - 1);
+          }
+        } else {
+          // 第3軸（規律性）：1件の軽微な未対応で9→4へ急落するのを緩和（-2点・上限6点）、2件以上で厳格化
+          if (s.unrecovered >= 3) {
+            targetSum = 3;
+          } else if (s.unrecovered === 2) {
+            targetSum = Math.min(4, Math.max(3, sum - 3));
+          } else if (s.unrecovered === 1) {
+            targetSum = Math.min(6, Math.max(3, sum - 2));
+          } else if (s.recovered >= 2) {
+            targetSum = Math.max(3, sum - 1);
+          }
         }
 
         const diff = sum - targetSum;
         brakeInfo[axisKey] = diff;
         let remaining = diff;
         while (remaining > 0) {
-          // Pick highest criterion in this axis to decrement
           let bestIdx = startIdx;
           for (let i = startIdx + 1; i < startIdx + 3; i++) {
             if (autoScores[i] > autoScores[bestIdx]) bestIdx = i;
@@ -5716,10 +5840,10 @@
       applyAxisBrake(3, 'dis');
       applyAxisBrake(6, 'reg');
 
-      // Step 3: Apply Human-in-the-Loop manual overrides (overall view only)
-      const finalScores = autoScores.map((val, idx) =>
-        (!isPhase && manualScores[idx] !== undefined) ? manualScores[idx] : val
-      );
+      // Step 3: Apply Human-in-the-Loop manual overrides (1|2|3 or 'na', overall view only)
+      const finalScores = !isPhase
+        ? applyManualOverridesWithNa(autoScores, manualScores)
+        : [...autoScores];
 
       const axes = {
         acc: finalScores[0] + finalScores[1] + finalScores[2],
@@ -5740,7 +5864,11 @@
         diagnosis,
         sosByAxis,
         recoveryMap,
-        brakeInfo
+        brakeInfo,
+        autoOppFilled,
+        burstCapped,
+        lowDensityCapped,
+        effMin
       };
     }
 
@@ -6807,22 +6935,34 @@
       // 🛡️ Safety Bottleneck Card
       renderSafetyBottleneckCard(sosByAxis);
 
-      // Human-in-the-Loop Grid
+      // Human-in-the-Loop Grid (1〜3点 ＋ 機会なし[N/A])
       document.getElementById('hitlGrid').innerHTML = CRITERIA.map((c, idx) => {
         const sc = finalScores[idx];
-        const isManual = obsState.manualScores[idx] !== undefined;
+        const manualVal = obsState.manualScores[idx];
+        const isNa = manualVal === 'na';
+        const isManual = manualVal !== undefined;
         const axisCol = c.axis === 'acc' ? '#e11d48' : (c.axis === 'dis' ? '#ea580c' : '#059669');
         const hasSosBrake = profile.brakeInfo[c.axis] > 0 && !isManual;
+        const isAutoOpp = profile.autoOppFilled && profile.autoOppFilled[idx] && !isManual;
+        const isBurst = profile.burstCapped && profile.burstCapped[idx] && !isManual;
+        const tagText = isNa
+          ? ` ✎機会なし(${sc}点補完)`
+          : (isManual
+            ? ' ✎補正'
+            : (hasSosBrake
+              ? ' ⚠️SOS反映'
+              : (isAutoOpp ? ' ✨機会補完' : (isBurst ? ' 🕒連打抑制' : ''))));
         return `
           <div class="hitl-item" style="border-top:3px solid ${axisCol};">
             <div class="hitl-item-top">
               <span>${c.num} ${c.title}</span>
-              <span class="hitl-count">${counts[idx]}回${isManual ? ' ✎補正' : (hasSosBrake ? ' ⚠️SOS反映' : '')}</span>
+              <span class="hitl-count">${counts[idx]}回${tagText}</span>
             </div>
             <div class="hitl-btns">
               ${[1, 2, 3].map(n => `
-                <button type="button" class="hitl-btn ${sc === n ? 'sel-' + n : ''}" onclick="setManualScore(${idx}, ${n})">${n}点</button>
+                <button type="button" class="hitl-btn ${!isNa && sc === n ? 'sel-' + n : ''}" onclick="setManualScore(${idx}, ${n})">${n}点</button>
               `).join('')}
+              <button type="button" class="hitl-btn ${isNa ? 'sel-na' : ''}" title="この授業では観察機会がなかった項目（同軸の他観点平均で自動補完）" onclick="setManualScore(${idx}, 'na')">機会なし</button>
             </div>
           </div>
         `;
@@ -6930,7 +7070,11 @@
     }
 
     function setManualScore(criterionId, val) {
-      obsState.manualScores[criterionId] = val;
+      if (val === 'na' && obsState.manualScores[criterionId] === 'na') {
+        delete obsState.manualScores[criterionId];
+      } else {
+        obsState.manualScores[criterionId] = val;
+      }
       renderLiveDashboard();
       renderAnalysisView();
     }
@@ -6982,8 +7126,14 @@
         const axCnt = { acc: 0, dis: 0, reg: 0 };
         afterAru.forEach(e => axCnt[CRITERIA[e.criterionId].axis]++);
 
-        // Check if this ★ recovered an SOS from the prior 3 minutes
-        const rescuedSos = obsState.events.filter(e => e.kind === 'sos' && sel.sec >= e.sec && sel.sec <= e.sec + 180);
+        // Check if this ★ recovered an SOS from the prior 3 minutes (using axis-matched recoveryMap)
+        const rescuedSos = obsState.events.filter(e =>
+          e.kind === 'sos' &&
+          recoveryMap[e.id] &&
+          recoveryMap[e.id].recovered &&
+          recoveryMap[e.id].byEvent &&
+          recoveryMap[e.id].byEvent.id === sel.id
+        );
 
         detailEl.innerHTML = `
           <div style="font-weight:900;color:#92400e;margin-bottom:4px;">
@@ -7309,7 +7459,7 @@
       const recA = getSessionByKey(keyA);
       const recB = getSessionByKey(keyB);
 
-      const profB = computeDiagnosticProfile(recB.events || [], recB.manualScores || {}, null);
+      const profB = computeDiagnosticProfile(recB.events || [], recB.manualScores || {}, null, recB.elapsedSec || 0);
       const axesA = recA.summary.axes;
       const axesB = recB.summary.axes;
       const vec = obsCalcDisplacementVector(axesA, axesB);
@@ -8829,27 +8979,26 @@
       let baselineProfile = null;
       let baselineLabel = '';
 
+      const snapElapsed = snap.elapsedSec || 0;
       if (phaseMode === 'compare_intro_summary') {
-        baselineProfile = computeDiagnosticProfile(events, {}, '導入');
+        baselineProfile = computeDiagnosticProfile(events, {}, '導入', snapElapsed);
         baselineLabel = '導入フェーズ';
         const hasSummary = events.some(e => (e.kind === 'criterion' || e.kind === 'sos') && e.phase === 'まとめ');
         if (hasSummary) {
-          targetProfile = computeDiagnosticProfile(events, {}, 'まとめ');
+          targetProfile = computeDiagnosticProfile(events, {}, 'まとめ', snapElapsed);
           phaseLabel = 'まとめフェーズ（比較元：導入フェーズ）';
         } else {
-          targetProfile = computeDiagnosticProfile(events, manualScores, null);
+          targetProfile = computeDiagnosticProfile(events, manualScores, null, snapElapsed);
           phaseLabel = '授業全体（比較元：導入フェーズ）';
         }
       } else if (phaseMode === 'compare_break_all') {
-        baselineProfile = computeDiagnosticProfile(events, {}, '休み時間');
+        baselineProfile = computeDiagnosticProfile(events, {}, '休み時間', snapElapsed);
         baselineLabel = '休み時間フェーズ';
-        targetProfile = computeDiagnosticProfile(events, manualScores, null);
+        targetProfile = computeDiagnosticProfile(events, manualScores, null, snapElapsed);
         phaseLabel = '授業全体（比較元：休み時間フェーズ）';
       } else if (phaseMode === 'all_aru') {
-        targetProfile = computeDiagnosticProfile(events, manualScores, null);
-        const aruScores = targetProfile.baseScores.map((val, idx) =>
-          manualScores[idx] !== undefined ? manualScores[idx] : val
-        );
+        targetProfile = computeDiagnosticProfile(events, manualScores, null, snapElapsed);
+        const aruScores = applyManualOverridesWithNa(targetProfile.baseScores, manualScores);
         targetProfile = {
           ...targetProfile,
           finalScores: aruScores,
@@ -8862,10 +9011,10 @@
         };
         phaseLabel = '授業全体（ある(A)発見回数ベース・後半回復考慮）';
       } else if (PHASES.includes(phaseMode)) {
-        targetProfile = computeDiagnosticProfile(events, {}, phaseMode);
+        targetProfile = computeDiagnosticProfile(events, {}, phaseMode, snapElapsed);
         phaseLabel = `${phaseMode}フェーズ`;
       } else {
-        targetProfile = computeDiagnosticProfile(events, manualScores, null);
+        targetProfile = computeDiagnosticProfile(events, manualScores, null, snapElapsed);
         phaseLabel = '授業全体（最終微調整反映）';
       }
 
@@ -9002,12 +9151,14 @@
       if (!diagState.linkedObs) return '';
       const lo = diagState.linkedObs;
       const cnt = lo.counts[criterionId] || 0;
-      const isManual = lo.manualScores && lo.manualScores[criterionId] !== undefined;
+      const manualVal = lo.manualScores ? lo.manualScores[criterionId] : undefined;
+      const isManual = manualVal !== undefined;
       const axisKey = criterionId < 3 ? 'acc' : (criterionId < 6 ? 'dis' : 'reg');
       const hasSosBrake = lo.brakeInfo && lo.brakeInfo[axisKey] > 0 && !isManual;
 
       let parts = [`⏱️ ある(A) ${cnt}回`];
-      if (isManual) parts.push('✎微調整');
+      if (manualVal === 'na') parts.push('✎機会なし補完');
+      else if (isManual) parts.push('✎微調整');
       else if (hasSosBrake) parts.push('⚠️SOSブレーキ');
 
       const bg = hasSosBrake ? '#fff1f2' : (cnt >= 3 ? '#ecfdf5' : '#f1f5f9');
