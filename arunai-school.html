@@ -577,6 +577,40 @@
         color: #475569;
         line-height: 1.6;
       }
+      .place-picker-panel {
+        background: #f8fafc;
+        border: 1.5px solid #c7d2fe;
+        border-radius: 12px;
+        padding: 10px;
+        gap: 8px;
+      }
+      .place-axis-input-label {
+        flex: 1 1 190px;
+        min-width: 190px;
+      }
+      .place-hint-box {
+        background: #fffbeb;
+        border: 1.5px solid #fcd34d;
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .place-anna-badge {
+        background: #fde68a;
+        color: #78350f;
+      }
+      .place-report-matrix {
+        display: grid;
+        grid-template-columns: 56px 1fr 1fr;
+        gap: 8px;
+      }
+      .place-axis-break {
+        word-break: break-all;
+      }
+      @media (min-width: 768px) {
+        .place-note-col-wide {
+          grid-column: span 9 / span 9;
+        }
+      }
     </style>
 
 
@@ -888,20 +922,20 @@
                 </div>
 
                 <!-- 場面・場所軸のプリセット＋自由入力（場面・場所比較モード時のみ表示） -->
-                <div id="placeAxisPickerBar" class="hidden flex-col gap-2 bg-slate-50/90 border border-indigo-200/80 rounded-xl p-2.5">
+                <div id="placeAxisPickerBar" class="hidden flex-col place-picker-panel">
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-[11px] font-extrabold text-indigo-900 mr-0.5 shrink-0">📍 比較プリセット：</span>
                         <div id="placeAxisPresetsContainer" class="flex flex-wrap items-center gap-1.5"></div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-200/80">
-                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-indigo-300 text-xs font-extrabold text-indigo-900 flex-1 min-w-[190px]">
+                        <label class="place-axis-input-label flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-indigo-300 text-xs font-extrabold text-indigo-900">
                             <span class="shrink-0">縦軸（場A）：</span>
                             <input id="inputPlaceA" type="text" maxlength="28" placeholder="例：教室（通常学級）"
                                 class="w-full bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none"
                                 oninput="updatePlaceAxisInput('A', this.value)">
                         </label>
                         <span class="text-xs font-black text-slate-500">×</span>
-                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-emerald-300 text-xs font-extrabold text-emerald-900 flex-1 min-w-[190px]">
+                        <label class="place-axis-input-label flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-emerald-300 text-xs font-extrabold text-emerald-900">
                             <span class="shrink-0">横軸（場B）：</span>
                             <input id="inputPlaceB" type="text" maxlength="28" placeholder="例：家庭"
                                 class="w-full bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none"
@@ -1023,10 +1057,10 @@
                     </div>
 
                     <!-- 2x2マトリクス本体（横軸：現在[ある/ない]、縦軸：過去[ある/ない] ／ 場面・場所比較時は 縦軸：場A、横軸：場B） -->
-                    <div class="grid grid-cols-[42px_1fr_1fr] sm:grid-cols-[52px_1fr_1fr] grid-rows-[auto_auto_minmax(195px,1fr)_minmax(195px,1fr)] gap-2.5">
+                    <div class="grid grid-cols-[38px_1fr_1fr] sm:grid-cols-[46px_1fr_1fr] grid-rows-[auto_auto_minmax(195px,1fr)_minmax(195px,1fr)] gap-2.5">
                         <!-- 左上セル -->
                         <div class="flex items-center justify-center rounded-xl bg-slate-50 border border-dashed border-slate-200 px-0.5 text-center">
-                            <span id="matrixCornerLabel" class="text-[9.5px] font-extrabold text-slate-400 leading-tight">過去＼現在</span>
+                            <span id="matrixCornerLabel" class="text-[10px] font-extrabold text-slate-400 leading-tight place-axis-break">過去＼現在</span>
                         </div>
                         <!-- 横軸タイトル：現在 / 場B -->
                         <div id="matrixPresentBar" class="layer-themed-present col-span-2 text-center bg-gradient-to-r from-emerald-50/90 via-teal-50/90 to-slate-100/90 border border-emerald-200/80 rounded-xl py-1.5 px-2 transition-all duration-200">
@@ -1036,7 +1070,7 @@
 
                         <!-- 縦軸ラベル見出し -->
                         <div id="matrixPastAxisCell" class="layer-themed-axis flex items-center justify-center bg-indigo-50/90 border border-indigo-200/80 rounded-xl py-1 px-1 transition-colors duration-200">
-                            <span id="matrixPastAxisTitle" class="text-[10px] font-extrabold leading-tight text-center break-all">過去</span>
+                            <span id="matrixPastAxisTitle" class="text-[10px] font-extrabold leading-tight text-center place-axis-break">過去</span>
                         </div>
                         <!-- 列ヘッダー：ある／ない -->
                         <div class="text-center font-extrabold text-xs text-emerald-900 bg-emerald-50/70 border border-emerald-200/90 rounded-xl py-1.5 px-1 flex items-center justify-center gap-1">
@@ -1576,10 +1610,10 @@
                 </div>
 
                 <!-- 💡 場面・場所比較モード専用：「安心・環境調整のヒント」メモ -->
-                <div id="modalPlaceHintBox" class="hidden space-y-2.5 bg-amber-50/75 border border-amber-300 rounded-xl p-3">
+                <div id="modalPlaceHintBox" class="hidden space-y-2.5 place-hint-box">
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <span class="text-xs font-extrabold text-amber-950">💡 安心・環境調整のヒントメモ</span>
-                        <span id="modalPlaceHintAnNaBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">✨ 転用ヒントの宝庫（AN・NA）</span>
+                        <span id="modalPlaceHintAnNaBadge" class="hidden px-2 py-0.5 rounded-full place-anna-badge text-[10px] font-extrabold">✨ 転用ヒントの宝庫（AN・NA）</span>
                     </div>
                     <div>
                         <label for="modalPlaceHintReason" class="block text-[11px] font-bold text-amber-900 mb-1">
@@ -3338,7 +3372,7 @@
             if (wrapPresent) wrapPresent.classList.toggle('hidden', placeMode);
             if (wrapNote) {
                 wrapNote.classList.toggle('md:col-span-5', !placeMode);
-                wrapNote.classList.toggle('md:col-span-9', placeMode);
+                wrapNote.classList.toggle('place-note-col-wide', placeMode);
             }
 
             document.getElementById('btnDeleteLayer').classList.toggle('hidden', state.layers.length <= 1);
@@ -4584,7 +4618,7 @@
                     <div class="bg-white p-6 rounded-2xl border border-slate-300 space-y-4 max-w-[1100px] mx-auto">
                         <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3">
                             <div>
-                                <div class="text-xs font-bold text-teal-700">🏫 ある-ない分析 Pro｜場面・場所比較 面談・ケース会議シート</div>
+                                <div class="text-xs font-bold" style="color:#0f766e;">🏫 ある-ない分析 Pro｜場面・場所比較 面談・ケース会議シート</div>
                                 <h1 class="text-lg font-extrabold text-slate-900 mt-0.5">${info.mode}：${escapeHtml(info.text)}　／　比較軸：${escapeHtml(pA)} × ${escapeHtml(pB)}（場面：${escapeHtml(sceneLabel)}）</h1>
                             </div>
                             <div class="text-right text-xs text-slate-600">
@@ -4593,7 +4627,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-[54px_1fr_1fr] gap-2">
+                        <div class="place-report-matrix">
                             <div class="flex items-center justify-center rounded-lg border border-dashed border-slate-300 text-[10px] font-bold text-slate-500 text-center">${escapeHtml(sA)}＼${escapeHtml(sB)}</div>
                             <div class="col-span-2 bg-indigo-600 text-white text-center text-xs font-extrabold py-1 rounded-lg">📍 横軸（場B）：${escapeHtml(pB)}</div>
                             <div></div>
@@ -4601,26 +4635,26 @@
                             <div class="bg-slate-100 border border-slate-200 text-slate-700 text-center text-xs font-extrabold py-1 rounded-lg">${escapeHtml(shortPlaceName(pB, 8))}：ない</div>
 
                             <div class="bg-indigo-50 border border-indigo-200 rounded-lg flex items-center justify-center text-center text-[11px] font-extrabold text-indigo-900 p-1">${escapeHtml(sA)}<br>ある</div>
-                            <div class="bg-emerald-50/45 border-2 border-emerald-300 rounded-xl p-2.5 space-y-1.5">
+                            <div class="bg-emerald-50/40 border-2 border-emerald-300 rounded-xl p-2.5 space-y-1.5">
                                 <div class="text-xs font-extrabold text-emerald-950">${qAA.emoji} AA：${escapeHtml(qAA.title)}（${buckets.AA.length}）</div>
-                                <div class="text-[10px] text-emerald-900/80">${escapeHtml(qAA.sub)}</div>
+                                <div class="text-[10px] text-emerald-900">${escapeHtml(qAA.sub)}</div>
                                 ${renderCards(buckets.AA)}
                             </div>
-                            <div class="bg-rose-50/45 border-2 border-rose-300 rounded-xl p-2.5 space-y-1.5">
+                            <div class="bg-rose-50/40 border-2 border-rose-300 rounded-xl p-2.5 space-y-1.5">
                                 <div class="text-xs font-extrabold text-rose-950">${qAN.emoji} AN：${escapeHtml(qAN.title)}（${buckets.AN.length}）</div>
-                                <div class="text-[10px] text-rose-900/80">${escapeHtml(qAN.sub)}</div>
+                                <div class="text-[10px] text-rose-900">${escapeHtml(qAN.sub)}</div>
                                 ${renderCards(buckets.AN)}
                             </div>
 
                             <div class="bg-slate-100 border border-slate-200 rounded-lg flex items-center justify-center text-center text-[11px] font-extrabold text-slate-700 p-1">${escapeHtml(sA)}<br>ない</div>
-                            <div class="bg-sky-50/45 border-2 border-sky-300 rounded-xl p-2.5 space-y-1.5">
+                            <div class="bg-sky-50/40 border-2 border-sky-300 rounded-xl p-2.5 space-y-1.5">
                                 <div class="text-xs font-extrabold text-sky-950">${qNA.emoji} NA：${escapeHtml(qNA.title)}（${buckets.NA.length}）</div>
-                                <div class="text-[10px] text-sky-900/80">${escapeHtml(qNA.sub)}</div>
+                                <div class="text-[10px] text-sky-900">${escapeHtml(qNA.sub)}</div>
                                 ${renderCards(buckets.NA)}
                             </div>
-                            <div class="bg-amber-50/45 border-2 border-amber-300 rounded-xl p-2.5 space-y-1.5">
+                            <div class="bg-amber-50/40 border-2 border-amber-300 rounded-xl p-2.5 space-y-1.5">
                                 <div class="text-xs font-extrabold text-amber-950">${qNN.emoji} NN：${escapeHtml(qNN.title)}（${buckets.NN.length}）</div>
-                                <div class="text-[10px] text-amber-900/80">${escapeHtml(qNN.sub)}</div>
+                                <div class="text-[10px] text-amber-900">${escapeHtml(qNN.sub)}</div>
                                 ${renderCards(buckets.NN)}
                             </div>
                         </div>
@@ -4649,7 +4683,7 @@
                             </div>
                         ` : ''}
 
-                        <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-teal-600 rounded-lg px-3 py-2 text-[11px] font-semibold text-slate-600">
+                        <div class="safe-base-guide">
                             ${escapeHtml(SAFE_BASE_GUIDE_TEXT)}
                         </div>
                     </div>

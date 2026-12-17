@@ -601,6 +601,28 @@
         color: #57534e;
         line-height: 1.6;
       }
+      .place-axis-input-label {
+        flex: 1 1 180px;
+        min-width: 180px;
+      }
+      .place-hint-box {
+        background: #fffbeb;
+        border: 1.5px solid #fcd34d;
+        border-radius: 16px;
+        padding: 12px;
+      }
+      .place-anna-badge {
+        background: #fde68a;
+        color: #78350f;
+      }
+      .place-axis-break {
+        word-break: break-all;
+      }
+      @media (min-width: 768px) {
+        .place-note-col-wide {
+          grid-column: span 9 / span 9;
+        }
+      }
     </style>
 
 
@@ -931,14 +953,14 @@
                         <div id="placeAxisPresetsContainer" class="flex flex-wrap items-center gap-1.5"></div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-amber-200/70">
-                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-emerald-300 text-xs font-extrabold text-emerald-900 flex-1 min-w-[180px]">
+                        <label class="place-axis-input-label flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-emerald-300 text-xs font-extrabold text-emerald-900">
                             <span class="shrink-0">縦軸（場所A）：</span>
                             <input id="inputPlaceA" type="text" maxlength="28" placeholder="例：おうち"
                                 class="w-full bg-transparent text-xs font-extrabold text-stone-800 focus:outline-none"
                                 oninput="updatePlaceAxisInput('A', this.value)">
                         </label>
                         <span class="text-xs font-black text-stone-500">×</span>
-                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-pink-300 text-xs font-extrabold text-pink-900 flex-1 min-w-[180px]">
+                        <label class="place-axis-input-label flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-pink-300 text-xs font-extrabold text-pink-900">
                             <span class="shrink-0">横軸（場所B）：</span>
                             <input id="inputPlaceB" type="text" maxlength="28" placeholder="例：えん（ほいくえん・ようちえん）"
                                 class="w-full bg-transparent text-xs font-extrabold text-stone-800 focus:outline-none"
@@ -1075,7 +1097,7 @@
 
                             <!-- 縦軸ラベル見出し -->
                             <div id="matrixPastAxisCell" class="layer-themed-axis flex items-center justify-center bg-amber-100/80 border border-amber-300/80 rounded-2xl py-1 px-1 transition-colors duration-200">
-                                <span id="matrixPastAxisTitle" class="text-[10px] font-extrabold leading-tight text-center break-all">まえ</span>
+                                <span id="matrixPastAxisTitle" class="text-[10px] font-extrabold leading-tight text-center place-axis-break">まえ</span>
                             </div>
                             <!-- 列ヘッダー：ある（できてる！）／ない（まだこれから） -->
                             <div class="text-center font-extrabold text-xs text-pink-700 bg-pink-50 border border-pink-200 rounded-2xl py-1.5 px-1 flex items-center justify-center gap-1">
@@ -1640,10 +1662,10 @@
             </div>
 
             <!-- 💡 場所比較モード専用：「あんしんのヒント」メモ欄 -->
-            <div id="modalPlaceHintBox" class="hidden space-y-2.5 pt-2.5 border-t border-amber-200 bg-amber-50/75 p-3 rounded-2xl border border-amber-300">
+            <div id="modalPlaceHintBox" class="hidden space-y-2.5 place-hint-box">
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <span class="text-xs font-extrabold text-amber-900">💡 あんしんのヒントメモ（ばしょ比較用）</span>
-                    <span id="modalPlaceHintAnNaBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">✨ ヒントの宝庫（AN・NA）</span>
+                    <span id="modalPlaceHintAnNaBadge" class="hidden px-2 py-0.5 rounded-full place-anna-badge text-[10px] font-extrabold">✨ ヒントの宝庫（AN・NA）</span>
                 </div>
                 <div>
                     <label id="modalPlaceHintReasonLabel" for="modalPlaceHintReason" class="block text-[11px] font-extrabold text-amber-900 mb-1">
@@ -3845,7 +3867,7 @@
             if (wrapPresent) wrapPresent.classList.toggle('hidden', placeMode);
             if (wrapNote) {
                 wrapNote.classList.toggle('md:col-span-5', !placeMode);
-                wrapNote.classList.toggle('md:col-span-9', placeMode);
+                wrapNote.classList.toggle('place-note-col-wide', placeMode);
             }
 
             document.getElementById('btnDeleteLayer').classList.toggle('hidden', state.layers.length <= 1);
