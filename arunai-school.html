@@ -145,10 +145,6 @@
     
     
     
-    
-    
-    
-    
     <style id="ui-clarity-upgrade">
       /* === 1. 背景とカード領域のメリハリ（上品で境界が明確なコントラスト） === */
       :root {
@@ -499,6 +495,88 @@
         body { padding-bottom: 0 !important; }
         .ipad-drag-ghost, .ipad-drag-hint-pill { display: none !important; }
       }
+
+      /* ===== 場面・場所比較モード（「過去 × 現在」／「場面・場所で比べる」） ===== */
+      .pro-mode-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 12px;
+        background: #f1f5f9;
+        border: 1.5px solid #cbd5e1;
+      }
+      .pro-mode-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #475569;
+        transition: all 0.15s ease;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .pro-mode-tab:hover:not(.is-active) {
+        background: rgba(255, 255, 255, 0.85);
+        color: #0f172a;
+      }
+      .pro-mode-tab.is-active {
+        background: #ffffff;
+        color: #4338ca;
+        box-shadow: 0 2px 6px rgba(79, 70, 229, 0.14);
+        border: 1.5px solid #a5b4fc;
+      }
+      .pro-mode-tab.is-active.place-active {
+        background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 55%, #eef2ff 100%);
+        color: #0f766e;
+        border: 1.5px solid #14b8a6;
+        box-shadow: 0 2px 6px rgba(20, 184, 166, 0.18);
+      }
+      .place-preset-chip {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        color: #475569;
+        transition: all 0.15s ease;
+        cursor: pointer;
+      }
+      .place-preset-chip:hover {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .place-preset-chip.is-active {
+        background: #e0e7ff;
+        border-color: #6366f1;
+        color: #312e81;
+        box-shadow: 0 1px 4px rgba(99, 102, 241, 0.2);
+      }
+      .quad-place-sub {
+        font-size: 10.5px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 6px;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        color: #334155;
+      }
+      .safe-base-guide {
+        background: #f8fafc;
+        border: 1.5px solid #cbd5e1;
+        border-left: 4px solid #0d9488;
+        border-radius: 12px;
+        padding: 9px 13px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #475569;
+        line-height: 1.6;
+      }
     </style>
 
 
@@ -784,16 +862,62 @@
              ======================================================= -->
         <section id="screen1" class="space-y-3.5">
 
-            <!-- レイヤー切替＆時期（過去・現在・エピソードメモ）設定バー -->
+            <!-- レイヤー切替 ＆ 分析モード切替（過去×現在 ／ 場面・場所で比べる）バー -->
             <div id="layerControlPanel" class="layer-themed-ctrl bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 space-y-3 transition-colors duration-200">
+                <!-- モード切替タブ（過去×現在 ／ 場面・場所で比べる） -->
+                <div id="analysisModeBar" class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="pro-mode-tabs" role="tablist" aria-label="分析モード切替">
+                            <button id="btnModeTime" type="button" role="tab" aria-selected="true" onclick="setAnalysisMode('time')" class="pro-mode-tab is-active">
+                                <span>📅</span><span>過去 × 現在（時系列）</span>
+                            </button>
+                            <button id="btnModePlace" type="button" role="tab" aria-selected="false" onclick="setAnalysisMode('place')" class="pro-mode-tab">
+                                <span>🏫</span><span>場面・場所で比べる</span>
+                            </button>
+                        </div>
+                        <span id="analysisModeHintPill" class="text-[11px] font-bold text-slate-500 bg-slate-50 border border-slate-200 rounded-full px-2.5 py-0.5">
+                            時期の変化（過去→現在）を層で可視化
+                        </span>
+                    </div>
+                    <div id="placeModeQuickActions" class="hidden items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="openReportPreviewModal()" title="ケース会議・個人面談でそのまま共有・印刷できるA4レポートを開く"
+                            class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition-colors flex items-center gap-1">
+                            <span>🖨️</span><span>面談・ケース会議シート</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 場面・場所軸のプリセット＋自由入力（場面・場所比較モード時のみ表示） -->
+                <div id="placeAxisPickerBar" class="hidden flex-col gap-2 bg-slate-50/90 border border-indigo-200/80 rounded-xl p-2.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-extrabold text-indigo-900 mr-0.5 shrink-0">📍 比較プリセット：</span>
+                        <div id="placeAxisPresetsContainer" class="flex flex-wrap items-center gap-1.5"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-200/80">
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-indigo-300 text-xs font-extrabold text-indigo-900 flex-1 min-w-[190px]">
+                            <span class="shrink-0">縦軸（場A）：</span>
+                            <input id="inputPlaceA" type="text" maxlength="28" placeholder="例：教室（通常学級）"
+                                class="w-full bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none"
+                                oninput="updatePlaceAxisInput('A', this.value)">
+                        </label>
+                        <span class="text-xs font-black text-slate-500">×</span>
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border-2 border-emerald-300 text-xs font-extrabold text-emerald-900 flex-1 min-w-[190px]">
+                            <span class="shrink-0">横軸（場B）：</span>
+                            <input id="inputPlaceB" type="text" maxlength="28" placeholder="例：家庭"
+                                class="w-full bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none"
+                                oninput="updatePlaceAxisInput('B', this.value)">
+                        </label>
+                    </div>
+                </div>
+
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
+                        <span id="layerSectionLabel" class="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
                             <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                             <span>時期レイヤー</span>
                         </span>
                         <div id="layerTabsContainer" class="flex items-center gap-1.5 flex-wrap"></div>
-                        <button type="button" onclick="openAddLayerModal()"
+                        <button id="btnAddLayer" type="button" onclick="openAddLayerModal()"
                             class="px-2.5 py-1.5 rounded-xl border border-dashed border-indigo-400 text-indigo-600 hover:bg-indigo-50/70 text-xs font-bold transition-colors flex items-center gap-1">
                             <span>＋ レイヤー追加</span>
                         </button>
@@ -817,22 +941,22 @@
                             class="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none"
                             oninput="updateCurrentLayerMeta('name', this.value)">
                     </div>
-                    <div class="md:col-span-2 flex items-center gap-2 bg-slate-50/80 px-3 py-1.5 rounded-xl border border-slate-200/90 focus-within:border-indigo-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/10 transition-all">
+                    <div id="wrapLayerPast" class="md:col-span-2 flex items-center gap-2 bg-slate-50/80 px-3 py-1.5 rounded-xl border border-slate-200/90 focus-within:border-indigo-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/10 transition-all">
                         <label class="text-[11px] font-bold text-indigo-600 shrink-0">過去</label>
                         <input id="inputLayerPast" type="text" placeholder="例：1学期始め"
                             class="w-full bg-transparent text-xs font-semibold text-slate-800 focus:outline-none"
                             oninput="updateCurrentLayerMeta('pastLabel', this.value)">
                     </div>
-                    <div class="md:col-span-2 flex items-center gap-2 bg-slate-50/80 px-3 py-1.5 rounded-xl border border-slate-200/90 focus-within:border-emerald-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/10 transition-all">
+                    <div id="wrapLayerPresent" class="md:col-span-2 flex items-center gap-2 bg-slate-50/80 px-3 py-1.5 rounded-xl border border-slate-200/90 focus-within:border-emerald-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/10 transition-all">
                         <label class="text-[11px] font-bold text-emerald-600 shrink-0">現在</label>
                         <input id="inputLayerPresent" type="text" placeholder="例：1学期終わり"
                             class="w-full bg-transparent text-xs font-semibold text-slate-800 focus:outline-none"
                             oninput="updateCurrentLayerMeta('presentLabel', this.value)">
                     </div>
-                    <div class="md:col-span-5 flex items-center gap-2 bg-amber-50/40 px-3 py-1.5 rounded-xl border border-amber-200/80 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-amber-500/10 transition-all">
+                    <div id="wrapLayerNote" class="md:col-span-5 flex items-center gap-2 bg-amber-50/40 px-3 py-1.5 rounded-xl border border-amber-200/80 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-amber-500/10 transition-all">
                         <label class="text-[11px] font-bold text-amber-700 shrink-0 flex items-center gap-1">
                             <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                            <span>時期メモ</span>
+                            <span id="labelLayerNoteText">時期メモ</span>
                         </label>
                         <input id="inputLayerNote" type="text" placeholder="この時期の働きかけ・行事・変化のきっかけを記録..."
                             class="w-full bg-transparent text-xs font-medium text-slate-800 focus:outline-none"
@@ -880,10 +1004,10 @@
                     <div id="quickPlaceBar" class="flex flex-wrap items-center gap-1.5 bg-white/85 rounded-xl px-2.5 py-2 border border-slate-200">
                         <span class="text-xs font-extrabold text-slate-700 mr-0.5 shrink-0">👆 連続タップ配置：</span>
                         <button type="button" data-qp="OFF" onclick="setQuickPlaceQuadrant(null)" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-slate-800 text-white border-slate-800">OFF</button>
-                        <button type="button" data-qp="AA" onclick="setQuickPlaceQuadrant('AA')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-emerald-50 text-emerald-900 border-emerald-300">🟢 継続へ</button>
-                        <button type="button" data-qp="AN" onclick="setQuickPlaceQuadrant('AN')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-rose-50 text-rose-900 border-rose-300">🔸 中断へ</button>
-                        <button type="button" data-qp="NA" onclick="setQuickPlaceQuadrant('NA')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-sky-50 text-sky-900 border-sky-300">★ 獲得へ</button>
-                        <button type="button" data-qp="NN" onclick="setQuickPlaceQuadrant('NN')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-amber-50 text-amber-900 border-amber-300">🌱 未達へ</button>
+                        <button type="button" data-qp="AA" id="qpBtn-AA" onclick="setQuickPlaceQuadrant('AA')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-emerald-50 text-emerald-900 border-emerald-300">🟢 継続へ</button>
+                        <button type="button" data-qp="AN" id="qpBtn-AN" onclick="setQuickPlaceQuadrant('AN')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-rose-50 text-rose-900 border-rose-300">🔸 中断へ</button>
+                        <button type="button" data-qp="NA" id="qpBtn-NA" onclick="setQuickPlaceQuadrant('NA')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-sky-50 text-sky-900 border-sky-300">★ 獲得へ</button>
+                        <button type="button" data-qp="NN" id="qpBtn-NN" onclick="setQuickPlaceQuadrant('NN')" class="qp-btn px-2 py-1 rounded-lg text-xs font-bold border transition-all bg-amber-50 text-amber-900 border-amber-300">🌱 未達へ</button>
                         <span id="quickPlaceStatusMsg" class="hidden text-xs font-extrabold text-indigo-700 ml-1"></span>
                     </div>
 
@@ -898,96 +1022,107 @@
                         </button>
                     </div>
 
-                    <!-- 2x2マトリクス本体（横軸：現在[ある/ない]、縦軸：過去[ある/ない]） -->
-                    <div class="grid grid-cols-[38px_1fr_1fr] sm:grid-cols-[46px_1fr_1fr] grid-rows-[auto_auto_minmax(195px,1fr)_minmax(195px,1fr)] gap-2.5">
-                        <!-- 左上空白 -->
-                        <div></div>
-                        <!-- 横軸タイトル：現在 -->
+                    <!-- 2x2マトリクス本体（横軸：現在[ある/ない]、縦軸：過去[ある/ない] ／ 場面・場所比較時は 縦軸：場A、横軸：場B） -->
+                    <div class="grid grid-cols-[42px_1fr_1fr] sm:grid-cols-[52px_1fr_1fr] grid-rows-[auto_auto_minmax(195px,1fr)_minmax(195px,1fr)] gap-2.5">
+                        <!-- 左上セル -->
+                        <div class="flex items-center justify-center rounded-xl bg-slate-50 border border-dashed border-slate-200 px-0.5 text-center">
+                            <span id="matrixCornerLabel" class="text-[9.5px] font-extrabold text-slate-400 leading-tight">過去＼現在</span>
+                        </div>
+                        <!-- 横軸タイトル：現在 / 場B -->
                         <div id="matrixPresentBar" class="layer-themed-present col-span-2 text-center bg-gradient-to-r from-emerald-50/90 via-teal-50/90 to-slate-100/90 border border-emerald-200/80 rounded-xl py-1.5 px-2 transition-all duration-200">
-                            <span class="text-xs font-extrabold tracking-wide">現在</span>
+                            <span id="matrixPresentTitle" class="text-xs font-extrabold tracking-wide">現在</span>
                             <span id="matrixPresentHeader" class="text-xs font-bold ml-1"></span>
                         </div>
 
                         <!-- 縦軸ラベル見出し -->
                         <div id="matrixPastAxisCell" class="layer-themed-axis flex items-center justify-center bg-indigo-50/90 border border-indigo-200/80 rounded-xl py-1 px-1 transition-colors duration-200">
-                            <span class="text-[11px] font-extrabold leading-tight text-center">過去</span>
+                            <span id="matrixPastAxisTitle" class="text-[10px] font-extrabold leading-tight text-center break-all">過去</span>
                         </div>
                         <!-- 列ヘッダー：ある／ない -->
-                        <div class="text-center font-extrabold text-xs text-emerald-900 bg-emerald-50/70 border border-emerald-200/90 rounded-xl py-1.5 flex items-center justify-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span>ある</span>
+                        <div class="text-center font-extrabold text-xs text-emerald-900 bg-emerald-50/70 border border-emerald-200/90 rounded-xl py-1.5 px-1 flex items-center justify-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span id="matrixColAru">ある</span>
                         </div>
-                        <div class="text-center font-extrabold text-xs text-slate-700 bg-slate-100/80 border border-slate-200/90 rounded-xl py-1.5 flex items-center justify-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                            <span>ない</span>
+                        <div class="text-center font-extrabold text-xs text-slate-700 bg-slate-100/80 border border-slate-200/90 rounded-xl py-1.5 px-1 flex items-center justify-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                            <span id="matrixColNai">ない</span>
                         </div>
 
-                        <!-- 行1ヘッダー：過去 ある -->
-                        <div id="matrixPastRowAruCell" class="layer-themed-axis flex flex-col items-center justify-center gap-1 bg-indigo-50/60 border border-indigo-200/80 rounded-xl p-1 transition-colors duration-200">
-                            <span class="text-xs font-extrabold" style="writing-mode: vertical-rl;">ある</span>
+                        <!-- 行1ヘッダー：過去 ある / 場A ある -->
+                        <div id="matrixPastRowAruCell" class="layer-themed-axis flex flex-col items-center justify-center gap-1 bg-indigo-50/60 border border-indigo-200/80 rounded-xl p-1 text-center transition-colors duration-200">
+                            <span id="matrixPastRowAruText" class="text-xs font-extrabold leading-tight" style="writing-mode: vertical-rl;">ある</span>
                             <span id="matrixPastHeaderTop" class="text-[10px] font-semibold hidden sm:block leading-tight tracking-tight" style="writing-mode: vertical-rl;" title=""></span>
                         </div>
 
-                        <!-- AA 象限（過去：ある / 現在：ある） -->
+                        <!-- AA 象限 -->
                         <div id="quad-AA" data-quadrant="AA"
                             ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'AA')"
                             class="drop-zone bg-emerald-50/35 border border-emerald-200/90 border-l-4 border-l-emerald-500 rounded-2xl p-3 flex flex-col">
-                            <div class="flex items-center justify-between gap-1 mb-2 pb-1.5 border-b border-emerald-200/60">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-emerald-600 text-white font-extrabold text-xs tracking-tight">AA</span>
-                                    <span class="text-xs font-bold text-emerald-950">🟢 継続できている</span>
+                            <div class="flex items-center justify-between gap-1 mb-1.5 pb-1.5 border-b border-emerald-200/60">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-emerald-600 text-white font-extrabold text-xs tracking-tight shrink-0">AA</span>
+                                    <span id="quadTitle-AA" class="text-xs font-bold text-emerald-950 leading-snug break-words">🟢 継続できている</span>
                                 </div>
-                                <span id="count-AA" class="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-1.5 py-0.2 rounded-full">0</span>
+                                <span id="count-AA" class="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-1.5 py-0.2 rounded-full shrink-0">0</span>
                             </div>
+                            <div id="quadSub-AA" class="hidden quad-place-sub text-emerald-900"></div>
                             <div id="cards-AA" class="flex flex-wrap gap-1.5 content-start flex-1 min-h-[130px]"></div>
                         </div>
 
-                        <!-- AN 象限（過去：ある / 現在：ない） -->
+                        <!-- AN 象限 -->
                         <div id="quad-AN" data-quadrant="AN"
                             ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'AN')"
                             class="drop-zone bg-rose-50/30 border border-rose-200/90 border-l-4 border-l-rose-500 rounded-2xl p-3 flex flex-col">
-                            <div class="flex items-center justify-between gap-1 mb-2 pb-1.5 border-b border-rose-200/60">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-rose-600 text-white font-extrabold text-xs tracking-tight">AN</span>
-                                    <span class="text-xs font-bold text-rose-950">🔸 できなくなった・中断</span>
+                            <div class="flex items-center justify-between gap-1 mb-1.5 pb-1.5 border-b border-rose-200/60">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-rose-600 text-white font-extrabold text-xs tracking-tight shrink-0">AN</span>
+                                    <span id="quadTitle-AN" class="text-xs font-bold text-rose-950 leading-snug break-words">🔸 できなくなった・中断</span>
                                 </div>
-                                <span id="count-AN" class="text-[11px] font-bold text-rose-700 bg-rose-100/80 px-1.5 py-0.2 rounded-full">0</span>
+                                <span id="count-AN" class="text-[11px] font-bold text-rose-700 bg-rose-100/80 px-1.5 py-0.2 rounded-full shrink-0">0</span>
                             </div>
+                            <div id="quadSub-AN" class="hidden quad-place-sub text-rose-900"></div>
                             <div id="cards-AN" class="flex flex-wrap gap-1.5 content-start flex-1 min-h-[130px]"></div>
                         </div>
 
-                        <!-- 行2ヘッダー：過去 ない -->
-                        <div class="flex flex-col items-center justify-center bg-slate-100/80 border border-slate-200/90 rounded-xl p-1">
-                            <span class="text-xs font-extrabold text-slate-700" style="writing-mode: vertical-rl;">ない</span>
+                        <!-- 行2ヘッダー：過去 ない / 場A ない -->
+                        <div id="matrixPastRowNaiCell" class="flex flex-col items-center justify-center bg-slate-100/80 border border-slate-200/90 rounded-xl p-1 text-center">
+                            <span id="matrixPastRowNaiText" class="text-xs font-extrabold text-slate-700 leading-tight" style="writing-mode: vertical-rl;">ない</span>
                         </div>
 
-                        <!-- NA 象限（過去：ない / 現在：ある） -->
+                        <!-- NA 象限 -->
                         <div id="quad-NA" data-quadrant="NA"
                             ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'NA')"
                             class="drop-zone bg-sky-50/40 border border-sky-200/90 border-l-4 border-l-sky-500 rounded-2xl p-3 flex flex-col">
-                            <div class="flex items-center justify-between gap-1 mb-2 pb-1.5 border-b border-sky-200/60">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-sky-600 text-white font-extrabold text-xs tracking-tight">NA</span>
-                                    <span class="text-xs font-bold text-sky-950">★ できるようになった</span>
+                            <div class="flex items-center justify-between gap-1 mb-1.5 pb-1.5 border-b border-sky-200/60">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-sky-600 text-white font-extrabold text-xs tracking-tight shrink-0">NA</span>
+                                    <span id="quadTitle-NA" class="text-xs font-bold text-sky-950 leading-snug break-words">★ できるようになった</span>
                                 </div>
-                                <span id="count-NA" class="text-[11px] font-bold text-sky-700 bg-sky-100/80 px-1.5 py-0.2 rounded-full">0</span>
+                                <span id="count-NA" class="text-[11px] font-bold text-sky-700 bg-sky-100/80 px-1.5 py-0.2 rounded-full shrink-0">0</span>
                             </div>
+                            <div id="quadSub-NA" class="hidden quad-place-sub text-sky-900"></div>
                             <div id="cards-NA" class="flex flex-wrap gap-1.5 content-start flex-1 min-h-[130px]"></div>
                         </div>
 
-                        <!-- NN 象限（過去：ない / 現在：ない） -->
+                        <!-- NN 象限 -->
                         <div id="quad-NN" data-quadrant="NN"
                             ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'NN')"
                             class="drop-zone bg-amber-50/30 border border-amber-200/90 border-l-4 border-l-amber-500 rounded-2xl p-3 flex flex-col">
-                            <div class="flex items-center justify-between gap-1 mb-2 pb-1.5 border-b border-amber-200/60">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-amber-500 text-white font-extrabold text-xs tracking-tight">NN</span>
-                                    <span class="text-xs font-bold text-amber-950">🌱 まだこれから・目標</span>
+                            <div class="flex items-center justify-between gap-1 mb-1.5 pb-1.5 border-b border-amber-200/60">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="arunai-detail-only px-1.5 py-0.5 rounded-md bg-amber-500 text-white font-extrabold text-xs tracking-tight shrink-0">NN</span>
+                                    <span id="quadTitle-NN" class="text-xs font-bold text-amber-950 leading-snug break-words">🌱 まだこれから・目標</span>
                                 </div>
-                                <span id="count-NN" class="text-[11px] font-bold text-amber-800 bg-amber-100/80 px-1.5 py-0.2 rounded-full">0</span>
+                                <span id="count-NN" class="text-[11px] font-bold text-amber-800 bg-amber-100/80 px-1.5 py-0.2 rounded-full shrink-0">0</span>
                             </div>
+                            <div id="quadSub-NN" class="hidden quad-place-sub text-amber-900"></div>
                             <div id="cards-NN" class="flex flex-wrap gap-1.5 content-start flex-1 min-h-[130px]"></div>
                         </div>
+                    </div>
+
+                    <!-- 安全基地ガイド（場面・場所比較モード時のみ常設表示） -->
+                    <div id="placeSafeBaseGuide" class="hidden safe-base-guide" role="note">
+                        ※ 特定の場面（学校・授業・集団など）で『ある』を発揮するために、子どもは多くのエネルギーを使っています。別の場面（家庭や別室など）で『ない』になっているのは、そこが安心して羽を休められる『安全基地』になっている証拠でもあります。
                     </div>
 
                     <!-- マトリクス下部：場面切り替え ＆ 前回コピー ＆ 配置全クリア -->
@@ -1434,10 +1569,32 @@
                         <select id="modalCardScene" class="w-full text-xs font-bold px-2.5 py-2 rounded-xl border border-slate-200 bg-white focus:border-indigo-500 focus:outline-none"></select>
                     </div>
                 </div>
-                <div>
+                <div id="modalTimeMemoWrap">
                     <label class="block text-xs font-bold text-slate-600 mb-1">📝 ひとことエピソードメモ（具体的な場面・声かけなど）</label>
                     <input id="modalCardMemo" type="text" placeholder="例：4/15 朝の会で自分から手を挙げて発表できた！"
                         class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-indigo-500 focus:outline-none">
+                </div>
+
+                <!-- 💡 場面・場所比較モード専用：「安心・環境調整のヒント」メモ -->
+                <div id="modalPlaceHintBox" class="hidden space-y-2.5 bg-amber-50/75 border border-amber-300 rounded-xl p-3">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="text-xs font-extrabold text-amber-950">💡 安心・環境調整のヒントメモ</span>
+                        <span id="modalPlaceHintAnNaBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">✨ 転用ヒントの宝庫（AN・NA）</span>
+                    </div>
+                    <div>
+                        <label for="modalPlaceHintReason" class="block text-[11px] font-bold text-amber-900 mb-1">
+                            ① なぜそちらの場ではできている？（安心・環境・声かけの条件）
+                        </label>
+                        <input id="modalPlaceHintReason" type="text" placeholder="例：手順カードや見通しが提示されている／少人数で安心できる"
+                            class="w-full text-xs px-3 py-2 rounded-xl border border-amber-300 bg-white focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="modalPlaceHintIdea" class="block text-[11px] font-bold text-amber-900 mb-1">
+                            ② もう一方の場へいかす小さな工夫（環境調整・支援の手立て）
+                        </label>
+                        <input id="modalPlaceHintIdea" type="text" placeholder="例：教室の机上にも同じ手順カードを1枚置き、開始前に個別確認する"
+                            class="w-full text-xs px-3 py-2 rounded-xl border border-amber-300 bg-white focus:border-indigo-500 focus:outline-none">
+                    </div>
                 </div>
             </div>
 
@@ -1445,20 +1602,20 @@
                 <div class="text-xs font-bold text-slate-700">選択中のレイヤーのどの象限に配置しますか？</div>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" onclick="moveModalCardTo('AA')" class="p-2.5 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-left transition-colors">
-                        <div class="text-xs font-extrabold text-emerald-950">AA：継続できている</div>
-                        <div class="text-[10px] text-emerald-700">過去：ある ／ 現在：ある</div>
+                        <div id="modalQuadTitle-AA" class="text-xs font-extrabold text-emerald-950">AA：継続できている</div>
+                        <div id="modalQuadSub-AA" class="text-[10px] text-emerald-700">過去：ある ／ 現在：ある</div>
                     </button>
                     <button type="button" onclick="moveModalCardTo('AN')" class="p-2.5 rounded-xl border border-rose-300 bg-rose-50/70 hover:bg-rose-100 text-left transition-colors">
-                        <div class="text-xs font-extrabold text-rose-950">AN：できなくなった</div>
-                        <div class="text-[10px] text-rose-700">過去：ある ／ 現在：ない</div>
+                        <div id="modalQuadTitle-AN" class="text-xs font-extrabold text-rose-950">AN：できなくなった</div>
+                        <div id="modalQuadSub-AN" class="text-[10px] text-rose-700">過去：ある ／ 現在：ない</div>
                     </button>
                     <button type="button" onclick="moveModalCardTo('NA')" class="p-2.5 rounded-xl border border-sky-300 bg-sky-50/70 hover:bg-sky-100 text-left transition-colors">
-                        <div class="text-xs font-extrabold text-sky-950">NA：できるようになった★</div>
-                        <div class="text-[10px] text-sky-700">過去：ない ／ 現在：ある</div>
+                        <div id="modalQuadTitle-NA" class="text-xs font-extrabold text-sky-950">NA：できるようになった★</div>
+                        <div id="modalQuadSub-NA" class="text-[10px] text-sky-700">過去：ない ／ 現在：ある</div>
                     </button>
                     <button type="button" onclick="moveModalCardTo('NN')" class="p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-left transition-colors">
-                        <div class="text-xs font-extrabold text-amber-950">NN：まだこれから</div>
-                        <div class="text-[10px] text-amber-700">過去：ない ／ 現在：ない</div>
+                        <div id="modalQuadTitle-NN" class="text-xs font-extrabold text-amber-950">NN：まだこれから</div>
+                        <div id="modalQuadSub-NN" class="text-[10px] text-amber-700">過去：ない ／ 現在：ない</div>
                     </button>
                 </div>
             </div>
@@ -1731,6 +1888,99 @@
             NN: { name: 'NN（まだこれから）', short: '未達', past: 'ない', present: 'ない', btnClass: 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950' }
         };
 
+        const PLACE_AXIS_PRESETS = [
+            { a: '教室（通常学級）', b: '家庭', label: '教室（通常学級） × 家庭' },
+            { a: '通常学級', b: '通級・特別支援学級', label: '通常学級 × 通級・特別支援学級' },
+            { a: '一斉授業', b: '少人数・グループ', label: '一斉授業 × 少人数・グループ' },
+            { a: '得意な教科・活動', b: '課題のある教科・活動', label: '得意な教科・活動 × 課題のある教科・活動' },
+            { a: '授業中', b: '休み時間・行事', label: '授業中 × 休み時間・行事' }
+        ];
+
+        const SAFE_BASE_GUIDE_TEXT = '※ 特定の場面（学校・授業・集団など）で『ある』を発揮するために、子どもは多くのエネルギーを使っています。別の場面（家庭や別室など）で『ない』になっているのは、そこが安心して羽を休められる『安全基地』になっている証拠でもあります。';
+
+        function isPlaceMode() {
+            return !!(state && state.mode === 'place');
+        }
+
+        function getPlaceAxis() {
+            const a = (state && typeof state.placeA === 'string' && state.placeA.trim())
+                ? state.placeA.trim()
+                : '教室（通常学級）';
+            const b = (state && typeof state.placeB === 'string' && state.placeB.trim())
+                ? state.placeB.trim()
+                : '家庭';
+            return { a, b };
+        }
+
+        function shortPlaceName(name, maxLen = 6) {
+            const clean = (name || '').replace(/（.*?）/g, '').trim() || name || '';
+            return clean.length > maxLen ? clean.slice(0, maxLen) + '…' : clean;
+        }
+
+        function getPlaceQuadrantMeta(q) {
+            const { a, b } = getPlaceAxis();
+            const map = {
+                AA: {
+                    emoji: '🟢',
+                    title: 'どちらでも「ある」（確かな強み・土台）',
+                    short: 'どちらでも「ある」',
+                    axisDesc: `${a}：ある ／ ${b}：ある`,
+                    sub: '場面を越えて発揮できている確かな強み。支援や承認の土台となる『ある』の資産'
+                },
+                AN: {
+                    emoji: '💡',
+                    title: `${b}への転用ヒント`,
+                    short: `${shortPlaceName(b, 5)}へ転用`,
+                    axisDesc: `${a}：ある ／ ${b}：ない`,
+                    sub: `『できない』のではなく、${a}の安心・構造化条件を${b}へいかす宝庫`
+                },
+                NA: {
+                    emoji: '★',
+                    title: `${a}への転用ヒント／外での頑張り`,
+                    short: `${shortPlaceName(a, 5)}へ転用`,
+                    axisDesc: `${a}：ない ／ ${b}：ある`,
+                    sub: `${b}で機能している工夫のヒント。また、そこで精一杯エネルギーを使っている証`
+                },
+                NN: {
+                    emoji: '🌱',
+                    title: 'これから育つ 次のステップ',
+                    short: '次のステップ',
+                    axisDesc: `${a}：ない ／ ${b}：ない`,
+                    sub: 'まずは安心感や見通しの高い環境から、スモールステップで試行する目標'
+                }
+            };
+            return map[q] || map.AA;
+        }
+
+        function getCardPlaceHint(cardId, layer) {
+            const raw = layer && layer.placeHintMemos && layer.placeHintMemos[cardId];
+            if (!raw || typeof raw !== 'object') return { reason: '', idea: '' };
+            return {
+                reason: typeof raw.reason === 'string' ? raw.reason : '',
+                idea: typeof raw.idea === 'string' ? raw.idea : ''
+            };
+        }
+
+        function setCardPlaceHint(cardId, layer, reason, idea) {
+            if (!layer) return;
+            const r = (reason || '').trim();
+            const id = (idea || '').trim();
+            if (!layer.placeHintMemos) layer.placeHintMemos = {};
+            if (r || id) {
+                layer.placeHintMemos[cardId] = { reason: r, idea: id };
+            } else {
+                delete layer.placeHintMemos[cardId];
+            }
+        }
+
+        function formatCardPlaceHintSummary(hint) {
+            if (!hint) return '';
+            const parts = [];
+            if (hint.reason) parts.push(`条件：${hint.reason}`);
+            if (hint.idea) parts.push(`工夫：${hint.idea}`);
+            return parts.join(' ／ ');
+        }
+
         function createDefaultScenes() {
             return [
                 { id: 'sc_class', name: '授業中' },
@@ -1806,6 +2056,9 @@
         function createBlankState() {
             return {
                 profileId: 'prof_' + Date.now(),
+                mode: 'time', // 'time' (過去×現在) | 'place' (場面・場所で比べる)
+                placeA: '教室（通常学級）',
+                placeB: '家庭',
                 targetType: 'class',
                 className: '2年1組',
                 studentName: '',
@@ -1818,11 +2071,47 @@
                 values: createDefaultValues(),
                 cards: createPresetCards(),
                 layers: [
-                    { id: 'layer_1', name: 'レイヤー1（1学期）', pastLabel: '1学期始め', presentLabel: '1学期終わり', note: '', placements: {} },
-                    { id: 'layer_2', name: 'レイヤー2（2学期）', pastLabel: '2学期始め', presentLabel: '2学期終わり', note: '', placements: {} },
-                    { id: 'layer_3', name: 'レイヤー3（3学期）', pastLabel: '3学期始め', presentLabel: '3学期終わり', note: '', placements: {} }
+                    { id: 'layer_1', name: 'レイヤー1（1学期）', pastLabel: '1学期始め', presentLabel: '1学期終わり', note: '', placements: {}, placeHintMemos: {} },
+                    { id: 'layer_2', name: 'レイヤー2（2学期）', pastLabel: '2学期始め', presentLabel: '2学期終わり', note: '', placements: {}, placeHintMemos: {} },
+                    { id: 'layer_3', name: 'レイヤー3（3学期）', pastLabel: '3学期始め', presentLabel: '3学期終わり', note: '', placements: {}, placeHintMemos: {} }
                 ]
             };
+        }
+
+        function createPlaceSampleState() {
+            const st = createBlankState();
+            st.mode = 'place';
+            st.placeA = '教室（通常学級）';
+            st.placeB = '家庭';
+            st.targetType = 'individual';
+            st.className = '4年2組';
+            st.studentName = 'ゆうたさん';
+            st.layers[0].name = '教室 × 家庭（個人面談用）';
+            st.layers[0].note = '学校と家庭で発揮されている「ある」を共有し、安心条件の転用ポイントを整理した記録。';
+            st.layers[0].placements = {
+                c_other_08: 'AA',
+                c_learn_05: 'AA',
+                c_group_06: 'AN',
+                c_other_01: 'AN',
+                c_self_02: 'NA',
+                c_learn_03: 'NA',
+                c_learn_09: 'NN'
+            };
+            st.layers[0].placeHintMemos = {
+                c_group_06: {
+                    reason: '教室では係の手順表と役割分担が明確で、見通しをもって最後までやり切れている',
+                    idea: '学校で精一杯エネルギーを使っている分、家庭では負担を減らし週末に1つだけ役割を楽しむ'
+                },
+                c_self_02: {
+                    reason: '家庭では1対1で落ち着いて聴いてもらえる環境があり、自分の考えを丁寧に言語化できる',
+                    idea: '教室でも全体発表の前にペアで話す時間や付箋メモを取り入れ、安心感を高める'
+                },
+                c_learn_03: {
+                    reason: '興味のあるテーマや静かな環境だと粘り強く集中できる',
+                    idea: '授業でも課題のゴールと残り時間を視覚的に示し、スモールステップで着手しやすくする'
+                }
+            };
+            return st;
         }
 
         function createSampleState() {
@@ -1904,11 +2193,18 @@
         function normalizeLoadedState(parsed) {
             parsed.cards = parsed.cards.filter(c => c.behaviorType !== 'inappropriate');
             const validIds = new Set(parsed.cards.map(c => c.id));
+            if (parsed.mode !== 'place') parsed.mode = 'time';
+            if (typeof parsed.placeA !== 'string') parsed.placeA = '教室（通常学級）';
+            if (typeof parsed.placeB !== 'string') parsed.placeB = '家庭';
             parsed.layers.forEach(l => {
                 if (!l.placements || typeof l.placements !== 'object') l.placements = {};
+                if (!l.placeHintMemos || typeof l.placeHintMemos !== 'object') l.placeHintMemos = {};
                 if (typeof l.note !== 'string') l.note = '';
                 Object.keys(l.placements).forEach(cid => {
                     if (!validIds.has(cid)) delete l.placements[cid];
+                });
+                Object.keys(l.placeHintMemos).forEach(cid => {
+                    if (!validIds.has(cid)) delete l.placeHintMemos[cid];
                 });
             });
             if (!parsed.profileId) parsed.profileId = 'prof_default';
@@ -1921,6 +2217,7 @@
             if (typeof parsed.studentName !== 'string') {
                 parsed.studentName = parsed.targetType === 'individual' ? (parsed.targetName || '') : '';
             }
+            if (parsed.mode === 'place' && parsed.activeScreen === 2) parsed.activeScreen = 1;
             return parsed;
         }
 
@@ -2211,9 +2508,10 @@
         }
 
         /* =========================================================
-           5. 時系列レイヤー間の遷移整合性（論理矛盾）チェック
+           5. 時系列レイヤー間の遷移整合性（論理矛盾）チェック ※場所比較モード時は適用外
            ========================================================= */
         function findTransitionConflicts(cardId, layerIdx, newQ, options = {}) {
+            if (isPlaceMode()) return [];
             const conflicts = [];
             if (!newQ || layerIdx < 0 || layerIdx >= state.layers.length) return conflicts;
 
@@ -2263,6 +2561,7 @@
         }
 
         function getCardConflictSegments(cardId) {
+            if (isPlaceMode()) return [];
             const segments = [];
             for (let i = 0; i < state.layers.length - 1; i++) {
                 const q1 = state.layers[i].placements[cardId];
@@ -2591,9 +2890,165 @@
                 if (!tab) return;
                 const active = state.activeScreen === num;
                 const detailOnlyCls = num === 2 ? 'arunai-detail-only ' : '';
-                tab.className = `${detailOnlyCls}px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${active ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+                const hideInPlace = (num === 2 && isPlaceMode()) ? 'hidden ' : '';
+                tab.className = `${hideInPlace}${detailOnlyCls}px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${active ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
             });
             document.getElementById('layerCountBadge').textContent = state.layers.length;
+        }
+
+        function setAnalysisMode(mode) {
+            const next = mode === 'place' ? 'place' : 'time';
+            if (state.mode === next) return;
+            pushHistory();
+            state.mode = next;
+            if (typeof state.placeA !== 'string' || !state.placeA.trim()) state.placeA = '教室（通常学級）';
+            if (typeof state.placeB !== 'string' || !state.placeB.trim()) state.placeB = '家庭';
+            if (next === 'place' && state.activeScreen === 2) {
+                state.activeScreen = 1;
+            }
+            saveState();
+            switchScreen(state.activeScreen);
+            showToast(next === 'place'
+                ? '🏫「場面・場所で比べる」モードに切り替えました（安心条件の転用ヒントを可視化）'
+                : '📅「過去 × 現在（時系列）」モードに切り替えました');
+        }
+
+        function selectPlaceAxisPreset(a, b) {
+            if (state.placeA === a && state.placeB === b) return;
+            pushHistory();
+            state.placeA = a;
+            state.placeB = b;
+            saveState();
+            refreshActiveScreen();
+            showToast(`📍 比較軸を「${a} × ${b}」に設定しました`);
+        }
+
+        function updatePlaceAxisInput(which, val) {
+            if (which === 'A') state.placeA = val;
+            else state.placeB = val;
+            saveState();
+            renderPlaceAxisUI();
+            applyMatrixModeLabels();
+            updateQuickPlaceUI();
+            const activeLayer = getActiveLayer();
+            const currIdx = state.layers.findIndex(l => l.id === state.activeLayerId);
+            if (activeLayer && currIdx >= 0) updateActiveLayerBanner(activeLayer, currIdx);
+        }
+
+        function renderPlaceAxisUI() {
+            const placeMode = isPlaceMode();
+            const btnTime = document.getElementById('btnModeTime');
+            const btnPlace = document.getElementById('btnModePlace');
+            const hintPill = document.getElementById('analysisModeHintPill');
+            const quickActions = document.getElementById('placeModeQuickActions');
+            const pickerBar = document.getElementById('placeAxisPickerBar');
+            const guideEl = document.getElementById('placeSafeBaseGuide');
+
+            if (btnTime && btnPlace) {
+                btnTime.className = `pro-mode-tab ${!placeMode ? 'is-active' : ''}`;
+                btnTime.setAttribute('aria-selected', String(!placeMode));
+                btnPlace.className = `pro-mode-tab ${placeMode ? 'is-active place-active' : ''}`;
+                btnPlace.setAttribute('aria-selected', String(placeMode));
+            }
+            if (hintPill) {
+                hintPill.textContent = placeMode
+                    ? '2つの場面・場所の『ある』を比較し、安心条件の転用ヒントを発見'
+                    : '時期の変化（過去→現在）を層で可視化';
+            }
+            if (quickActions) {
+                quickActions.classList.toggle('hidden', !placeMode);
+                quickActions.classList.toggle('flex', placeMode);
+            }
+            if (pickerBar) {
+                pickerBar.classList.toggle('hidden', !placeMode);
+                pickerBar.classList.toggle('flex', placeMode);
+            }
+            if (guideEl) {
+                guideEl.classList.toggle('hidden', !placeMode);
+            }
+
+            if (placeMode) {
+                const presetsEl = document.getElementById('placeAxisPresetsContainer');
+                const curA = (state.placeA || '').trim();
+                const curB = (state.placeB || '').trim();
+                if (presetsEl) {
+                    presetsEl.innerHTML = PLACE_AXIS_PRESETS.map(p => {
+                        const active = curA === p.a && curB === p.b;
+                        return `<button type="button" class="place-preset-chip ${active ? 'is-active' : ''}" onclick="selectPlaceAxisPreset('${escapeHtml(p.a)}', '${escapeHtml(p.b)}')">${escapeHtml(p.label)}</button>`;
+                    }).join('');
+                }
+                const inA = document.getElementById('inputPlaceA');
+                const inB = document.getElementById('inputPlaceB');
+                if (inA && document.activeElement !== inA) inA.value = state.placeA || '';
+                if (inB && document.activeElement !== inB) inB.value = state.placeB || '';
+            }
+        }
+
+        function applyMatrixModeLabels() {
+            const placeMode = isPlaceMode();
+            const { a, b } = getPlaceAxis();
+            const sA = shortPlaceName(a, 5);
+            const sB = shortPlaceName(b, 5);
+
+            const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+            if (placeMode) {
+                setTxt('matrixCornerLabel', `${sA}＼${sB}`);
+                setTxt('matrixPresentTitle', `📍 ${b}`);
+                setTxt('matrixPresentHeader', '');
+                setTxt('matrixPastAxisTitle', sA);
+                setTxt('matrixColAru', `${shortPlaceName(b, 8)}：ある`);
+                setTxt('matrixColNai', `${shortPlaceName(b, 8)}：ない`);
+                const r1 = document.getElementById('matrixPastRowAruText');
+                const r2 = document.getElementById('matrixPastRowNaiText');
+                if (r1) { r1.style.writingMode = 'horizontal-tb'; r1.innerHTML = `${escapeHtml(sA)}<br>ある`; }
+                if (r2) { r2.style.writingMode = 'horizontal-tb'; r2.innerHTML = `${escapeHtml(sA)}<br>ない`; }
+                const pastTop = document.getElementById('matrixPastHeaderTop');
+                if (pastTop) { pastTop.textContent = ''; pastTop.title = ''; }
+
+                ['AA', 'AN', 'NA', 'NN'].forEach(q => {
+                    const pm = getPlaceQuadrantMeta(q);
+                    setTxt(`quadTitle-${q}`, `${pm.emoji} ${pm.title}`);
+                    const subEl = document.getElementById(`quadSub-${q}`);
+                    if (subEl) {
+                        subEl.textContent = pm.sub;
+                        subEl.classList.remove('hidden');
+                    }
+                    const qpBtn = document.getElementById(`qpBtn-${q}`);
+                    if (qpBtn) qpBtn.textContent = `${pm.emoji} ${pm.short}`;
+                });
+            } else {
+                const activeLayer = getActiveLayer();
+                setTxt('matrixCornerLabel', '過去＼現在');
+                setTxt('matrixPresentTitle', '現在');
+                setTxt('matrixPresentHeader', activeLayer && activeLayer.presentLabel ? `（${activeLayer.presentLabel}）` : '');
+                setTxt('matrixPastAxisTitle', '過去');
+                setTxt('matrixColAru', 'ある');
+                setTxt('matrixColNai', 'ない');
+                const r1 = document.getElementById('matrixPastRowAruText');
+                const r2 = document.getElementById('matrixPastRowNaiText');
+                if (r1) { r1.style.writingMode = 'vertical-rl'; r1.textContent = 'ある'; }
+                if (r2) { r2.style.writingMode = 'vertical-rl'; r2.textContent = 'ない'; }
+                const pastTop = document.getElementById('matrixPastHeaderTop');
+                if (pastTop) {
+                    pastTop.textContent = (activeLayer && activeLayer.pastLabel) || '';
+                    pastTop.title = (activeLayer && activeLayer.pastLabel) || '';
+                }
+
+                setTxt('quadTitle-AA', '🟢 継続できている');
+                setTxt('quadTitle-AN', '🔸 できなくなった・中断');
+                setTxt('quadTitle-NA', '★ できるようになった');
+                setTxt('quadTitle-NN', '🌱 まだこれから・目標');
+                ['AA', 'AN', 'NA', 'NN'].forEach(q => {
+                    const subEl = document.getElementById(`quadSub-${q}`);
+                    if (subEl) subEl.classList.add('hidden');
+                });
+                setTxt('qpBtn-AA', '🟢 継続へ');
+                setTxt('qpBtn-AN', '🔸 中断へ');
+                setTxt('qpBtn-NA', '★ 獲得へ');
+                setTxt('qpBtn-NN', '🌱 未達へ');
+            }
         }
 
         function renderScreen0() {
@@ -2781,27 +3236,49 @@
 
         function updateActiveLayerBanner(layer, idx) {
             const theme = getLayerTheme(idx);
+            const placeMode = isPlaceMode();
             applyLayerThemeVars(document.getElementById('matrixBoardCard'), theme);
             applyLayerThemeVars(document.getElementById('layerControlPanel'), theme);
             const badgeNum = document.getElementById('activeLayerBadgeNum');
             const bannerName = document.getElementById('activeLayerBannerName');
             const bannerPeriod = document.getElementById('activeLayerBannerPeriod');
             if (badgeNum) {
-                badgeNum.textContent = `時期 ${idx + 1}`;
+                badgeNum.textContent = placeMode ? `🏫 場所比較 ${idx + 1}` : `時期 ${idx + 1}`;
                 badgeNum.style.backgroundColor = theme.accent;
             }
             if (bannerName) {
-                bannerName.textContent = layer.name || `レイヤー${idx + 1}`;
+                bannerName.textContent = layer.name || (placeMode ? `シート${idx + 1}` : `レイヤー${idx + 1}`);
             }
             if (bannerPeriod) {
-                const periodTxt = [layer.pastLabel, layer.presentLabel].filter(Boolean).join(' → ');
-                bannerPeriod.textContent = periodTxt ? `期間：${periodTxt}` : '';
+                if (placeMode) {
+                    const { a, b } = getPlaceAxis();
+                    bannerPeriod.textContent = `比較軸：${a} × ${b}`;
+                } else {
+                    const periodTxt = [layer.pastLabel, layer.presentLabel].filter(Boolean).join(' → ');
+                    bannerPeriod.textContent = periodTxt ? `期間：${periodTxt}` : '';
+                }
             }
         }
 
         function renderScreen1() {
             const activeLayer = getActiveLayer();
             if (!activeLayer) return;
+            const placeMode = isPlaceMode();
+
+            renderPlaceAxisUI();
+
+            const secLbl = document.getElementById('layerSectionLabel');
+            if (secLbl) {
+                secLbl.innerHTML = placeMode
+                    ? '<svg class="w-3.5 h-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>比較シート</span>'
+                    : '<svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>時期レイヤー</span>';
+            }
+            const addBtn = document.getElementById('btnAddLayer');
+            if (addBtn) {
+                addBtn.innerHTML = placeMode ? '<span>＋ シート追加</span>' : '<span>＋ レイヤー追加</span>';
+            }
+            const noteLbl = document.getElementById('labelLayerNoteText');
+            if (noteLbl) noteLbl.textContent = placeMode ? '共有メモ' : '時期メモ';
 
             // 1) レイヤータブ（時期ごとの固有カラー）
             const tabsEl = document.getElementById('layerTabsContainer');
@@ -2828,7 +3305,7 @@
                 tabsEl.appendChild(btn);
             });
 
-            // 前回レイヤーからコピーボタンの状態更新
+            // 前回レイヤーからコピーボタンの状態更新（※場所比較モード時は非表示）
             const currIdx = state.layers.findIndex(l => l.id === activeLayer.id);
             updateActiveLayerBanner(activeLayer, currIdx);
             const hasPrev = currIdx > 0;
@@ -2838,20 +3315,30 @@
             const topCopyBtn = document.getElementById('btnCopyPrevLayer');
             const bottomCopyBtn = document.getElementById('btnCopyPrevLayerBottom');
             if (topCopyBtn) {
-                topCopyBtn.className = hasPrev
+                topCopyBtn.className = (placeMode ? 'hidden ' : '') + (hasPrev
                     ? 'px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors shadow-xs flex items-center gap-1'
-                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold cursor-not-allowed flex items-center gap-1';
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold cursor-not-allowed flex items-center gap-1');
                 topCopyBtn.innerHTML = hasPrev
                     ? `<span>前回レイヤーをコピー（${prevCount}枚）</span>`
                     : `<span>前回レイヤーをコピー</span>`;
             }
             if (bottomCopyBtn) {
-                bottomCopyBtn.className = hasPrev
+                bottomCopyBtn.className = (placeMode ? 'hidden ' : '') + (hasPrev
                     ? 'arunai-detail-only px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition-colors flex items-center gap-1'
-                    : 'arunai-detail-only px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold cursor-not-allowed flex items-center gap-1';
+                    : 'arunai-detail-only px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold cursor-not-allowed flex items-center gap-1');
                 bottomCopyBtn.innerHTML = hasPrev
                     ? `<span>前回からコピー（${prevCount}）</span>`
                     : `<span>前回からコピー</span>`;
+            }
+
+            const wrapPast = document.getElementById('wrapLayerPast');
+            const wrapPresent = document.getElementById('wrapLayerPresent');
+            const wrapNote = document.getElementById('wrapLayerNote');
+            if (wrapPast) wrapPast.classList.toggle('hidden', placeMode);
+            if (wrapPresent) wrapPresent.classList.toggle('hidden', placeMode);
+            if (wrapNote) {
+                wrapNote.classList.toggle('md:col-span-5', !placeMode);
+                wrapNote.classList.toggle('md:col-span-9', placeMode);
             }
 
             document.getElementById('btnDeleteLayer').classList.toggle('hidden', state.layers.length <= 1);
@@ -2863,10 +3350,7 @@
             document.getElementById('inputLayerNote').value = activeLayer.note || '';
             const praiseEl = document.getElementById('inputLayerPraiseDraft');
             if (praiseEl) praiseEl.value = activeLayer.praiseDraft || '';
-            document.getElementById('matrixPresentHeader').textContent = activeLayer.presentLabel ? `（${activeLayer.presentLabel}）` : '';
-            const pastTop = document.getElementById('matrixPastHeaderTop');
-            pastTop.textContent = activeLayer.pastLabel || '';
-            pastTop.title = activeLayer.pastLabel || '';
+            applyMatrixModeLabels();
 
             // 3) 4象限の配置済みカード描画
             const sceneCards = state.cards.filter(c => matchesActiveScene(c));
@@ -2887,9 +3371,13 @@
             const aruBadge = document.getElementById('aruRatioBadge');
             if (aruBadge) {
                 if (totalPlaced > 0) {
-                    const aruCnt = buckets.AA.length + buckets.NA.length;
-                    const pct = Math.round((aruCnt / totalPlaced) * 100);
-                    aruBadge.textContent = `現在「ある」率：${pct}%（${aruCnt}/${totalPlaced}）`;
+                    if (placeMode) {
+                        aruBadge.textContent = `🟢 共通強み：${buckets.AA.length}枚 ／ 💡 転用ヒント：${buckets.AN.length + buckets.NA.length}枚`;
+                    } else {
+                        const aruCnt = buckets.AA.length + buckets.NA.length;
+                        const pct = Math.round((aruCnt / totalPlaced) * 100);
+                        aruBadge.textContent = `現在「ある」率：${pct}%（${aruCnt}/${totalPlaced}）`;
+                    }
                     aruBadge.classList.remove('hidden');
                 } else {
                     aruBadge.classList.add('hidden');
@@ -2920,7 +3408,7 @@
                 } else {
                     buckets[q].forEach(card => {
                         const conflicts = findTransitionConflicts(card.id, currIdx, q);
-                        container.appendChild(createCardElement(card, true, conflicts.length > 0));
+                        container.appendChild(createCardElement(card, true, conflicts.length > 0, q));
                     });
                 }
             });
@@ -3028,9 +3516,10 @@
             }
         }
 
-        function createCardElement(card, isPlaced, hasConflict) {
+        function createCardElement(card, isPlaced, hasConflict, placedQuad = null) {
             const val = getValueById(card.valueId);
             const theme = COLOR_THEMES[val.color] || COLOR_THEMES.emerald;
+            const placeMode = isPlaceMode();
 
             const el = document.createElement('div');
             el.draggable = true;
@@ -3057,7 +3546,8 @@
                         return;
                     }
                 }
-                openCardActionModal(card.id);
+                const focusHint = placeMode && isPlaced && (placedQuad === 'AN' || placedQuad === 'NA');
+                openCardActionModal(card.id, null, focusHint);
             };
 
             const borderStyle = hasConflict
@@ -3067,10 +3557,21 @@
             el.className = `group card-animate cursor-grab active:cursor-grabbing select-none rounded-xl border px-2.5 py-1.5 text-xs font-semibold shadow-2xs hover:shadow-sm transition-all flex items-start gap-1.5 max-w-full ${borderStyle}`;
 
             const activeLayer = getActiveLayer();
-            const memoTxt = getCardMemo(card.id, activeLayer);
-            const memoHtml = memoTxt
-                ? `<span class="shrink-0 text-amber-700" title="メモ：${escapeHtml(memoTxt)}">📝</span>`
-                : '';
+            let memoHtml = '';
+            if (placeMode) {
+                const ph = getCardPlaceHint(card.id, activeLayer);
+                const phSummary = formatCardPlaceHintSummary(ph);
+                if (phSummary) {
+                    memoHtml = `<button type="button" onclick="event.stopPropagation(); openCardActionModal('${card.id}', null, true)" class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold shrink-0" title="安心・環境調整のヒント：${escapeHtml(phSummary)}">💡</button>`;
+                } else if (isPlaced && (placedQuad === 'AN' || placedQuad === 'NA')) {
+                    memoHtml = `<button type="button" onclick="event.stopPropagation(); openCardActionModal('${card.id}', null, true)" class="inline-flex items-center justify-center px-1 py-0.5 rounded-full bg-white/80 hover:bg-amber-100 border border-amber-200 text-amber-700 text-[10px] font-bold shrink-0 opacity-80 hover:opacity-100" title="クリックして安心・環境調整のヒントをメモ">📝</button>`;
+                }
+            } else {
+                const memoTxt = getCardMemo(card.id, activeLayer);
+                if (memoTxt) {
+                    memoHtml = `<span class="shrink-0 text-amber-700" title="メモ：${escapeHtml(memoTxt)}">📝</span>`;
+                }
+            }
 
             const sceneBadgeHtml = (state.activeSceneId === ALL_SCENE_ID)
                 ? `<span class="inline-block ml-1 px-1.5 py-0.2 rounded bg-white/80 border border-slate-200/80 text-[10px] font-medium text-slate-500">${escapeHtml(getSceneName(card.sceneId))}</span>`
@@ -3390,8 +3891,10 @@
             quickPlaceQuadrant = (quickPlaceQuadrant === q) ? null : q;
             updateQuickPlaceUI();
             if (quickPlaceQuadrant) {
-                const labels = { AA: '🟢 継続できている', AN: '🔸 できなくなった', NA: '★ できるようになった', NN: '🌱 まだこれから' };
-                showToast(`連続タップ配置 ON：右のカードをタップすると「${labels[quickPlaceQuadrant]}」へすぐ入ります`);
+                const lbl = isPlaceMode()
+                    ? `${getPlaceQuadrantMeta(quickPlaceQuadrant).emoji} ${getPlaceQuadrantMeta(quickPlaceQuadrant).title}`
+                    : { AA: '🟢 継続できている', AN: '🔸 できなくなった', NA: '★ できるようになった', NN: '🌱 まだこれから' }[quickPlaceQuadrant];
+                showToast(`連続タップ配置 ON：右のカードをタップすると「${lbl}」へすぐ入ります`);
             }
         }
 
@@ -3417,7 +3920,9 @@
             const msgEl = document.getElementById('quickPlaceStatusMsg');
             if (msgEl) {
                 if (quickPlaceQuadrant) {
-                    const shortLbl = { AA: '🟢 継続', AN: '🔸 中断', NA: '★ 獲得', NN: '🌱 未達' }[quickPlaceQuadrant];
+                    const shortLbl = isPlaceMode()
+                        ? `${getPlaceQuadrantMeta(quickPlaceQuadrant).emoji} ${getPlaceQuadrantMeta(quickPlaceQuadrant).short}`
+                        : { AA: '🟢 継続', AN: '🔸 中断', NA: '★ 獲得', NN: '🌱 未達' }[quickPlaceQuadrant];
                     msgEl.textContent = `👉 右のカードを1タップで「${shortLbl}」へ配置中`;
                     msgEl.classList.remove('hidden');
                 } else {
@@ -3465,7 +3970,31 @@
             }).find(Boolean) || '';
 
             let draft = '';
-            if (mode === 'voice') {
+            if (isPlaceMode()) {
+                const { a, b } = getPlaceAxis();
+                const hintSample = [...an, ...na].map(c => {
+                    const s = formatCardPlaceHintSummary(getCardPlaceHint(c.id, layer));
+                    return s ? `（${c.text}：${s}）` : '';
+                }).find(Boolean) || '';
+                if (mode === 'voice') {
+                    const parts = [];
+                    if (aa.length > 0) parts.push(`${a}でも${b}でも${pickNames(aa, 2)}ができていて、場面を越えた確かな強みが育っていますね！`);
+                    if (an.length > 0) parts.push(`${a}で発揮されている${pickNames(an, 2)}の安心条件を、${b}でも活かせる工夫を一緒に探していきましょう。`);
+                    if (na.length > 0) parts.push(`${b}で${pickNames(na, 2)}に取り組む姿が見られています。精一杯エネルギーを使っている証であり、${a}への転用ヒントにもなりますね。`);
+                    if (nn.length > 0) parts.push(`${pickNames(nn, 1)}は、まず安心感の高い環境から小さな一歩を試していきましょう。`);
+                    if (hintSample) parts.push(`【安心・環境調整のヒント】${hintSample}`);
+                    draft = parts.join('\n');
+                } else {
+                    const subj = isClass ? `${targetInfo.text || '学級全体'}について、` : `${targetInfo.text || '本児'}について、`;
+                    const parts = [`${subj}「${a}」と「${b}」の2場面を比較して整理しました。`];
+                    if (aa.length > 0) parts.push(`どちらの場面でも${pickNames(aa, 2)}が発揮されており、安定した強みの土台となっています。`);
+                    if (an.length > 0) parts.push(`${a}で見られる${pickNames(an, 2)}の安心条件は、${b}での環境調整へ転用できる重要な手がかりです。`);
+                    if (na.length > 0) parts.push(`また、${b}では${pickNames(na, 2)}に取り組む姿があり、それぞれの場で発揮しているエネルギーと工夫を認め合っていくことが有効です。`);
+                    if (hintSample) parts.push(`具体的な手立てとして${hintSample}を共有していきます。`);
+                    if (nn.length > 0) parts.push(`今後の目標である${pickNames(nn, 1)}については、安心度の高い場面からスモールステップで支援します。`);
+                    draft = parts.join('');
+                }
+            } else if (mode === 'voice') {
                 const parts = [];
                 if (na.length > 0) {
                     parts.push(`以前は難しかった${pickNames(na, 2)}ができるようになってきましたね！具体的な変化が見られて素晴らしいです。`);
@@ -3530,6 +4059,41 @@
             const sustained = [];
             const paused = [];
             const nextGoals = [];
+
+            if (isPlaceMode()) {
+                const activeLayer = getActiveLayer() || latestLayer;
+                const counts = { AA: [], AN: [], NA: [], NN: [] };
+                sceneCards.forEach(c => {
+                    const q = activeLayer ? activeLayer.placements[c.id] : null;
+                    if (q && counts[q]) counts[q].push(c.text);
+                });
+                const fmtList = (arr) => arr.length === 0
+                    ? '<span class="text-slate-500">該当なし</span>'
+                    : escapeHtml(arr.slice(0, 3).join('・')) + (arr.length > 3 ? ` 他${arr.length - 3}件` : '');
+                const mAA = getPlaceQuadrantMeta('AA');
+                const mAN = getPlaceQuadrantMeta('AN');
+                const mNA = getPlaceQuadrantMeta('NA');
+                const mNN = getPlaceQuadrantMeta('NN');
+                box.innerHTML = `
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 space-y-1">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-emerald-900">${mAA.emoji} ${escapeHtml(mAA.short)}（AA）</span><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">${counts.AA.length}件</span></div>
+                        <div class="text-xs text-slate-700 leading-snug">${fmtList(counts.AA)}</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 space-y-1">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-rose-900">${mAN.emoji} ${escapeHtml(mAN.title)}（AN）</span><span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold">${counts.AN.length}件</span></div>
+                        <div class="text-xs text-slate-700 leading-snug">${fmtList(counts.AN)}</div>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 space-y-1">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-sky-900">${mNA.emoji} ${escapeHtml(mNA.short)}（NA）</span><span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">${counts.NA.length}件</span></div>
+                        <div class="text-xs text-slate-700 leading-snug">${fmtList(counts.NA)}</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 space-y-1">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-amber-900">${mNN.emoji} ${escapeHtml(mNN.title)}（NN）</span><span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-xs font-extrabold">${counts.NN.length}件</span></div>
+                        <div class="text-xs text-slate-700 leading-snug">${fmtList(counts.NN)}</div>
+                    </div>
+                `;
+                return;
+            }
 
             sceneCards.forEach(c => {
                 const seq = layers.map(l => l.placements[c.id] || null);
@@ -3607,12 +4171,19 @@
             const sceneName = state.activeSceneId === ALL_SCENE_ID ? '全場面' : getSceneName(state.activeSceneId);
             const periodTxt = [layer.pastLabel, layer.presentLabel].filter(Boolean).join(' → ');
 
+            const placeMode = isPlaceMode();
+            const { a: pA, b: pB } = getPlaceAxis();
+
             ctx.fillStyle = '#ffffff';
             ctx.font = `900 34px ${fontSans}`;
-            ctx.fillText(`ある-ない分析｜時期${idx + 1}：${layer.name || 'レイヤー'}`, 44, 56);
+            ctx.fillText(placeMode
+                ? `🏫 ある-ない分析（場面・場所比較）｜${pA} × ${pB}`
+                : `ある-ない分析｜時期${idx + 1}：${layer.name || 'レイヤー'}`, 44, 56);
             ctx.fillStyle = 'rgba(255,255,255,0.92)';
             ctx.font = `700 22px ${fontSans}`;
-            ctx.fillText(`対象：${targetInfo.mode} ${targetInfo.text || '未設定'}　／　場面：${sceneName}${periodTxt ? '　／　期間：' + periodTxt : ''}`, 44, 96);
+            ctx.fillText(placeMode
+                ? `対象：${targetInfo.mode} ${targetInfo.text || '未設定'}　／　場面：${sceneName}${layer.name ? '　／　シート：' + layer.name : ''}`
+                : `対象：${targetInfo.mode} ${targetInfo.text || '未設定'}　／　場面：${sceneName}${periodTxt ? '　／　期間：' + periodTxt : ''}`, 44, 96);
 
             // Axis bars
             roundRect(148, 138, W - 188, 48, 14);
@@ -3621,24 +4192,37 @@
             ctx.fillStyle = lt.bannerText;
             ctx.font = `900 24px ${fontSans}`;
             ctx.textAlign = 'center';
-            ctx.fillText(`現在${layer.presentLabel ? '（' + layer.presentLabel + '）' : ''}　　　ある（左） ／ ない（右）`, 148 + (W - 188) / 2, 171);
+            ctx.fillText(placeMode
+                ? `📍 ${pB}　　　ある（左） ／ ない（右）`
+                : `現在${layer.presentLabel ? '（' + layer.presentLabel + '）' : ''}　　　ある（左） ／ ない（右）`, 148 + (W - 188) / 2, 171);
 
-            // Left past headers
-            const drawSideBox = (y, h, txt) => {
+            // Left headers
+            const drawSideBox = (y, h, topTxt, botTxt) => {
                 roundRect(36, y, 96, h, 16);
                 ctx.fillStyle = lt.axisBg; ctx.fill();
                 ctx.strokeStyle = lt.axisBorder; ctx.lineWidth = 2.5; ctx.stroke();
                 ctx.fillStyle = lt.axisText;
-                ctx.font = `900 22px ${fontSans}`;
+                ctx.font = `900 18px ${fontSans}`;
                 ctx.textAlign = 'center';
-                ctx.fillText('過去', 84, y + h / 2 - 12);
-                ctx.fillText(txt, 84, y + h / 2 + 22);
+                ctx.fillText(topTxt, 84, y + h / 2 - 12);
+                ctx.fillText(botTxt, 84, y + h / 2 + 20);
             };
-            drawSideBox(202, 418, 'ある');
-            drawSideBox(636, 418, 'ない');
+            if (placeMode) {
+                const sA = shortPlaceName(pA, 5);
+                drawSideBox(202, 418, sA, 'ある');
+                drawSideBox(636, 418, sA, 'ない');
+            } else {
+                drawSideBox(202, 418, '過去', 'ある');
+                drawSideBox(636, 418, '過去', 'ない');
+            }
 
             // 4 Quadrants
-            const qMeta = [
+            const qMeta = placeMode ? [
+                { key: 'AA', x: 148, y: 202, title: `${getPlaceQuadrantMeta('AA').emoji} AA：${getPlaceQuadrantMeta('AA').title}`, bg: '#e6f8ee', border: '#059669', titleColor: '#065f46' },
+                { key: 'AN', x: 874, y: 202, title: `${getPlaceQuadrantMeta('AN').emoji} AN：${getPlaceQuadrantMeta('AN').title}`, bg: '#ffeaee', border: '#e11d48', titleColor: '#9f1239' },
+                { key: 'NA', x: 148, y: 636, title: `${getPlaceQuadrantMeta('NA').emoji} NA：${getPlaceQuadrantMeta('NA').title}`, bg: '#e5f3fe', border: '#0284c7', titleColor: '#075985' },
+                { key: 'NN', x: 874, y: 636, title: `${getPlaceQuadrantMeta('NN').emoji} NN：${getPlaceQuadrantMeta('NN').title}`, bg: '#fef4d8', border: '#d97706', titleColor: '#92400e' },
+            ] : [
                 { key: 'AA', x: 148, y: 202, title: '🟢 AA：継続できている', bg: '#e6f8ee', border: '#059669', titleColor: '#065f46' },
                 { key: 'AN', x: 874, y: 202, title: '🔸 AN：できなくなった・中断', bg: '#ffeaee', border: '#e11d48', titleColor: '#9f1239' },
                 { key: 'NA', x: 148, y: 636, title: '★ NA：できるようになった', bg: '#e5f3fe', border: '#0284c7', titleColor: '#075985' },
@@ -3652,8 +4236,9 @@
 
                 ctx.textAlign = 'left';
                 ctx.fillStyle = qm.titleColor;
-                ctx.font = `900 25px ${fontSans}`;
-                ctx.fillText(`${qm.title}（${buckets[qm.key].length}）`, qm.x + 24, qm.y + 42);
+                ctx.font = `900 22px ${fontSans}`;
+                const titleClipped = qm.title.length > 26 ? qm.title.slice(0, 25) + '…' : qm.title;
+                ctx.fillText(`${titleClipped}（${buckets[qm.key].length}）`, qm.x + 24, qm.y + 42);
 
                 ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 1.5;
                 ctx.beginPath(); ctx.moveTo(qm.x + 20, qm.y + 58); ctx.lineTo(qm.x + qw - 20, qm.y + 58); ctx.stroke();
@@ -3667,8 +4252,11 @@
                     let cy = qm.y + 84;
                     const maxItems = 7;
                     list.slice(0, maxItems).forEach(card => {
-                        const memo = getCardMemo(card.id, layer);
-                        const label = card.text + (memo ? ` 📝${memo}` : '');
+                        const memoText = placeMode
+                            ? formatCardPlaceHintSummary(getCardPlaceHint(card.id, layer))
+                            : getCardMemo(card.id, layer);
+                        const memoPrefix = placeMode ? ' 💡' : ' 📝';
+                        const label = card.text + (memoText ? `${memoPrefix}${memoText}` : '');
                         const clipped = label.length > 34 ? label.slice(0, 33) + '…' : label;
                         roundRect(qm.x + 20, cy - 16, qw - 40, 38, 12);
                         ctx.fillStyle = '#ffffff'; ctx.fill();
@@ -3689,8 +4277,10 @@
             // Footer
             ctx.textAlign = 'left';
             ctx.fillStyle = '#475569';
-            ctx.font = `700 18px ${fontSans}`;
-            const noteLine = layer.note ? `📝 時期メモ：${layer.note.slice(0, 55)}` : 'ある-ない分析 レイヤー・ビジュアライザー Pro';
+            ctx.font = `700 17px ${fontSans}`;
+            const noteLine = placeMode
+                ? (layer.note ? `📝 共有メモ：${layer.note.slice(0, 56)}` : '※ 別の場で『ない』になっているのは、そこが安心できる『安全基地』になっている証拠でもあります。')
+                : (layer.note ? `📝 時期メモ：${layer.note.slice(0, 55)}` : 'ある-ない分析 レイヤー・ビジュアライザー Pro');
             ctx.fillText(noteLine, 40, H - 30);
             ctx.textAlign = 'right';
             ctx.fillText('認める指導 ｜ 桜美林大学 石黒康夫', W - 40, H - 30);
@@ -3711,11 +4301,47 @@
         /* =========================================================
            7-B. カード編集・タップ移動モーダル
            ========================================================= */
-        function openCardActionModal(cardId, layerIdx = null) {
+        function openCardActionModal(cardId, layerIdx = null, focusPlaceHint = false) {
             const card = state.cards.find(c => c.id === cardId);
             if (!card) return;
             editingCardId = cardId;
             editingCardLayerIdx = (typeof layerIdx === 'number' && layerIdx >= 0 && layerIdx < state.layers.length) ? layerIdx : null;
+
+            const targetLayer = (typeof editingCardLayerIdx === 'number' && state.layers[editingCardLayerIdx])
+                ? state.layers[editingCardLayerIdx]
+                : getActiveLayer();
+            const placeMode = isPlaceMode();
+            const currentQuad = (targetLayer && targetLayer.placements) ? targetLayer.placements[cardId] : null;
+
+            // モード別に4象限ボタン表記を切替
+            ['AA', 'AN', 'NA', 'NN'].forEach(q => {
+                const tEl = document.getElementById(`modalQuadTitle-${q}`);
+                const sEl = document.getElementById(`modalQuadSub-${q}`);
+                if (placeMode) {
+                    const pm = getPlaceQuadrantMeta(q);
+                    if (tEl) tEl.textContent = `${pm.emoji} ${q}：${pm.title}`;
+                    if (sEl) sEl.textContent = pm.axisDesc;
+                } else {
+                    const info = QUADRANT_INFO[q];
+                    if (tEl) tEl.textContent = info.name;
+                    if (sEl) sEl.textContent = `過去：${info.past} ／ 現在：${info.present}`;
+                }
+            });
+
+            // 場面・場所比較モード専用「安心・環境調整のヒント」メモ欄
+            const placeHintBox = document.getElementById('modalPlaceHintBox');
+            const timeMemoWrap = document.getElementById('modalTimeMemoWrap');
+            const anNaBadge = document.getElementById('modalPlaceHintAnNaBadge');
+            if (placeHintBox) placeHintBox.classList.toggle('hidden', !placeMode);
+            if (timeMemoWrap) timeMemoWrap.classList.toggle('hidden', placeMode);
+            if (placeMode) {
+                const ph = getCardPlaceHint(card.id, targetLayer);
+                const rIn = document.getElementById('modalPlaceHintReason');
+                const iIn = document.getElementById('modalPlaceHintIdea');
+                if (rIn) rIn.value = ph.reason;
+                if (iIn) iIn.value = ph.idea;
+                if (anNaBadge) anNaBadge.classList.toggle('hidden', !(currentQuad === 'AN' || currentQuad === 'NA'));
+            }
 
             document.getElementById('modalCardText').value = card.text;
 
@@ -3727,13 +4353,14 @@
             scSel.innerHTML = state.scenes.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
             scSel.value = card.sceneId;
 
-            const targetLayer = (typeof editingCardLayerIdx === 'number' && state.layers[editingCardLayerIdx])
-                ? state.layers[editingCardLayerIdx]
-                : getActiveLayer();
             const memoEl = document.getElementById('modalCardMemo');
             if (memoEl) memoEl.value = getCardMemo(card.id, targetLayer);
 
             openModal('cardActionModal');
+            if (placeMode && focusPlaceHint) {
+                const rIn = document.getElementById('modalPlaceHintReason');
+                if (rIn) setTimeout(() => rIn.focus(), 60);
+            }
         }
 
         function applyModalCardEdits() {
@@ -3743,12 +4370,16 @@
             if (newText) card.text = newText;
             card.valueId = document.getElementById('modalCardValue').value || card.valueId;
             card.sceneId = document.getElementById('modalCardScene').value || card.sceneId;
-            const memoEl = document.getElementById('modalCardMemo');
-            if (memoEl) {
-                const targetLayer = (typeof editingCardLayerIdx === 'number' && state.layers[editingCardLayerIdx])
-                    ? state.layers[editingCardLayerIdx]
-                    : getActiveLayer();
-                setCardMemo(card.id, targetLayer, memoEl.value);
+            const targetLayer = (typeof editingCardLayerIdx === 'number' && state.layers[editingCardLayerIdx])
+                ? state.layers[editingCardLayerIdx]
+                : getActiveLayer();
+            if (isPlaceMode()) {
+                const rIn = document.getElementById('modalPlaceHintReason');
+                const iIn = document.getElementById('modalPlaceHintIdea');
+                setCardPlaceHint(card.id, targetLayer, rIn ? rIn.value : '', iIn ? iIn.value : '');
+            } else {
+                const memoEl = document.getElementById('modalCardMemo');
+                if (memoEl) setCardMemo(card.id, targetLayer, memoEl.value);
             }
             return card;
         }
@@ -3791,7 +4422,10 @@
                 () => {
                     pushHistory();
                     state.cards = state.cards.filter(c => c.id !== card.id);
-                    state.layers.forEach(l => delete l.placements[card.id]);
+                    state.layers.forEach(l => {
+                        delete l.placements[card.id];
+                        if (l.placeHintMemos) delete l.placeHintMemos[card.id];
+                    });
                     if (focusedCardId === card.id) focusedCardId = null;
                     saveState();
                     refreshActiveScreen();
@@ -3853,8 +4487,14 @@
             closeModal('resetMenuModal');
             pushHistory();
             const keepProfileId = state.profileId;
+            const keepMode = state.mode;
+            const keepPlaceA = state.placeA;
+            const keepPlaceB = state.placeB;
             state = createBlankState();
             state.profileId = keepProfileId;
+            state.mode = keepMode === 'place' ? 'place' : 'time';
+            state.placeA = keepPlaceA || '教室（通常学級）';
+            state.placeB = keepPlaceB || '家庭';
             focusedCardId = null;
             saveState();
             refreshActiveScreen();
@@ -3865,12 +4505,15 @@
             closeModal('resetMenuModal');
             pushHistory();
             const keepProfileId = state.profileId;
-            state = createSampleState();
+            const wasPlace = isPlaceMode();
+            state = wasPlace ? createPlaceSampleState() : createSampleState();
             state.profileId = keepProfileId;
             focusedCardId = null;
             saveState();
             refreshActiveScreen();
-            showToast('1〜3学期のサンプルデータを読み込みました');
+            showToast(wasPlace
+                ? '✨「教室（通常学級） × 家庭」の場面比較サンプルを読み込みました'
+                : '1〜3学期のサンプルデータを読み込みました');
         }
 
         function download3DCanvasPNG() {
@@ -3889,13 +4532,131 @@
             }
         }
 
-        /* ----- A4ワンシート成長レポート生成 ----- */
+        /* ----- A4ワンシート成長／場面比較レポート生成 ----- */
         function buildReportHTML() {
             const info = getTargetDisplayLabel();
-            const items = getActiveCardsWithTrajectories();
             const sceneLabel = state.activeSceneId === ALL_SCENE_ID ? '全場面' : getSceneName(state.activeSceneId);
             const now = new Date();
             const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+
+            if (isPlaceMode()) {
+                const layer = getActiveLayer();
+                const { a: pA, b: pB } = getPlaceAxis();
+                const sA = shortPlaceName(pA, 5);
+                const sB = shortPlaceName(pB, 5);
+                const buckets = { AA: [], AN: [], NA: [], NN: [] };
+                const sceneCards = state.cards.filter(c => matchesActiveScene(c));
+                sceneCards.forEach(c => {
+                    const q = layer && layer.placements[c.id];
+                    if (q && buckets[q]) buckets[q].push(c);
+                });
+
+                const renderCards = (list) => {
+                    if (list.length === 0) return '<div class="text-[11px] text-slate-400 py-3 text-center">（配置なし）</div>';
+                    return `<div class="space-y-1">` + list.map(c => {
+                        const hint = formatCardPlaceHintSummary(getCardPlaceHint(c.id, layer));
+                        return `<div class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-[11px]">
+                            <div class="font-bold text-slate-900">• ${escapeHtml(c.text)}</div>
+                            ${hint ? `<div class="text-[10px] text-amber-800 font-semibold mt-0.5">💡 ${escapeHtml(hint)}</div>` : ''}
+                        </div>`;
+                    }).join('') + `</div>`;
+                };
+
+                const qAA = getPlaceQuadrantMeta('AA');
+                const qAN = getPlaceQuadrantMeta('AN');
+                const qNA = getPlaceQuadrantMeta('NA');
+                const qNN = getPlaceQuadrantMeta('NN');
+
+                const hintRows = [...buckets.AN, ...buckets.NA, ...buckets.AA, ...buckets.NN].map(c => {
+                    const q = layer.placements[c.id];
+                    const ph = getCardPlaceHint(c.id, layer);
+                    if (!ph.reason && !ph.idea) return '';
+                    const qm = getPlaceQuadrantMeta(q);
+                    return `<tr class="border-b border-slate-200">
+                        <td class="py-1.5 px-2 font-bold text-slate-900">${escapeHtml(c.text)}</td>
+                        <td class="py-1.5 px-2 font-bold text-indigo-800 whitespace-nowrap">${q}（${escapeHtml(qm.short)}）</td>
+                        <td class="py-1.5 px-2 text-slate-700">${escapeHtml(ph.reason || '－')}</td>
+                        <td class="py-1.5 px-2 text-slate-700">${escapeHtml(ph.idea || '－')}</td>
+                    </tr>`;
+                }).filter(Boolean).join('');
+
+                return `
+                    <div class="bg-white p-6 rounded-2xl border border-slate-300 space-y-4 max-w-[1100px] mx-auto">
+                        <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3">
+                            <div>
+                                <div class="text-xs font-bold text-teal-700">🏫 ある-ない分析 Pro｜場面・場所比較 面談・ケース会議シート</div>
+                                <h1 class="text-lg font-extrabold text-slate-900 mt-0.5">${info.mode}：${escapeHtml(info.text)}　／　比較軸：${escapeHtml(pA)} × ${escapeHtml(pB)}（場面：${escapeHtml(sceneLabel)}）</h1>
+                            </div>
+                            <div class="text-right text-xs text-slate-600">
+                                <div>出力日：${dateStr}</div>
+                                <div class="font-bold mt-0.5">共通強み(AA)：${buckets.AA.length} ／ 転用ヒント(AN+NA)：${buckets.AN.length + buckets.NA.length}</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-[54px_1fr_1fr] gap-2">
+                            <div class="flex items-center justify-center rounded-lg border border-dashed border-slate-300 text-[10px] font-bold text-slate-500 text-center">${escapeHtml(sA)}＼${escapeHtml(sB)}</div>
+                            <div class="col-span-2 bg-indigo-600 text-white text-center text-xs font-extrabold py-1 rounded-lg">📍 横軸（場B）：${escapeHtml(pB)}</div>
+                            <div></div>
+                            <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 text-center text-xs font-extrabold py-1 rounded-lg">${escapeHtml(shortPlaceName(pB, 8))}：ある</div>
+                            <div class="bg-slate-100 border border-slate-200 text-slate-700 text-center text-xs font-extrabold py-1 rounded-lg">${escapeHtml(shortPlaceName(pB, 8))}：ない</div>
+
+                            <div class="bg-indigo-50 border border-indigo-200 rounded-lg flex items-center justify-center text-center text-[11px] font-extrabold text-indigo-900 p-1">${escapeHtml(sA)}<br>ある</div>
+                            <div class="bg-emerald-50/45 border-2 border-emerald-300 rounded-xl p-2.5 space-y-1.5">
+                                <div class="text-xs font-extrabold text-emerald-950">${qAA.emoji} AA：${escapeHtml(qAA.title)}（${buckets.AA.length}）</div>
+                                <div class="text-[10px] text-emerald-900/80">${escapeHtml(qAA.sub)}</div>
+                                ${renderCards(buckets.AA)}
+                            </div>
+                            <div class="bg-rose-50/45 border-2 border-rose-300 rounded-xl p-2.5 space-y-1.5">
+                                <div class="text-xs font-extrabold text-rose-950">${qAN.emoji} AN：${escapeHtml(qAN.title)}（${buckets.AN.length}）</div>
+                                <div class="text-[10px] text-rose-900/80">${escapeHtml(qAN.sub)}</div>
+                                ${renderCards(buckets.AN)}
+                            </div>
+
+                            <div class="bg-slate-100 border border-slate-200 rounded-lg flex items-center justify-center text-center text-[11px] font-extrabold text-slate-700 p-1">${escapeHtml(sA)}<br>ない</div>
+                            <div class="bg-sky-50/45 border-2 border-sky-300 rounded-xl p-2.5 space-y-1.5">
+                                <div class="text-xs font-extrabold text-sky-950">${qNA.emoji} NA：${escapeHtml(qNA.title)}（${buckets.NA.length}）</div>
+                                <div class="text-[10px] text-sky-900/80">${escapeHtml(qNA.sub)}</div>
+                                ${renderCards(buckets.NA)}
+                            </div>
+                            <div class="bg-amber-50/45 border-2 border-amber-300 rounded-xl p-2.5 space-y-1.5">
+                                <div class="text-xs font-extrabold text-amber-950">${qNN.emoji} NN：${escapeHtml(qNN.title)}（${buckets.NN.length}）</div>
+                                <div class="text-[10px] text-amber-900/80">${escapeHtml(qNN.sub)}</div>
+                                ${renderCards(buckets.NN)}
+                            </div>
+                        </div>
+
+                        ${hintRows ? `
+                            <div>
+                                <h2 class="text-xs font-extrabold text-slate-800 mb-1.5">💡 安心条件・環境調整の転用ヒント一覧</h2>
+                                <table class="w-full text-left border-collapse text-[11px]">
+                                    <thead>
+                                        <tr class="bg-slate-100 border-y border-slate-300 text-slate-700">
+                                            <th class="py-1.5 px-2">行動カード</th>
+                                            <th class="py-1.5 px-2">象限</th>
+                                            <th class="py-1.5 px-2">できている安心・環境条件</th>
+                                            <th class="py-1.5 px-2">もう一方の場へいかす工夫</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>${hintRows}</tbody>
+                                </table>
+                            </div>
+                        ` : ''}
+
+                        ${layer && (layer.note || layer.praiseDraft) ? `
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1.5">
+                                ${layer.note ? `<div><strong>📝 共有メモ：</strong>${escapeHtml(layer.note)}</div>` : ''}
+                                ${layer.praiseDraft ? `<div><strong>💬 承認・面談共有メッセージ：</strong><span class="whitespace-pre-wrap">${escapeHtml(layer.praiseDraft)}</span></div>` : ''}
+                            </div>
+                        ` : ''}
+
+                        <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-teal-600 rounded-lg px-3 py-2 text-[11px] font-semibold text-slate-600">
+                            ${escapeHtml(SAFE_BASE_GUIDE_TEXT)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const items = getActiveCardsWithTrajectories();
 
             let growthCnt = 0, challengeCnt = 0, conflictCnt = 0;
             items.forEach(it => {
@@ -4451,13 +5212,21 @@
                             <span class="text-[10px] opacity-45 shrink-0 leading-none" aria-hidden="true">⋮⋮</span>
                             <span class="w-1.5 h-1.5 rounded-full shrink-0 ${th.dot}"></span>
                             <span class="truncate flex-1">${escapeHtml(c.text)}</span>
-                            ${getCardMemo(c.id, layer) ? `<span class="text-amber-700 shrink-0" title="メモ：${escapeHtml(getCardMemo(c.id, layer))}">📝</span>` : ''}
+                            ${isPlaceMode()
+                                ? (formatCardPlaceHintSummary(getCardPlaceHint(c.id, layer)) ? `<span class="text-amber-700 shrink-0" title="安心・環境調整のヒント：${escapeHtml(formatCardPlaceHintSummary(getCardPlaceHint(c.id, layer)))}">💡</span>` : '')
+                                : (getCardMemo(c.id, layer) ? `<span class="text-amber-700 shrink-0" title="メモ：${escapeHtml(getCardMemo(c.id, layer))}">📝</span>` : '')}
                             ${hasConflict ? '<span class="text-rose-600 shrink-0" title="時期のつながりに矛盾があります">⚠️</span>' : ''}
                         </div>`;
                     }).join('');
                 };
 
                 const lt = getLayerTheme(idx);
+                const placeMode = isPlaceMode();
+                const qAA = placeMode ? getPlaceQuadrantMeta('AA') : { emoji: '🟢', short: '継続' };
+                const qAN = placeMode ? getPlaceQuadrantMeta('AN') : { emoji: '🔸', short: '中断' };
+                const qNA = placeMode ? getPlaceQuadrantMeta('NA') : { emoji: '★', short: '獲得' };
+                const qNN = placeMode ? getPlaceQuadrantMeta('NN') : { emoji: '🌱', short: '未達' };
+                const { a: pA, b: pB } = getPlaceAxis();
                 const cardEl = document.createElement('div');
                 cardEl.className = 'layer-themed-board bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 flex flex-col gap-2.5';
                 cardEl.dataset.layerIdx = String(idx);
@@ -4466,10 +5235,10 @@
                     <div class="flex items-center justify-between border-b pb-2" style="border-color:${lt.tabSoftBorder};">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold text-white shrink-0" style="background:${lt.accent};">時期 ${idx + 1}</span>
+                                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold text-white shrink-0" style="background:${lt.accent};">${placeMode ? `🏫 シート ${idx + 1}` : `時期 ${idx + 1}`}</span>
                                 <span class="text-xs font-extrabold truncate" style="color:${lt.bannerText};">${escapeHtml(layer.name || `レイヤー${idx + 1}`)}</span>
                             </div>
-                            <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml([layer.pastLabel, layer.presentLabel].filter(Boolean).join(' → ') || '時期未設定')}</div>
+                            <div class="text-[11px] text-slate-600 mt-0.5">${placeMode ? `${escapeHtml(pA)} × ${escapeHtml(pB)}` : escapeHtml([layer.pastLabel, layer.presentLabel].filter(Boolean).join(' → ') || '時期未設定')}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="exportMatrixToPng(${idx})" title="この表をPNG画像として保存"
@@ -4493,7 +5262,7 @@
                             ondragover="handleScreen3QuadDragOver(event)" ondragleave="handleScreen3QuadDragLeave(event)" ondrop="handleScreen3QuadDrop(event, ${idx}, 'AA')"
                             class="drop-zone bg-emerald-50/40 border border-emerald-200/80 rounded-xl p-2 space-y-1 flex flex-col">
                             <div class="flex items-center justify-between text-[11px] font-extrabold text-emerald-900">
-                                <span><span class="arunai-detail-only">AA </span>🟢 継続</span><span>${buckets.AA.length}</span>
+                                <span class="truncate"><span class="arunai-detail-only">AA </span>${qAA.emoji} ${escapeHtml(qAA.short)}</span><span>${buckets.AA.length}</span>
                             </div>
                             <div class="space-y-1 min-h-[60px] max-h-40 overflow-y-auto flex-1">${renderMiniCards(buckets.AA, 'AA')}</div>
                         </div>
@@ -4501,7 +5270,7 @@
                             ondragover="handleScreen3QuadDragOver(event)" ondragleave="handleScreen3QuadDragLeave(event)" ondrop="handleScreen3QuadDrop(event, ${idx}, 'AN')"
                             class="drop-zone bg-rose-50/40 border border-rose-200/80 rounded-xl p-2 space-y-1 flex flex-col">
                             <div class="flex items-center justify-between text-[11px] font-extrabold text-rose-900">
-                                <span><span class="arunai-detail-only">AN </span>🔸 中断</span><span>${buckets.AN.length}</span>
+                                <span class="truncate"><span class="arunai-detail-only">AN </span>${qAN.emoji} ${escapeHtml(qAN.short)}</span><span>${buckets.AN.length}</span>
                             </div>
                             <div class="space-y-1 min-h-[60px] max-h-40 overflow-y-auto flex-1">${renderMiniCards(buckets.AN, 'AN')}</div>
                         </div>
@@ -4509,7 +5278,7 @@
                             ondragover="handleScreen3QuadDragOver(event)" ondragleave="handleScreen3QuadDragLeave(event)" ondrop="handleScreen3QuadDrop(event, ${idx}, 'NA')"
                             class="drop-zone bg-sky-50/40 border border-sky-200/80 rounded-xl p-2 space-y-1 flex flex-col">
                             <div class="flex items-center justify-between text-[11px] font-extrabold text-sky-900">
-                                <span><span class="arunai-detail-only">NA </span>★ 獲得</span><span>${buckets.NA.length}</span>
+                                <span class="truncate"><span class="arunai-detail-only">NA </span>${qNA.emoji} ${escapeHtml(qNA.short)}</span><span>${buckets.NA.length}</span>
                             </div>
                             <div class="space-y-1 min-h-[60px] max-h-40 overflow-y-auto flex-1">${renderMiniCards(buckets.NA, 'NA')}</div>
                         </div>
@@ -4517,7 +5286,7 @@
                             ondragover="handleScreen3QuadDragOver(event)" ondragleave="handleScreen3QuadDragLeave(event)" ondrop="handleScreen3QuadDrop(event, ${idx}, 'NN')"
                             class="drop-zone bg-amber-50/40 border border-amber-200/80 rounded-xl p-2 space-y-1 flex flex-col">
                             <div class="flex items-center justify-between text-[11px] font-extrabold text-amber-900">
-                                <span><span class="arunai-detail-only">NN </span>🌱 未達</span><span>${buckets.NN.length}</span>
+                                <span class="truncate"><span class="arunai-detail-only">NN </span>${qNN.emoji} ${escapeHtml(qNN.short)}</span><span>${buckets.NN.length}</span>
                             </div>
                             <div class="space-y-1 min-h-[60px] max-h-40 overflow-y-auto flex-1">${renderMiniCards(buckets.NN, 'NN')}</div>
                         </div>
@@ -5666,10 +6435,6 @@
             }
         };
     </script>
-
-
-
-
 
 
 
