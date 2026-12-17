@@ -1303,6 +1303,603 @@
       border-radius: 10px;
       padding: 6px 12px;
     }
+
+    /* =====================================================================
+       10. 5-Feature Enhancements: Flower Garden, Confetti, Child View,
+           Card Meta/Memo, Dakedo Checker & Growth Timeline
+       ===================================================================== */
+    .garden-bar {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 58%, #dcfce7 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 10px 14px 9px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .garden-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #065f46;
+    }
+
+    .garden-sky-stage {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #0369a1;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #bae6fd;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .garden-flowers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 12px;
+      border: 1px dashed rgba(16, 185, 129, 0.35);
+    }
+
+    .garden-bloom {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 22px;
+      line-height: 1;
+      animation: bloomPop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+      position: relative;
+    }
+
+    .garden-bloom.moved-star::after {
+      content: "✨";
+      font-size: 10px;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+
+    @keyframes bloomPop {
+      0% { transform: scale(0.3) translateY(8px); opacity: 0; }
+      70% { transform: scale(1.18) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Confetti & Big Celebration Banner */
+    #confettiLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9600;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -24px;
+      font-size: 22px;
+      pointer-events: none;
+      animation: confettiFall var(--dur, 1.9s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.7); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateY(92vh) translateX(var(--dx, 30px)) rotate(var(--rot, 360deg)) scale(1.05); opacity: 0; }
+    }
+
+    .celebrate-banner {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.84);
+      z-index: 9700;
+      pointer-events: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 55%, #ecfdf5 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      padding: 13px 24px;
+      box-shadow: 0 18px 40px rgba(180, 83, 9, 0.25);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+      max-width: min(92vw, 480px);
+    }
+
+    .celebrate-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .celebrate-banner-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #9d174d;
+      line-height: 1.3;
+    }
+
+    .celebrate-banner-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #15803d;
+      margin-top: 3px;
+    }
+
+    /* Card Metadata (Date, Moved Badge, Episode Memo) */
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .card-meta-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #f5f5f4;
+      color: #57534e;
+      border: 1px solid #e7e5e4;
+    }
+
+    .card-meta-chip.moved {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .card-memo-box {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #44403c;
+      background: #fffcf5;
+      border: 1px solid #f0dec8;
+      border-radius: 9px;
+      padding: 5px 8px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Dakedo Checker Hint */
+    .dakedo-hint {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #92400e;
+      line-height: 1.5;
+    }
+
+    .dakedo-hint.show { display: block; }
+
+    /* Child Viewing Mode (Full-width clean presentation + accidental delete lock) */
+    body.view-with-child .profile-strip,
+    body.view-with-child .rules-ribbon,
+    body.view-with-child .palette-shell,
+    body.view-with-child .questions-card,
+    body.view-with-child .card-mini-btn.del,
+    body.view-with-child .card-mini-btn.edit-btn,
+    body.view-with-child .child-hide {
+      display: none !important;
+    }
+
+    body.view-with-child .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+
+    body.view-with-child .board-shell {
+      border-width: 3px;
+      border-color: #f9a8d4;
+      padding: 20px;
+    }
+
+    body.view-with-child .placed-text {
+      font-size: 17px;
+    }
+
+    body.view-with-child .placed-emoji {
+      font-size: 27px;
+    }
+
+    body.view-with-child .zone-badge {
+      font-size: 17px;
+      padding: 7px 18px;
+    }
+
+    body.view-with-child .child-view-banner {
+      display: flex !important;
+    }
+
+    .child-view-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: linear-gradient(90deg, #fef08a 0%, #fbcfe8 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #713f12;
+    }
+
+    /* Growth Timeline Modal */
+    .growth-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .growth-summary-strip { grid-template-columns: 1fr; }
+    }
+
+    .growth-kpi {
+      background: #fffcf7;
+      border: 1.5px solid #e7d5be;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .growth-kpi-num {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .growth-kpi-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #57534e;
+      margin-top: 2px;
+    }
+
+    .growth-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .growth-rec-card {
+      background: #ffffff;
+      border: 2px solid #f0dec8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .growth-rec-card.active-rec {
+      border-color: #f43f5e;
+      background: #fffafb;
+    }
+
+    .growth-bar-track {
+      height: 14px;
+      background: #f5f5f4;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid #e7e5e4;
+    }
+
+    .growth-bar-aa {
+      background: linear-gradient(90deg, #10b981, #15803d);
+      height: 100%;
+    }
+
+    .growth-bar-na {
+      background: linear-gradient(90deg, #fb7185, #e11d48);
+      height: 100%;
+    }
+
+    .edit-form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #57534e;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* =====================================================================
+       11. Mode Switcher ("いつも × あたらしく" / "ばしょで発見") & Place Support
+       ===================================================================== */
+    .mode-switch-wrap {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-sub);
+      background: transparent;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-main);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fff1f2 100%);
+      color: #1c1917;
+      border-color: #f9a8d4;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.14);
+    }
+
+    .mode-tab.active.place-tab {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fffbeb 50%, #fdf2f8 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.18);
+    }
+
+    .mode-desc-badge {
+      font-size: 11.8px;
+      font-weight: 800;
+      color: var(--text-sub);
+      background: #fffcf7;
+      border: 1px dashed var(--border-mid);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .place-picker-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-top: 9px;
+      border-top: 1.5px dashed var(--border-light);
+    }
+
+    .place-picker-bar.show {
+      display: flex;
+    }
+
+    .place-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .place-preset-btn {
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fffcf7;
+      color: var(--text-sub);
+      border: 1.5px solid var(--border-mid);
+    }
+
+    .place-preset-btn:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .place-preset-btn.active {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+      box-shadow: 0 1px 4px rgba(245, 158, 11, 0.18);
+    }
+
+    .place-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .place-input-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    .place-input-pill.left {
+      background: var(--aa-bg);
+      border: 1.5px solid var(--aa-border);
+      color: var(--aa-main);
+    }
+
+    .place-input-pill.right {
+      background: var(--na-bg);
+      border: 1.5px solid var(--na-border);
+      color: var(--na-main);
+    }
+
+    .place-input-pill input {
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 12.8px;
+      font-weight: 900;
+      color: var(--text-main);
+      width: 108px;
+      outline: none;
+    }
+
+    .place-input-pill input:focus {
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Center Heart Bridge in Place Mode */
+    .move-bridge.place-mode .move-bridge-label {
+      color: #9d174d;
+      background: #fdf2f8;
+      border-color: #f9a8d4;
+    }
+
+    @media (max-width: 680px) {
+      .move-bridge.place-mode svg {
+        transform: none !important;
+      }
+    }
+
+    /* Both-Places Badge & Toggle on Cards */
+    .placed-card.both-places {
+      background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 65%, #fffbeb 100%);
+      border-color: #f9a8d4;
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.22), 0 4px 12px rgba(219, 39, 119, 0.10);
+    }
+
+    .card-meta-chip.both {
+      background: linear-gradient(135deg, #fce7f3 0%, #fef3c7 100%);
+      color: #9d174d;
+      border-color: #f472b6;
+      font-weight: 900;
+    }
+
+    .card-mini-btn.both-on {
+      background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+      color: #ffffff;
+      border-color: #db2777;
+      box-shadow: 0 2px 6px rgba(219, 39, 119, 0.24);
+    }
+
+    .card-mini-btn.both-off {
+      background: #fdf2f8;
+      color: #9d174d;
+      border-color: #f9a8d4;
+    }
+
+    .cnt-pill.both {
+      background: #fdf2f8;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+    }
+
+    .placed-top.clickable-memo,
+    .card-memo-box.clickable-memo {
+      cursor: pointer;
+    }
+
+    body.view-with-child .placed-top.clickable-memo,
+    body.view-with-child .card-memo-box.clickable-memo {
+      cursor: default;
+    }
+
+    body.view-with-child .place-picker-bar {
+      display: none !important;
+    }
+
+    .card-memo-box.place-hint {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #78350f;
+    }
+
+    /* Subtle Gentle Guide at Bottom (Place Mode Only) */
+    .place-gentle-guide {
+      display: none;
+      background: #fffcf5;
+      border: 1.5px solid #f0dec8;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--text-sub);
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .place-gentle-guide.show {
+      display: block;
+    }
+
+    .edit-both-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fdf2f8;
+      border: 1.5px solid #f9a8d4;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #9d174d;
+      cursor: pointer;
+    }
+
+    .edit-both-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: #db2777;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1322,6 +1919,10 @@
       </div>
 
       <div class="topbar-actions">
+        <button type="button" class="tbtn" id="btnUndo" onclick="undoAction()" disabled title="直前の操作を元に戻します（Ctrl+Z）">↩ もどす</button>
+        <button type="button" class="tbtn" id="btnChildView" onclick="toggleChildViewMode()" title="管理ボタンを隠して子どもと一緒に大きくボードを見られます">👀 子どもと見る</button>
+        <button type="button" class="tbtn" id="btnSound" onclick="toggleSound()" title="やさしい効果音のON/OFFを切り替えます">🔊 おと ON</button>
+        <button type="button" class="tbtn" onclick="openGrowthModal()" title="過去のシートを並べて子どもの成長を振り返ります">📈 せいちょうのあゆみ</button>
         <button type="button" class="tbtn" id="btnKidsMode" onclick="toggleKidsMode()">🧒 ひらがなモード</button>
         <button type="button" class="tbtn" onclick="openModal('rulesModal')">📖 4つのルール</button>
         <button type="button" class="tbtn" id="btnBrightness" onclick="cycleBrightness()">☀️ あかるさ 100%</button>
@@ -1335,6 +1936,42 @@
        MAIN APP WORKSPACE
        ================================================================= -->
   <main class="main-wrap no-print">
+
+    <!-- Child Viewing Mode Banner -->
+    <div class="child-view-banner" id="childViewBanner">
+      <span id="childViewBannerText">👀 いっしょに見るモード中！（消えちゃうボタンをロックしているよ🌸 シール貼り・お引越しはできるよ）</span>
+      <button type="button" class="pill-btn" style="background:#ffffff;border-color:#d97706;color:#92400e;" onclick="toggleChildViewMode()">✏️ 編集画面にもどる</button>
+    </div>
+
+    <!-- Easy Mode Switcher ("いつも × あたらしく" / "ばしょで発見") & Place Picker -->
+    <section class="mode-switch-wrap" aria-label="モード切替">
+      <div class="mode-tabs-row">
+        <div class="mode-tabs" role="tablist" aria-label="発見モード">
+          <button type="button" role="tab" class="mode-tab active" id="tabModeTimeline" aria-selected="true" onclick="setBoardMode('timeline')">
+            🌱 いつも × あたらしく
+          </button>
+          <button type="button" role="tab" class="mode-tab place-tab" id="tabModePlace" aria-selected="false" onclick="setBoardMode('place')">
+            🏡 ばしょで発見
+          </button>
+        </div>
+        <span class="mode-desc-badge" id="uiModeDescBadge">「まえから」と「あたらしく」の2枠でよろこぼう！</span>
+      </div>
+
+      <div class="place-picker-bar" id="placePickerBar" aria-label="2つの場所をえらぶ">
+        <div class="place-presets" id="placePresetList"></div>
+        <div class="place-inputs">
+          <label class="place-input-pill left">
+            <span id="uiPlaceALbl">🏡 ひだり</span>
+            <input type="text" id="placeAInput" maxlength="16" placeholder="おうち" oninput="updatePlaceLabel('A', this.value)" />
+          </label>
+          <span style="font-weight:900;color:#78716c;font-size:13px;">×</span>
+          <label class="place-input-pill right">
+            <span id="uiPlaceBLbl">🌼 みぎ</span>
+            <input type="text" id="placeBInput" maxlength="16" placeholder="えん" oninput="updatePlaceLabel('B', this.value)" />
+          </label>
+        </div>
+      </div>
+    </section>
 
     <!-- Profile / Session Strip -->
     <section class="profile-strip">
@@ -1354,7 +1991,8 @@
       </div>
 
       <div class="profile-right">
-        <button type="button" class="pill-btn" onclick="createNewRecord()">＋ あたらしいシート</button>
+        <button type="button" class="pill-btn" style="background:#ecfdf5;border-color:#86efac;color:#15803d;" onclick="createCarryoverRecord()" title="今のシートのカードを引き継いで新しい日付のシートを作ります">📅 前回を引き継ぐ</button>
+        <button type="button" class="pill-btn" onclick="createNewRecord()">＋ 白紙シート</button>
         <button type="button" class="pill-btn sample" onclick="loadSampleBoard()">✨ サンプル体験</button>
         <button type="button" class="pill-btn" onclick="exportJson()">💾 保存</button>
         <label class="pill-btn" style="cursor:pointer;">
@@ -1399,8 +2037,12 @@
           <div class="board-counts">
             <span class="cnt-pill aa" id="aaCountBadge">🌱 いつも 0まい</span>
             <span class="cnt-pill na" id="naCountBadge">🌷 あたらしく 0まい</span>
+            <span class="cnt-pill both" id="bothCountBadge" style="display:none;">💖 どっちも 0まい</span>
           </div>
         </div>
+
+        <!-- あるあるのお花ばたけ（成長ビジュアルメーター） -->
+        <div id="flowerGardenBar" class="garden-bar" aria-label="あるあるのお花ばたけ"></div>
 
         <!-- 2 Zones (Left: AA / Center: Move Arrow / Right: NA) -->
         <div class="two-zones-wrap">
@@ -1413,11 +2055,15 @@
             <div class="cards-stack" id="stack-AA"></div>
           </div>
 
-          <!-- CENTER BRIDGE: NA -> AA Moving Arrow -->
-          <div class="move-bridge" aria-hidden="true">
-            <svg width="42" height="34" viewBox="0 0 46 34">
+          <!-- CENTER BRIDGE: NA -> AA Moving Arrow (or Heart in Place Mode) -->
+          <div class="move-bridge" id="moveBridge" aria-hidden="true">
+            <svg id="moveBridgeArrowSvg" width="42" height="34" viewBox="0 0 46 34">
               <path d="M 40 24 Q 23 6 8 18" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
               <path d="M 15 10 L 6 19 L 17 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg id="moveBridgeHeartSvg" width="38" height="36" viewBox="0 0 44 40" style="display:none;">
+              <path d="M22 35 C22 35 6 25 6 14 C6 8.5 10.5 5 15.5 5 C18.8 5 21 6.8 22 9 C23 6.8 25.2 5 28.5 5 C33.5 5 38 8.5 38 14 C38 25 22 35 22 35 Z" fill="#f472b6" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" />
+              <circle cx="15" cy="12" r="2.2" fill="#ffffff" opacity="0.7" />
             </svg>
             <div class="move-bridge-label" id="uiMoveLabel">付箋の<br />お引越し</div>
           </div>
@@ -1436,9 +2082,14 @@
         <div class="heart-box">
           <div class="heart-heading">
             <span id="uiHeartTitle">💖 ハート発見ルール：素敵な心に名前をつけよう！</span>
-            <button type="button" class="pill-btn" style="background:#ffffff;border-color:#f9a8d4;color:#9d174d;font-size:11.5px;" onclick="generateWarmFeedback()">
-              ✨ 「だけど」ナシの承認メッセージを作成
-            </button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="pill-btn child-hide" style="background:#ffffff;border-color:#f9a8d4;color:#9d174d;font-size:11.5px;" onclick="generateWarmFeedback()">
+                ✨ 「だけど」ナシの承認メッセージを作成
+              </button>
+              <button type="button" class="pill-btn" style="background:#ecfdf5;border-color:#86efac;color:#15803d;font-size:11.5px;" onclick="copyShareText()" title="連絡帳アプリやご家族のLINEへ貼れる形にコピーします">
+                📋 連絡帳・共有コピー
+              </button>
+            </div>
           </div>
 
           <div class="heart-sentence">
@@ -1447,13 +2098,14 @@
             <span id="uiHeartSuffix">があるってことだね！」</span>
           </div>
 
-          <div class="heart-chips" id="heartChipList"></div>
+          <div class="heart-chips child-hide" id="heartChipList"></div>
 
           <div class="feedback-row">
             <label for="feedbackInput" style="font-size:11.8px;font-weight:800;color:#78716c;" id="uiFeedbackLabel">
               💌 子ども・保護者へ届ける「あったかメッセージ」（※「だけど」は使わず100%喜ぶ！）
             </label>
-            <textarea id="feedbackInput" class="feedback-textarea" placeholder="例：毎朝笑顔で靴箱に来られるのに加えて、泣いたお友だちにティッシュを渡す姿がありましたよ！やさしい心が育っていますね。" oninput="updateMeta('feedbackMsg', this.value)"></textarea>
+            <textarea id="feedbackInput" class="feedback-textarea" placeholder="例：毎朝笑顔で靴箱に来られるのに加えて、泣いたお友だちにティッシュを渡す姿がありましたよ！やさしい心が育っていますね。" oninput="updateMeta('feedbackMsg', this.value); checkDakedoMessage(this.value);"></textarea>
+            <div id="dakedoHintBox" class="dakedo-hint"></div>
           </div>
         </div>
       </section>
@@ -1489,8 +2141,8 @@
           </div>
           <div id="dollHintBox" class="doll-hint"></div>
           <div class="creator-btns">
-            <button type="button" class="add-zone-btn aa" onclick="addCustomCard('AA')">＋ 🌱 いつも「ある」へ</button>
-            <button type="button" class="add-zone-btn na" onclick="addCustomCard('NA')">＋ 🌷 あたらしく「ある」へ</button>
+            <button type="button" class="add-zone-btn aa" id="btnCustomAddAA" onclick="addCustomCard('AA')">＋ 🌱 いつも「ある」へ</button>
+            <button type="button" class="add-zone-btn na" id="btnCustomAddNA" onclick="addCustomCard('NA')">＋ 🌷 あたらしく「ある」へ</button>
           </div>
         </div>
 
@@ -1514,18 +2166,18 @@
       </h2>
       <div class="questions-grid">
         <div class="q-box q1">
-          <div class="q-kicker">① 新行動の創出</div>
+          <div class="q-kicker" id="uiQ1Kicker">① 新行動の創出</div>
           <div class="q-prompt" id="uiQ1">「つぎは『あたらしくあるね！』に何がいれられるかなぁ？」</div>
           <input type="text" id="q1Input" class="q-input" placeholder="子どもが選んだ次のチャレンジ..." oninput="updateMeta('q1', this.value)" />
-          <button type="button" class="q-add-btn" onclick="promoteQ1ToBoard()">🌷 できた！右枠へカード追加</button>
+          <button type="button" class="q-add-btn" id="uiQ1Btn" onclick="promoteQ1ToBoard()">🌷 できた！右枠へカード追加</button>
         </div>
         <div class="q-box q2">
-          <div class="q-kicker">② 環境・工夫の作戦会議</div>
+          <div class="q-kicker" id="uiQ2Kicker">② 環境・工夫の作戦会議</div>
           <div class="q-prompt" id="uiQ2">「どうすると、◇◇が入ってくるかな？」</div>
           <input type="text" id="q2Input" class="q-input" placeholder="例：くつばこにシールをはる／いっしょに数える" oninput="updateMeta('q2', this.value)" />
         </div>
         <div class="q-box q3">
-          <div class="q-kicker">③ 付箋のお引越し</div>
+          <div class="q-kicker" id="uiQ3Kicker">③ 付箋のお引越し</div>
           <div class="q-prompt" id="uiQ3">「どれが『いつも“ある”ね！』に入ると嬉しい？」</div>
           <div id="q3WishArea" style="font-size:12px;font-weight:800;color:#14532d;line-height:1.5;">
             右枠（あたらしく「ある」ね！）のカードにある「⭐ お引越し目標」を押すと、ここに表示されます。
@@ -1533,6 +2185,11 @@
         </div>
       </div>
     </section>
+
+    <!-- Gentle Parent/Teacher Guide (Place Mode Only) -->
+    <div id="placeGentleGuide" class="place-gentle-guide" role="note">
+      ※ えんやおそとで『ある』を出すために、子どもはたくさんのエネルギーを使っています。おうちで見られないときは、おうちがホッと休める『あんしん基地』になっている証拠でもありますよ。
+    </div>
 
     <footer class="app-footer">
       あるある発見ボード（幼稚園・保育園・低学年・おうち専用 ／ 完全オフライン動作・個人情報の外部送信ゼロ） ｜ 桜美林大学　石黒康夫
@@ -1640,6 +2297,81 @@
     </div>
   </div>
 
+  <!-- 5. Card Edit & Episode Memo Modal -->
+  <div id="editCardModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('editCardModal')">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 id="uiEditModalTitle">✏️ カードをなおす ＆ ひとことエピソードメモ</h3>
+        <button type="button" class="close-btn" onclick="closeModal('editCardModal')">✕</button>
+      </div>
+      <div class="edit-form-grid">
+        <div>
+          <label class="edit-label" for="editCardText">カードの言葉（生きた行動）</label>
+          <div class="creator-row">
+            <select id="editCardEmoji" class="emoji-select" aria-label="アイコン">
+              <option value="🌟">🌟</option><option value="💖">💖</option><option value="🌱">🌱</option>
+              <option value="🌷">🌷</option><option value="👟">👟</option><option value="📖">📖</option>
+              <option value="🍽️">🍽️</option><option value="🤝">🤝</option><option value="🎨">🎨</option>
+              <option value="🎵">🎵</option><option value="🏃">🏃</option><option value="🧹">🧹</option>
+              <option value="😊">😊</option><option value="🦁">🦁</option><option value="🧻">🧻</option>
+              <option value="📚">📚</option><option value="🌸">🌸</option><option value="🧸">🧸</option>
+              <option value="🧼">🧼</option><option value="🎒">🎒</option><option value="⏰">⏰</option>
+              <option value="🪴">🪴</option><option value="🌈">🌈</option>
+            </select>
+            <input type="text" id="editCardText" class="custom-text-input" oninput="checkEditDollTest(this.value)" />
+          </div>
+          <div id="editDollHintBox" class="doll-hint" style="margin-top:6px;"></div>
+        </div>
+        <div id="editBothPlacesRow" style="display:none;">
+          <label class="edit-both-toggle">
+            <input type="checkbox" id="editCardBothPlaces" />
+            <span>💖 どっちも「ある」ね！✨ バッジをつける</span>
+          </label>
+        </div>
+        <div>
+          <label class="edit-label" for="editCardDate">📅 見つけた日</label>
+          <input type="text" id="editCardDate" class="q-input" placeholder="例：12/10" />
+        </div>
+        <div>
+          <label class="edit-label" id="uiEditMemoLabel" for="editCardMemo">📝 ひとことエピソードメモ（そのときの場面や可愛い言葉など）</label>
+          <textarea id="editCardMemo" class="feedback-textarea" style="min-height:70px;" placeholder="例：泣いていたお友だちに『だいじょうぶ？』とそっとティッシュを差し出していた！"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button type="button" class="pill-btn" onclick="closeModal('editCardModal')">キャンセル</button>
+          <button type="button" class="add-zone-btn aa" style="padding:9px 16px;" onclick="saveCardEdit()">💾 変更を保存する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Growth Timeline & Sheet Comparison Modal -->
+  <div id="growthModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('growthModal')">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-head">
+        <h3>📈 せいちょうのあゆみ（過去シートの比較・引き継ぎ）</h3>
+        <button type="button" class="close-btn" onclick="closeModal('growthModal')">✕</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn" id="btnGrowthFilterAll" onclick="setGrowthFilter('all')">📚 すべてのシート</button>
+          <button type="button" class="pill-btn" id="btnGrowthFilterChild" onclick="setGrowthFilter('current')">👧 今ひらいている子だけ</button>
+        </div>
+        <button type="button" class="add-zone-btn aa" style="padding:7px 13px;" onclick="closeModal('growthModal'); createCarryoverRecord();">
+          📅 今のシートを引き継いで新シート作成
+        </button>
+      </div>
+      <div id="growthSummaryStrip" class="growth-summary-strip"></div>
+      <div id="growthTimelineList" class="growth-list"></div>
+    </div>
+  </div>
+
+  <!-- Confetti & Celebration Banner -->
+  <div id="confettiLayer" class="no-print" aria-hidden="true"></div>
+  <div id="celebrateBanner" class="celebrate-banner no-print" role="status" aria-live="polite">
+    <div id="celebrateBannerTitle" class="celebrate-banner-title"></div>
+    <div id="celebrateBannerSub" class="celebrate-banner-sub"></div>
+  </div>
+
   <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
   <script>
@@ -1726,6 +2458,13 @@
       { label: '🌙 ねんね前 70%', overlay: 'rgba(60,35,10,0.28)' }
     ];
 
+    const PLACE_PRESETS = [
+      { a: 'おうち', b: 'えん' },
+      { a: 'おうち', b: 'りょういく' },
+      { a: 'おうち', b: 'おそと' },
+      { a: 'ひとりのとき', b: 'おともだちと' }
+    ];
+
     /* =========================================================================
        2. Application State & Persistence
        ========================================================================= */
@@ -1734,12 +2473,90 @@
       return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
     }
 
-    function createBlankRecord(name = '') {
+    function shortToday() {
+      const d = new Date();
+      return `${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    function normalizeRecord(r) {
+      if (!r || typeof r !== 'object') return createBlankRecord('');
+      if (r.mode !== 'place') r.mode = 'timeline';
+      if (typeof r.placeA !== 'string') r.placeA = 'おうち';
+      if (typeof r.placeB !== 'string') r.placeB = 'えん';
+      if (!Array.isArray(r.cards)) r.cards = [];
+      r.cards.forEach(c => {
+        if (typeof c.bothPlaces !== 'boolean') c.bothPlaces = false;
+      });
+      return r;
+    }
+
+    function normalizeState(st) {
+      if (!st || typeof st !== 'object') return st;
+      if (typeof st.soundEnabled !== 'boolean') st.soundEnabled = true;
+      if (typeof st.kidsMode !== 'boolean') st.kidsMode = false;
+      if (Array.isArray(st.records)) {
+        st.records = st.records.map(normalizeRecord);
+      }
+      return st;
+    }
+
+    function isPlaceMode(rec = currentRecord()) {
+      return !!(rec && rec.mode === 'place');
+    }
+
+    function getPlaceLabels(rec = currentRecord()) {
+      const a = (rec && typeof rec.placeA === 'string' ? rec.placeA.trim() : '') || 'おうち';
+      const b = (rec && typeof rec.placeB === 'string' ? rec.placeB.trim() : '') || 'えん';
+      return { a, b };
+    }
+
+    function getZoneInfo(zone, rec = currentRecord()) {
+      if (isPlaceMode(rec)) {
+        const { a, b } = getPlaceLabels(rec);
+        if (zone === 'AA') {
+          return {
+            icon: '🏡',
+            short: a,
+            heading: `🏡 ${a}で「ある」ね！`,
+            addBtn: `＋ 🏡 ${a}で「ある」へ`,
+            paletteBtn: `＋ 🏡 ${a}`
+          };
+        }
+        return {
+          icon: '🌼',
+          short: b,
+          heading: `🌼 ${b}で「ある」ね！`,
+          addBtn: `＋ 🌼 ${b}で「ある」へ`,
+          paletteBtn: `＋ 🌼 ${b}`
+        };
+      }
+      if (zone === 'AA') {
+        return {
+          icon: '🌱',
+          short: 'いつも',
+          heading: '🌱 いつも「ある」ね！',
+          addBtn: '＋ 🌱 いつも「ある」へ',
+          paletteBtn: '＋ 🌱 いつも'
+        };
+      }
+      return {
+        icon: '🌷',
+        short: 'あたらしく',
+        heading: '🌷 あたらしく「ある」ね！',
+        addBtn: '＋ 🌷 あたらしく「ある」へ',
+        paletteBtn: '＋ 🌷 あたらしく'
+      };
+    }
+
+    function createBlankRecord(name = '', opts = {}) {
       return {
         id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         childName: name,
         dateLabel: todayLabel(),
-        cards: [], // { id, presetId?, emoji, text, kana?, zone: 'AA'|'NA', sticker: '', moveWish: false }
+        mode: opts.mode === 'place' ? 'place' : 'timeline',
+        placeA: typeof opts.placeA === 'string' ? opts.placeA : 'おうち',
+        placeB: typeof opts.placeB === 'string' ? opts.placeB : 'えん',
+        cards: [], // { id, presetId?, emoji, text, kana?, zone: 'AA'|'NA', sticker: '', moveWish: false, bothPlaces?: false, foundDate?: '', movedToAADate?: '', memo?: '' }
         heartName: 'やさしい心（ハート）',
         feedbackMsg: '',
         q1: '',
@@ -1747,18 +2564,64 @@
       };
     }
 
+    function createSamplePlaceRecord() {
+      const st = shortToday();
+      return {
+        id: 'rec_sample_place_' + Date.now(),
+        childName: 'はなちゃん（年長）',
+        dateLabel: todayLabel(),
+        mode: 'place',
+        placeA: 'おうち',
+        placeB: 'えん',
+        cards: [
+          { id: 'spl1', presetId: 'p_life_4', emoji: '🍽️', text: '食べたあとのお皿を運んだ', kana: 'たべた あとの おさらを はこんだ', zone: 'AA', sticker: '🌸', moveWish: false, bothPlaces: true, foundDate: st, memo: '好きな音楽がかかっているときに笑顔で運んでくれた！' },
+          { id: 'spl2', presetId: 'p_try_1', emoji: '📖', text: '好きな図鑑のページを集中してめくった', kana: 'すきな ずかんの ページを しゅうちゅうして めくった', zone: 'AA', sticker: '⭐', moveWish: false, bothPlaces: false, foundDate: st, memo: 'おやつの後、静かなソファでホッとひと息ついたときに夢中になっていた' },
+          { id: 'spl3', presetId: 'p_help_4', emoji: '🍙', text: 'おうちのお手伝いを自分からした', kana: 'おうちの おてつだいを じぶんから した', zone: 'AA', sticker: '💖', moveWish: false, bothPlaces: false, foundDate: st, memo: '「いっしょにやろう」と誘うと張り切って並べてくれた' },
+          { id: 'spl4', presetId: 'p_life_1', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた', zone: 'NA', sticker: '🌸', moveWish: false, bothPlaces: true, foundDate: st, memo: 'くつばこの目印シールを見てピタッと揃えられた！' },
+          { id: 'spl5', presetId: 'p_kind_1', emoji: '🧻', text: '泣いている子にティッシュを渡した', kana: 'ないている こに ティッシュを わたした', zone: 'NA', sticker: '💖', moveWish: false, bothPlaces: false, foundDate: st, memo: '安心できる先生のそばで、そっと自分から気づいて渡せたよ' },
+          { id: 'spl6', presetId: 'p_kind_4', emoji: '🤝', text: '順番を待って「どうぞ」と言えた', kana: 'じゅんばんを まって「どうぞ」と いえた', zone: 'NA', sticker: '🌷', moveWish: false, bothPlaces: false, foundDate: st, memo: '砂時計で見通しがわかったとき、ニコッと譲れていた' }
+        ],
+        heartName: 'やさしい心（ハート）',
+        feedbackMsg: 'おうちでの「食べたあとのお皿を運んだ」や「好きな図鑑のページを集中してめくった」、えんでの「脱いだくつをそろえた」や「泣いている子にティッシュを渡した」という素敵な姿が見つかりました！どちらの場所でも「やさしい心（ハート）」がしっかり育っていますね。',
+        q1: 'えんとおうちで「おはよう！」とげんきに あいさつする',
+        q2: 'くつばこに おきにいりシールを はっておく！'
+      };
+    }
+
+    function createSamplePrevRecord() {
+      const d = new Date();
+      d.setMonth(d.getMonth() - 1);
+      const prevDate = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+      const prevShort = `${d.getMonth() + 1}/${d.getDate()}`;
+      return {
+        id: 'rec_sample_prev_' + Date.now(),
+        childName: 'はなちゃん（年長）',
+        dateLabel: prevDate,
+        cards: [
+          { id: 'sp1', presetId: 'p_life_2', emoji: '😊', text: '毎朝笑顔で靴箱に来られた', kana: 'まいあさ えがおで くつばこに こられた', zone: 'AA', sticker: '🌸', moveWish: false, foundDate: prevShort, memo: '玄関で先生に手を振ってにっこり！' },
+          { id: 'sp2', presetId: 'p_life_1', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた', zone: 'NA', sticker: '⭐', moveWish: true, foundDate: prevShort, memo: 'かかとをピタッと揃えて嬉しそうだった' },
+          { id: 'sp3', presetId: 'p_try_1', emoji: '📖', text: '好きな図鑑のページを集中してめくった', kana: 'すきな ずかんの ページを しゅうちゅうして めくった', zone: 'NA', sticker: '', moveWish: false, foundDate: prevShort, memo: '' }
+        ],
+        heartName: 'がんばる心',
+        feedbackMsg: '毎朝笑顔で登園できるのに加え、脱いだくつを自分から揃える新しい姿が見られました！がんばる心が芽生えていますね。',
+        q1: 'ともだちに やさしく こえを かける',
+        q2: ''
+      };
+    }
+
     function createSampleRecord() {
+      const st = shortToday();
       return {
         id: 'rec_sample_' + Date.now(),
         childName: 'はなちゃん（年長）',
         dateLabel: todayLabel(),
         cards: [
-          { id: 'sc1', presetId: 'p_life_2', emoji: '😊', text: '毎朝笑顔で靴箱に来られた', kana: 'まいあさ えがおで くつばこに こられた', zone: 'AA', sticker: '🌸', moveWish: false },
-          { id: 'sc2', presetId: 'p_life_1', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた', zone: 'AA', sticker: '⭐', moveWish: false },
-          { id: 'sc3', presetId: 'p_try_1', emoji: '📖', text: '好きな図鑑のページを集中してめくった', kana: 'すきな ずかんの ページを しゅうちゅうして めくった', zone: 'AA', sticker: '', moveWish: false },
-          { id: 'sc4', presetId: 'p_kind_1', emoji: '🧻', text: '泣いている子にティッシュを渡した', kana: 'ないている こに ティッシュを わたした', zone: 'NA', sticker: '💖', moveWish: true },
-          { id: 'sc5', presetId: 'p_kind_2', emoji: '📚', text: 'お友だちに絵本を貸した', kana: 'おともだちに えほんを かした', zone: 'NA', sticker: '🌷', moveWish: false },
-          { id: 'sc6', presetId: 'p_life_4', emoji: '🍽️', text: '食べたあとのお皿を運んだ', kana: 'たべた あとの おさらを はこんだ', zone: 'NA', sticker: '', moveWish: false }
+          { id: 'sc1', presetId: 'p_life_2', emoji: '😊', text: '毎朝笑顔で靴箱に来られた', kana: 'まいあさ えがおで くつばこに こられた', zone: 'AA', sticker: '🌸', moveWish: false, foundDate: st, memo: '毎日変わらない素敵な笑顔！' },
+          { id: 'sc2', presetId: 'p_life_1', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた', zone: 'AA', sticker: '⭐', moveWish: false, foundDate: st, movedToAADate: st, memo: 'お引越し達成！言われなくても毎日揃えられるように！' },
+          { id: 'sc3', presetId: 'p_try_1', emoji: '📖', text: '好きな図鑑のページを集中してめくった', kana: 'すきな ずかんの ページを しゅうちゅうして めくった', zone: 'AA', sticker: '🌸', moveWish: false, foundDate: st, movedToAADate: st, memo: '虫のページをお友だちにも教えてあげていた' },
+          { id: 'sc4', presetId: 'p_kind_1', emoji: '🧻', text: '泣いている子にティッシュを渡した', kana: 'ないている こに ティッシュを わたした', zone: 'NA', sticker: '💖', moveWish: true, foundDate: st, memo: '「だいじょうぶ？」とそっと寄り添って渡せたよ' },
+          { id: 'sc5', presetId: 'p_kind_2', emoji: '📚', text: 'お友だちに絵本を貸した', kana: 'おともだちに えほんを かした', zone: 'NA', sticker: '🌷', moveWish: false, foundDate: st, memo: '「いっしょにみよう」と笑顔でシェア' },
+          { id: 'sc6', presetId: 'p_life_4', emoji: '🍽️', text: '食べたあとのお皿を運んだ', kana: 'たべた あとの おさらを はこんだ', zone: 'NA', sticker: '', moveWish: false, foundDate: st, memo: '' }
         ],
         heartName: 'やさしい心（ハート）',
         feedbackMsg: '毎朝笑顔で靴箱に来られるのに加え、泣いている子にティッシュを渡す姿やお友だちに絵本を貸す姿がありましたよ！はなちゃんの中に「やさしい心（ハート）」が大きく育っていますね。',
@@ -1772,8 +2635,13 @@
     let brightnessIdx = 0;
     let printMode = 'filled'; // 'filled' | 'blank'
     let stickerTargetId = null;
+    let editTargetCardId = null;
     let draggedPayload = null;
     let justMovedId = null;
+    let childViewMode = false;
+    let growthFilter = 'all'; // 'all' | 'current'
+    let undoStack = [];
+    const MAX_UNDO = 25;
 
     function loadState() {
       try {
@@ -1781,16 +2649,154 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.records) && parsed.records.length > 0) {
-            return parsed;
+            return normalizeState(parsed);
           }
         }
       } catch (e) {}
       const first = createBlankRecord('');
       return {
         kidsMode: false,
+        soundEnabled: true,
         activeId: first.id,
         records: [first]
       };
+    }
+
+    function pushUndo() {
+      try {
+        undoStack.push(JSON.stringify(appState));
+        if (undoStack.length > MAX_UNDO) undoStack.shift();
+        updateUndoBtn();
+      } catch (e) {}
+    }
+
+    function updateUndoBtn() {
+      const btn = document.getElementById('btnUndo');
+      if (btn) btn.disabled = undoStack.length === 0;
+    }
+
+    function undoAction() {
+      if (undoStack.length === 0) return;
+      try {
+        const prev = JSON.parse(undoStack.pop());
+        if (prev && Array.isArray(prev.records) && prev.records.length > 0) {
+          appState = normalizeState(prev);
+          saveState();
+          renderAll();
+          updateUndoBtn();
+          showToast('↩ ひとつ前の状態にもどしました');
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          undoAction();
+        }
+      }
+    });
+
+    /* Gentle Offline Web Audio Sound Effects (Xylophone / Chime) */
+    let audioCtx = null;
+    function playGentleSound(kind) {
+      if (appState.soundEnabled === false) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const playTone = (freq, startOffset, dur, gainPeak) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + startOffset + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.03);
+        };
+
+        if (kind === 'move') {
+          // 華やかな上昇アルペジオ（ド・ミ・ソ・ド）
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, i * 0.09, 0.36, 0.14));
+        } else if (kind === 'sticker') {
+          // キラッ♪
+          playTone(880, 0, 0.18, 0.1);
+          playTone(1174.66, 0.08, 0.28, 0.11);
+        } else {
+          // ポロン♪（カード追加）
+          playTone(587.33, 0, 0.22, 0.11);
+          playTone(880, 0.08, 0.28, 0.11);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !(appState.soundEnabled !== false);
+      saveState();
+      updateSoundBtn();
+      if (appState.soundEnabled) playGentleSound('sticker');
+      showToast(appState.soundEnabled ? '🔊 やさしい効果音をONにしました' : '🔇 効果音をOFF（ミュート）にしました');
+    }
+
+    function updateSoundBtn() {
+      const btn = document.getElementById('btnSound');
+      if (!btn) return;
+      const on = appState.soundEnabled !== false;
+      btn.textContent = on ? '🔊 おと ON' : '🔇 おと OFF';
+      btn.classList.toggle('active', on);
+    }
+
+    /* Confetti & Big Celebration Popup */
+    let celebrateTimer = null;
+    function launchCelebration(title, sub, isBig = false) {
+      const layer = document.getElementById('confettiLayer');
+      if (layer) {
+        const icons = isBig
+          ? ['🌸', '⭐', '💖', '🌷', '✨', '🌈', '🎉', '🦋']
+          : ['🌸', '⭐', '🌷', '✨', '💖'];
+        const count = isBig ? 26 : 12;
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'confetti-piece';
+          sp.textContent = icons[i % icons.length];
+          sp.style.left = (8 + Math.random() * 84).toFixed(1) + 'vw';
+          sp.style.setProperty('--dur', (1.35 + Math.random() * 1.1).toFixed(2) + 's');
+          sp.style.setProperty('--dx', ((Math.random() - 0.5) * 140).toFixed(0) + 'px');
+          sp.style.setProperty('--rot', ((Math.random() - 0.5) * 540).toFixed(0) + 'deg');
+          sp.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+          layer.appendChild(sp);
+          setTimeout(() => sp.remove(), 2800);
+        }
+      }
+
+      const banner = document.getElementById('celebrateBanner');
+      if (banner && title) {
+        document.getElementById('celebrateBannerTitle').textContent = title;
+        document.getElementById('celebrateBannerSub').textContent = sub || '';
+        banner.classList.add('show');
+        if (celebrateTimer) clearTimeout(celebrateTimer);
+        celebrateTimer = setTimeout(() => banner.classList.remove('show'), isBig ? 2500 : 1700);
+      }
+    }
+
+    function toggleChildViewMode() {
+      childViewMode = !childViewMode;
+      document.body.classList.toggle('view-with-child', childViewMode);
+      const btn = document.getElementById('btnChildView');
+      if (btn) {
+        btn.classList.toggle('active', childViewMode);
+        btn.textContent = childViewMode ? '✏️ 編集にもどる' : '👀 子どもと見る';
+      }
+      showToast(childViewMode ? '👀 子どもと一緒に見るすっきり画面にしました' : '✏️ 編集画面にもどりました');
     }
 
     function saveState() {
@@ -1806,7 +2812,7 @@
         if (!appState.records.length) appState.records.push(rec);
         appState.activeId = rec.id;
       }
-      return rec;
+      return normalizeRecord(rec);
     }
 
     function escapeHtml(str) {
@@ -1851,9 +2857,176 @@
       }
     }
 
+    function checkEditDollTest(text) {
+      const box = document.getElementById('editDollHintBox');
+      if (!box) return;
+      const val = (text || '').trim();
+      if (!val) {
+        box.classList.remove('show');
+        return;
+      }
+      const hit = DOLL_NG_PATTERNS.find(p => p.re.test(val));
+      if (hit) {
+        box.innerHTML = `💡 <strong>お人形さんテストのヒント：</strong>${hit.hint}`;
+        box.classList.add('show');
+      } else {
+        box.classList.remove('show');
+      }
+    }
+
+    /* Rule 2: "Dakedo" (No-But) Checker for Warm Feedback */
+    const DAKEDO_PATTERNS = [
+      { re: /(だけど|だけれど|けれど|けど|でも、|でもね|しかし|ところが)/, word: '「だけど／でも／けれど」' },
+      { re: /(まだでき|できていない|できない|足りな|ダメ|だめ|直して|もっと頑張って)/, word: '課題や否定の言い回し' }
+    ];
+
+    function checkDakedoMessage(text) {
+      const box = document.getElementById('dakedoHintBox');
+      if (!box) return;
+      const val = (text || '').trim();
+      if (!val) {
+        box.classList.remove('show');
+        return;
+      }
+      const hit = DAKEDO_PATTERNS.find(p => p.re.test(val));
+      if (hit) {
+        box.innerHTML = `💡 <strong>ルール②「だけど」はナシ！のヒント：</strong>${hit.word}が含まれています。できたこと・やろうとしている「ある（A）」だけを<strong>100%丸ごと喜ぶ</strong>文章にすると、子どもの安心感とやる気がぐんと高まります🌸`;
+        box.classList.add('show');
+      } else {
+        box.classList.remove('show');
+      }
+    }
+
+    function copyShareText() {
+      const rec = currentRecord();
+      const placeMode = isPlaceMode(rec);
+      const { a, b } = getPlaceLabels(rec);
+      const aaCards = rec.cards.filter(c => c.zone === 'AA');
+      const naCards = rec.cards.filter(c => c.zone === 'NA');
+      const lines = [];
+      lines.push(placeMode
+        ? `【あるある発見ボード（ばしょで発見：${a} × ${b}）】${rec.childName || 'おなまえ未入力'}（${rec.dateLabel || todayLabel()}）`
+        : `【あるある発見ボード】${rec.childName || 'おなまえ未入力'}（${rec.dateLabel || todayLabel()}）`);
+      lines.push('');
+      lines.push(placeMode ? `🏡 ${a}で「ある」ね！（${aaCards.length}こ）` : `🌱 いつも「ある」ね！（${aaCards.length}こ）`);
+      if (aaCards.length === 0) {
+        lines.push('  ・（まだなし）');
+      } else {
+        aaCards.forEach(c => {
+          const badge = placeMode
+            ? (c.bothPlaces ? ' [💖どっちも「ある」ね！]' : '')
+            : (c.movedToAADate ? ' [🏡お引越し達成]' : '');
+          const memoStr = c.memo ? (placeMode ? `（あんしんのヒント：${c.memo}）` : `（${c.memo}）`) : '';
+          lines.push(`  ・${c.emoji} ${c.text}${c.sticker ? ' ' + c.sticker : ''}${badge}${memoStr}`);
+        });
+      }
+      lines.push('');
+      lines.push(placeMode ? `🌼 ${b}で「ある」ね！（${naCards.length}こ）` : `🌷 あたらしく「ある」ね！（${naCards.length}こ）`);
+      if (naCards.length === 0) {
+        lines.push('  ・（まだなし）');
+      } else {
+        naCards.forEach(c => {
+          const badge = placeMode && c.bothPlaces ? ' [💖どっちも「ある」ね！]' : '';
+          const memoStr = c.memo ? (placeMode ? `（あんしんのヒント：${c.memo}）` : `（${c.memo}）`) : '';
+          lines.push(`  ・${c.emoji} ${c.text}${c.sticker ? ' ' + c.sticker : ''}${badge}${memoStr}`);
+        });
+      }
+      lines.push('');
+      lines.push(`💖 育っているハート：「${rec.heartName || 'すてきな心（ハート）'}」`);
+      if (rec.feedbackMsg) {
+        lines.push(`💌 あったかメッセージ：${rec.feedbackMsg}`);
+      }
+      if (rec.q1) {
+        lines.push(`🌟 つぎのチャレンジ：${rec.q1}`);
+      }
+      const txt = lines.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) {
+        showToast('📋 連絡帳・おうち共有用テキストをコピーしました！');
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('📋 連絡帳・おうち共有用テキストをコピーしました！'));
+      } else {
+        showToast('コピーに失敗しました');
+      }
+    }
+
     /* =========================================================================
-       4. Board Actions (Add, Move NA->AA, Sticker, Wish, Feedback, Records)
+       4. Board Actions (Mode, Place, Add, Move, Both-Places, Sticker, Records)
        ========================================================================= */
+    function setBoardMode(mode) {
+      const rec = currentRecord();
+      const next = mode === 'place' ? 'place' : 'timeline';
+      if (rec.mode === next) return;
+      pushUndo();
+      rec.mode = next;
+      if (typeof rec.placeA !== 'string' || !rec.placeA.trim()) rec.placeA = 'おうち';
+      if (typeof rec.placeB !== 'string' || !rec.placeB.trim()) rec.placeB = 'えん';
+      saveState();
+      renderAll();
+      playGentleSound('sticker');
+      showToast(next === 'place'
+        ? '🏡「ばしょで発見」モードに切り替えました！2つの場所の『ある』を並べよう✨'
+        : '🌱「いつも × あたらしく」モードに切り替えました！');
+    }
+
+    function selectPlacePreset(a, b) {
+      const rec = currentRecord();
+      if (rec.placeA === a && rec.placeB === b) return;
+      pushUndo();
+      rec.placeA = a;
+      rec.placeB = b;
+      saveState();
+      renderAll();
+      playGentleSound('sticker');
+      showToast(`🏡 ばしょを「${a} × ${b}」にしました！`);
+    }
+
+    function updatePlaceLabel(side, val) {
+      const rec = currentRecord();
+      if (side === 'A') rec.placeA = val;
+      else rec.placeB = val;
+      saveState();
+      renderDynamicModeText();
+      renderPlacePresets();
+      renderFlowerGarden();
+      renderZoneCards('AA');
+      renderZoneCards('NA');
+      renderPalette();
+      renderQ3WishArea();
+    }
+
+    function toggleBothPlaces(cardId) {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === cardId);
+      if (!card) return;
+      pushUndo();
+      card.bothPlaces = !card.bothPlaces;
+      justMovedId = card.bothPlaces ? card.id : null;
+      saveState();
+      renderAll();
+      if (card.bothPlaces) {
+        const { a, b } = getPlaceLabels(rec);
+        playGentleSound('sticker');
+        launchCelebration(
+          '💖 どっちも「ある」ね！✨',
+          `${card.emoji} ${a}でも ${b}でも すごいね！`,
+          false
+        );
+        showToast(`💖「${card.text}」に どっちも「ある」ね！バッジをつけたよ✨`);
+      } else {
+        showToast('「どっちも！」バッジを外しました');
+      }
+    }
+
     function updateMeta(key, val) {
       const rec = currentRecord();
       rec[key] = val;
@@ -1872,14 +3045,11 @@
       const rec = currentRecord();
       const existing = rec.cards.find(c => c.presetId === presetId);
       if (existing) {
-        existing.zone = zone;
-        if (zone === 'AA') existing.moveWish = false;
-        justMovedId = existing.id;
-        saveState();
-        renderAll();
-        showToast(zone === 'AA' ? `🌱「${preset.text}」を いつも「ある」ね！へ移動しました` : `🌷「${preset.text}」を あたらしく「ある」ね！へ移動しました`);
+        if (existing.zone === zone) return;
+        moveCardZone(existing.id, zone);
         return;
       }
+      pushUndo();
       const card = {
         id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         presetId: preset.id,
@@ -1888,13 +3058,25 @@
         kana: preset.kana,
         zone,
         sticker: '',
-        moveWish: false
+        moveWish: false,
+        bothPlaces: false,
+        foundDate: shortToday(),
+        memo: ''
       };
       rec.cards.push(card);
       justMovedId = card.id;
       saveState();
       renderAll();
-      showToast(zone === 'AA' ? `🌱 いつも「ある」ね！に貼りました` : `🌷 あたらしく「ある」ね！に貼りました`);
+      playGentleSound('add');
+      const zi = getZoneInfo(zone, rec);
+      launchCelebration(
+        isPlaceMode(rec)
+          ? `${zi.heading} はっけん！`
+          : (zone === 'NA' ? '🌷 あたらしく「ある」ね！はっけん！' : '🌱 いつも「ある」ね！すてきだね！'),
+        `${card.emoji} ${appState.kidsMode && card.kana ? card.kana : card.text}`,
+        false
+      );
+      showToast(`${zi.heading} に貼りました`);
     }
 
     function addCustomCard(zone) {
@@ -1906,6 +3088,7 @@
         textEl.focus();
         return;
       }
+      pushUndo();
       const rec = currentRecord();
       const card = {
         id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
@@ -1914,7 +3097,10 @@
         kana: txt,
         zone,
         sticker: '',
-        moveWish: false
+        moveWish: false,
+        bothPlaces: false,
+        foundDate: shortToday(),
+        memo: ''
       };
       rec.cards.push(card);
       justMovedId = card.id;
@@ -1922,23 +3108,45 @@
       document.getElementById('dollHintBox').classList.remove('show');
       saveState();
       renderAll();
-      showToast(zone === 'AA' ? `🌱「${txt}」を いつも「ある」ね！に追加しました` : `🌷「${txt}」を あたらしく「ある」ね！に追加しました`);
+      playGentleSound('add');
+      const zi = getZoneInfo(zone, rec);
+      launchCelebration(
+        isPlaceMode(rec)
+          ? `${zi.heading} はっけん！`
+          : (zone === 'NA' ? '🌷 あたらしく「ある」ね！はっけん！' : '🌱 いつも「ある」ね！すてきだね！'),
+        `${card.emoji} ${txt}`,
+        false
+      );
+      showToast(`${zi.icon}「${txt}」を ${zi.heading} に追加しました`);
     }
 
     function moveCardZone(cardId, targetZone) {
       const rec = currentRecord();
       const card = rec.cards.find(c => c.id === cardId);
       if (!card || card.zone === targetZone) return;
+      pushUndo();
+      const placeMode = isPlaceMode(rec);
       const wasNA = card.zone === 'NA';
       card.zone = targetZone;
-      if (targetZone === 'AA') {
+      if (!placeMode && targetZone === 'AA') {
         card.moveWish = false;
         if (!card.sticker) card.sticker = '🌸';
+        if (wasNA) card.movedToAADate = shortToday();
       }
       justMovedId = card.id;
       saveState();
       renderAll();
-      if (wasNA && targetZone === 'AA') {
+      if (placeMode) {
+        const zi = getZoneInfo(targetZone, rec);
+        playGentleSound('add');
+        showToast(`${zi.icon}「${card.text}」を ${zi.heading} へ移しました`);
+      } else if (wasNA && targetZone === 'AA') {
+        playGentleSound('move');
+        launchCelebration(
+          '🎉 おひっこし せいこう！やったね！🌸',
+          `${card.emoji} 「${appState.kidsMode && card.kana ? card.kana : card.text}」が いつも「ある」ね！になったよ！`,
+          true
+        );
         showToast(`🎉 付箋のお引越し完了！「${card.text}」が いつも「ある」ね！になったよ🌸`);
       } else {
         showToast(`🌷「${card.text}」を あたらしく「ある」ね！へ移しました`);
@@ -1949,18 +3157,23 @@
       const rec = currentRecord();
       const card = rec.cards.find(c => c.id === cardId);
       if (!card) return;
+      pushUndo();
       card.moveWish = !card.moveWish;
       saveState();
       renderAll();
-      if (card.moveWish) showToast(`⭐「${card.text}」をお引越し目標にえらんだよ！`);
+      if (card.moveWish) {
+        playGentleSound('sticker');
+        showToast(`⭐「${card.text}」をお引越し目標にえらんだよ！`);
+      }
     }
 
     function removeCard(cardId) {
       const rec = currentRecord();
+      pushUndo();
       rec.cards = rec.cards.filter(c => c.id !== cardId);
       saveState();
       renderAll();
-      showToast('カードをボードから外しました');
+      showToast('カードをボードから外しました（↩ もどすで戻せます）');
     }
 
     function promoteQ1ToBoard() {
@@ -1971,21 +3184,33 @@
         document.getElementById('q1Input').focus();
         return;
       }
+      pushUndo();
+      const placeMode = isPlaceMode(rec);
+      const zi = getZoneInfo('NA', rec);
       const card = {
         id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        emoji: '🌷',
+        emoji: placeMode ? '🌼' : '🌷',
         text: txt,
         kana: txt,
         zone: 'NA',
         sticker: '⭐',
-        moveWish: false
+        moveWish: false,
+        bothPlaces: false,
+        foundDate: shortToday(),
+        memo: 'じぶんで選んだチャレンジ！'
       };
       rec.cards.push(card);
       justMovedId = card.id;
       rec.q1 = '';
       saveState();
       renderAll();
-      showToast(`🌷「${txt}」をあたらしく「ある」ね！に貼りました！`);
+      playGentleSound('add');
+      launchCelebration(
+        placeMode ? `${zi.heading} はっけん！` : '🌷 じぶんで選んだチャレンジ できたね！',
+        `${card.emoji} ${txt}`,
+        false
+      );
+      showToast(`${zi.icon}「${txt}」を ${zi.heading} に貼りました！`);
     }
 
     function selectHeartChip(name) {
@@ -1999,6 +3224,7 @@
 
     function generateWarmFeedback() {
       const rec = currentRecord();
+      const placeMode = isPlaceMode(rec);
       const aaCards = rec.cards.filter(c => c.zone === 'AA');
       const naCards = rec.cards.filter(c => c.zone === 'NA');
       const who = rec.childName ? `${rec.childName}は、` : '';
@@ -2012,7 +3238,20 @@
       const naText = naCards.slice(0, 2).map(c => `「${c.text}」`).join('や');
 
       let msg = '';
-      if (aaText && naText) {
+      if (placeMode) {
+        const { a, b } = getPlaceLabels(rec);
+        const bothCards = rec.cards.filter(c => c.bothPlaces);
+        const bothSuffix = bothCards.length > 0
+          ? `とくに「${bothCards[0].text}」はどっちの場所でも発揮されていて素敵ですね！`
+          : '';
+        if (aaText && naText) {
+          msg = `${who}${a}での${aaText}、${b}での${naText}という素敵な姿が見つかりました！${bothSuffix}それって、${heart}が大きく育っているってことですね。`;
+        } else if (aaText) {
+          msg = `${who}${a}で${aaText}という素敵な姿が見られました！${bothSuffix}${a}が安心して力を出せる基地になっていて、${heart}がしっかり育っていますね。`;
+        } else {
+          msg = `${who}${b}で${naText}という素晴らしい姿が見られました！${bothSuffix}${b}でたくさんのエネルギーを使って発揮した「ある」であり、${heart}が大きく育っていますね。`;
+        }
+      } else if (aaText && naText) {
         msg = `${who}いつもできている${aaText}に加えて、新しく${naText}という素敵な姿がありました！それって、${heart}が大きく育っているってことですね。`;
       } else if (naText) {
         msg = `${who}新しく${naText}という素晴らしい姿が見られました！それって、${heart}が芽生えているってことですね。これからも一緒に喜びを見つけていきましょう。`;
@@ -2046,22 +3285,133 @@
       const rec = currentRecord();
       const card = rec.cards.find(c => c.id === stickerTargetId);
       if (card) {
+        pushUndo();
         card.sticker = icon;
         saveState();
         renderAll();
+        if (icon) playGentleSound('sticker');
         showToast(icon ? `${icon} ごほうびシールをはったよ！` : 'シールを外しました');
       }
       closeModal('stickerModal');
     }
 
-    /* Record Management */
+    /* Card Edit & Episode / Anshin-Hint Memo Modal */
+    function openEditCardModal(cardId, focusMemo = false) {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === cardId);
+      if (!card) return;
+      editTargetCardId = cardId;
+      const placeMode = isPlaceMode(rec);
+      const emSel = document.getElementById('editCardEmoji');
+      if (emSel) {
+        if (![...emSel.options].some(o => o.value === card.emoji)) {
+          const opt = document.createElement('option');
+          opt.value = card.emoji;
+          opt.textContent = card.emoji;
+          emSel.appendChild(opt);
+        }
+        emSel.value = card.emoji || '🌟';
+      }
+      document.getElementById('editCardText').value = card.text || '';
+      document.getElementById('editCardDate').value = card.foundDate || shortToday();
+      const memoEl = document.getElementById('editCardMemo');
+      memoEl.value = card.memo || '';
+
+      const titleEl = document.getElementById('uiEditModalTitle');
+      const memoLbl = document.getElementById('uiEditMemoLabel');
+      const bothRow = document.getElementById('editBothPlacesRow');
+      const bothChk = document.getElementById('editCardBothPlaces');
+      if (placeMode) {
+        if (titleEl) titleEl.textContent = '✏️ カード編集 ＆ あんしんのヒントメモ';
+        if (memoLbl) memoLbl.textContent = '💡 どんなときできた？（あんしんのヒント）';
+        memoEl.placeholder = '例：好きな音楽がかかっているとき／見通しを絵で見たあと／安心できる先生のそばでできた！';
+        if (bothRow) bothRow.style.display = 'block';
+        if (bothChk) bothChk.checked = !!card.bothPlaces;
+      } else {
+        if (titleEl) titleEl.textContent = '✏️ カードをなおす ＆ ひとことエピソードメモ';
+        if (memoLbl) memoLbl.textContent = '📝 ひとことエピソードメモ（どんなときできた？／あんしんのヒント・可愛い言葉など）';
+        memoEl.placeholder = '例：泣いていたお友だちに『だいじょうぶ？』とそっとティッシュを差し出していた！';
+        if (bothRow) bothRow.style.display = 'none';
+      }
+
+      checkEditDollTest(card.text || '');
+      openModal('editCardModal');
+      if (focusMemo) {
+        setTimeout(() => memoEl.focus(), 60);
+      }
+    }
+
+    function saveCardEdit() {
+      const rec = currentRecord();
+      const card = rec.cards.find(c => c.id === editTargetCardId);
+      if (!card) return;
+      const newText = document.getElementById('editCardText').value.trim();
+      if (!newText) {
+        showToast('カードの言葉を入力してください');
+        document.getElementById('editCardText').focus();
+        return;
+      }
+      pushUndo();
+      const textChanged = newText !== card.text;
+      card.emoji = document.getElementById('editCardEmoji').value || card.emoji || '🌟';
+      card.text = newText;
+      if (textChanged) card.kana = newText;
+      card.foundDate = document.getElementById('editCardDate').value.trim();
+      card.memo = document.getElementById('editCardMemo').value.trim();
+      if (isPlaceMode(rec)) {
+        const bothChk = document.getElementById('editCardBothPlaces');
+        if (bothChk) card.bothPlaces = !!bothChk.checked;
+      }
+      saveState();
+      renderAll();
+      closeModal('editCardModal');
+      showToast(isPlaceMode(rec) ? '💡 あんしんのヒントメモとカードを保存しました' : '✏️ カードとひとことメモを保存しました');
+    }
+
+    /* Record Management, Carryover & Growth Timeline */
     function createNewRecord() {
-      const rec = createBlankRecord('');
+      const cur = currentRecord();
+      pushUndo();
+      const rec = createBlankRecord('', {
+        mode: cur.mode,
+        placeA: cur.placeA,
+        placeB: cur.placeB
+      });
       appState.records.unshift(rec);
       appState.activeId = rec.id;
       saveState();
       renderAll();
-      showToast('あたらしい「あるある発見ボード」をつくりました');
+      showToast('あたらしい白紙の「あるある発見ボード」をつくりました');
+    }
+
+    function createCarryoverRecord() {
+      const prev = currentRecord();
+      pushUndo();
+      const carriedCards = prev.cards.map((c, idx) => ({
+        ...c,
+        id: 'c_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 4)
+      }));
+      const nextRec = {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        childName: prev.childName || '',
+        dateLabel: todayLabel(),
+        mode: prev.mode === 'place' ? 'place' : 'timeline',
+        placeA: typeof prev.placeA === 'string' ? prev.placeA : 'おうち',
+        placeB: typeof prev.placeB === 'string' ? prev.placeB : 'えん',
+        cards: carriedCards,
+        heartName: prev.heartName || 'やさしい心（ハート）',
+        feedbackMsg: '',
+        q1: prev.q1 || '',
+        q2: prev.q2 || ''
+      };
+      appState.records.unshift(nextRec);
+      appState.activeId = nextRec.id;
+      saveState();
+      renderAll();
+      playGentleSound('add');
+      showToast(nextRec.mode === 'place'
+        ? `📅「${prev.childName || '前回シート'}」のカードを引き継いで新しいシートを作りました！`
+        : `📅「${prev.childName || '前回シート'}」のカードを引き継いで新しいシートを作りました！お引越しを楽しもう🌸`);
     }
 
     function switchRecord(id) {
@@ -2071,16 +3421,34 @@
     }
 
     function loadSampleBoard() {
+      const cur = currentRecord();
+      pushUndo();
+      if (isPlaceMode(cur)) {
+        const samplePlace = createSamplePlaceRecord();
+        appState.records.unshift(samplePlace);
+        appState.activeId = samplePlace.id;
+        saveState();
+        renderAll();
+        playGentleSound('move');
+        launchCelebration('✨ ばしょで発見サンプルを読み込みました！', 'おうち × えんの『ある』と どっちも！バッジ・あんしんのヒントを体験できるよ🌸', false);
+        showToast('✨「おうち × えん」のサンプルシートを読み込みました！');
+        return;
+      }
+      const prevSample = createSamplePrevRecord();
       const sample = createSampleRecord();
+      appState.records.unshift(prevSample);
       appState.records.unshift(sample);
       appState.activeId = sample.id;
       saveState();
       renderAll();
-      showToast('✨ スライド8の面談・おうち実践サンプルを読み込みました！');
+      playGentleSound('move');
+      launchCelebration('✨ サンプル体験を読み込みました！', '先月と今月の2シート入り！「📈 せいちょうのあゆみ」で比較もできるよ🌸', false);
+      showToast('✨ 先月・今月の2シート入りサンプルを読み込みました！');
     }
 
     function confirmResetBoard() {
       const rec = currentRecord();
+      pushUndo();
       rec.cards = [];
       rec.feedbackMsg = '';
       rec.q1 = '';
@@ -2088,7 +3456,127 @@
       saveState();
       closeModal('resetModal');
       renderAll();
-      showToast('ボードを白紙に戻しました');
+      showToast('ボードを白紙に戻しました（↩ もどすで復元できます）');
+    }
+
+    function openGrowthModal() {
+      renderGrowthModal();
+      openModal('growthModal');
+    }
+
+    function setGrowthFilter(mode) {
+      growthFilter = mode;
+      renderGrowthModal();
+    }
+
+    function deleteRecordById(recId) {
+      if (appState.records.length <= 1) {
+        showToast('最後の1シートは削除できません（リセットをご利用ください）');
+        return;
+      }
+      pushUndo();
+      appState.records = appState.records.filter(r => r.id !== recId);
+      if (appState.activeId === recId) {
+        appState.activeId = appState.records[0].id;
+      }
+      saveState();
+      renderAll();
+      renderGrowthModal();
+      showToast('シートを削除しました（↩ もどすで復元できます）');
+    }
+
+    function renderGrowthModal() {
+      const cur = currentRecord();
+      const curName = (cur.childName || '').trim();
+      const btnAll = document.getElementById('btnGrowthFilterAll');
+      const btnChild = document.getElementById('btnGrowthFilterChild');
+      if (btnAll && btnChild) {
+        btnAll.style.background = growthFilter === 'all' ? '#fef3c7' : '#ffffff';
+        btnAll.style.borderColor = growthFilter === 'all' ? '#f59e0b' : '#e7d5be';
+        btnChild.style.background = growthFilter === 'current' ? '#fef3c7' : '#ffffff';
+        btnChild.style.borderColor = growthFilter === 'current' ? '#f59e0b' : '#e7d5be';
+        btnChild.disabled = !curName;
+        if (!curName && growthFilter === 'current') growthFilter = 'all';
+      }
+
+      const list = growthFilter === 'current' && curName
+        ? appState.records.filter(r => (r.childName || '').trim() === curName)
+        : appState.records;
+
+      const totalAA = list.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'AA').length, 0);
+      const totalNA = list.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'NA').length, 0);
+      const totalMoved = list.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'AA' && c.movedToAADate).length, 0);
+
+      document.getElementById('growthSummaryStrip').innerHTML = `
+        <div class="growth-kpi">
+          <div class="growth-kpi-num" style="color:#15803d;">🌱 ${totalAA}</div>
+          <div class="growth-kpi-lbl">いつも「ある」ね！の累計（${list.length}シート）</div>
+        </div>
+        <div class="growth-kpi">
+          <div class="growth-kpi-num" style="color:#be123c;">🌷 ${totalNA}</div>
+          <div class="growth-kpi-lbl">あたらしく「ある」ね！の累計</div>
+        </div>
+        <div class="growth-kpi">
+          <div class="growth-kpi-num" style="color:#b45309;">🏡 ${totalMoved}</div>
+          <div class="growth-kpi-lbl">お引越し達成バッジの累計</div>
+        </div>
+      `;
+
+      const maxCards = Math.max(6, ...list.map(r => r.cards.length));
+      const container = document.getElementById('growthTimelineList');
+      if (list.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:#78716c;padding:20px;font-weight:700;">表示できるシートがありません</div>';
+        return;
+      }
+
+      container.innerHTML = list.map((r, i) => {
+        const nr = normalizeRecord(r);
+        const rPlace = nr.mode === 'place';
+        const { a: rA, b: rB } = getPlaceLabels(nr);
+        const aaCnt = nr.cards.filter(c => c.zone === 'AA').length;
+        const naCnt = nr.cards.filter(c => c.zone === 'NA').length;
+        const mvCnt = nr.cards.filter(c => c.zone === 'AA' && c.movedToAADate).length;
+        const bothCnt = nr.cards.filter(c => c.bothPlaces).length;
+        const aaPct = (aaCnt / maxCards) * 100;
+        const naPct = (naCnt / maxCards) * 100;
+        const isActive = nr.id === appState.activeId;
+        const sampleCards = nr.cards.slice(0, 6).map(c =>
+          `<span class="card-meta-chip" style="background:${c.zone === 'AA' ? '#f0fdf4' : '#fff1f2'};border-color:${c.zone === 'AA' ? '#86efac' : '#fda4af'};color:${c.zone === 'AA' ? '#14532d' : '#881337'};">${escapeHtml(c.emoji)} ${escapeHtml(c.text)}${rPlace && c.bothPlaces ? ' 💖' : ''}</span>`
+        ).join('');
+
+        return `
+          <div class="growth-rec-card ${isActive ? 'active-rec' : ''}">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${isActive ? '<span class="card-meta-chip" style="background:#f43f5e;color:#fff;border-color:#f43f5e;">表示中</span>' : ''}
+                ${rPlace ? `<span class="card-meta-chip" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">🏡 ${escapeHtml(rA)}×${escapeHtml(rB)}</span>` : ''}
+                <strong style="font-size:14px;color:#1c1917;">${escapeHtml(nr.childName || `シート${i + 1}`)}</strong>
+                <span style="font-size:12px;font-weight:800;color:#78716c;">📅 ${escapeHtml(nr.dateLabel || '日付未設定')}</span>
+                ${nr.heartName ? `<span class="card-meta-chip" style="background:#fdf2f8;border-color:#f9a8d4;color:#9d174d;">💖 ${escapeHtml(nr.heartName)}</span>` : ''}
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${!isActive ? `<button type="button" class="pill-btn" style="padding:4px 10px;font-size:11.5px;" onclick="switchRecord('${nr.id}'); closeModal('growthModal');">ひらく ➔</button>` : ''}
+                ${appState.records.length > 1 ? `<button type="button" class="pill-btn danger" style="padding:4px 9px;font-size:11.5px;" onclick="deleteRecordById('${nr.id}')">🗑️ 削除</button>` : ''}
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;flex-wrap:wrap;">
+              <span style="color:#15803d;">${rPlace ? `🏡 ${escapeHtml(rA)}` : '🌱 いつも'} ${aaCnt}</span>
+              <span style="color:#be123c;">${rPlace ? `🌼 ${escapeHtml(rB)}` : '🌷 あたらしく'} ${naCnt}</span>
+              ${!rPlace && mvCnt > 0 ? `<span style="color:#b45309;">🏡 お引越し ${mvCnt}</span>` : ''}
+              ${rPlace && bothCnt > 0 ? `<span style="color:#9d174d;">💖 どっちも ${bothCnt}</span>` : ''}
+            </div>
+
+            <div class="growth-bar-track" aria-label="${rPlace ? `${escapeHtml(rA)} ${aaCnt}枚・${escapeHtml(rB)} ${naCnt}枚` : `いつも ${aaCnt}枚・あたらしく ${naCnt}枚`}">
+              <div class="growth-bar-aa" style="width:${aaPct.toFixed(1)}%;"></div>
+              <div class="growth-bar-na" style="width:${naPct.toFixed(1)}%;"></div>
+            </div>
+
+            ${sampleCards ? `<div style="display:flex;flex-wrap:wrap;gap:4px;">${sampleCards}${nr.cards.length > 6 ? `<span class="card-meta-chip">ほか +${nr.cards.length - 6}まい</span>` : ''}</div>` : ''}
+            ${nr.feedbackMsg ? `<div style="font-size:11.8px;color:#44403c;background:#fffcf5;border:1px solid #f0dec8;border-radius:10px;padding:6px 9px;">💌 ${escapeHtml(nr.feedbackMsg)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
     }
 
     function exportJson() {
@@ -2115,7 +3603,7 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed && Array.isArray(parsed.records) && parsed.records.length > 0) {
-            appState = parsed;
+            appState = normalizeState(parsed);
             saveState();
             renderAll();
             showToast('📂 記録データを読み込みました');
@@ -2166,6 +3654,14 @@
 
     // Touch long-press drag (iPad Safari friendly)
     let touchState = null;
+    let lastTouchDragAt = 0;
+
+    function handleCardMemoClick(cardId) {
+      if (childViewMode) return;
+      if (Date.now() - lastTouchDragAt < 400) return;
+      openEditCardModal(cardId, true);
+    }
+
     function bindTouchDrag(el, payload, labelText) {
       el.addEventListener('touchstart', (e) => {
         if (e.target.closest('button')) return;
@@ -2206,6 +3702,7 @@
       if (!touchState) return;
       clearTimeout(touchState.timer);
       if (touchState.active) {
+        lastTouchDragAt = Date.now();
         const t = e.changedTouches[0];
         if (touchState.ghost) touchState.ghost.remove();
         document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
@@ -2250,6 +3747,8 @@
 
     function buildPrintSheetHtml(mode) {
       const rec = currentRecord();
+      const placeMode = isPlaceMode(rec);
+      const { a: placeA, b: placeB } = getPlaceLabels(rec);
       const isBlank = mode === 'blank';
       const aaCards = rec.cards.filter(c => c.zone === 'AA');
       const naCards = rec.cards.filter(c => c.zone === 'NA');
@@ -2264,9 +3763,12 @@
           return `<div class="a4-blank-note">（まだカードがありません）</div>`;
         }
         return `<div class="a4-card-list">${cards.map(c => `
-          <div class="a4-card">
+          <div class="a4-card" ${placeMode && c.bothPlaces ? 'style="border-color:#f9a8d4;background:#fdf2f8;"' : ''}>
             <span style="font-size:17px;line-height:1.1;">${escapeHtml(c.emoji)}</span>
-            <span style="flex:1;">${cardText(c)}</span>
+            <div style="flex:1;">
+              <div>${cardText(c)}${!placeMode && c.movedToAADate ? ' <span style="font-size:10px;color:#b45309;">🏡</span>' : ''}${placeMode && c.bothPlaces ? ' <span style="font-size:9.5px;color:#9d174d;background:#fce7f3;border:1px solid #f472b6;border-radius:999px;padding:0 5px;">💖どっちも！</span>' : ''}</div>
+              ${c.memo ? `<div style="font-size:10px;font-weight:700;color:#57534e;margin-top:2px;">${placeMode ? '💡 ' : '📝 '}${escapeHtml(c.memo)}</div>` : ''}
+            </div>
             ${c.sticker ? `<span style="font-size:15px;">${escapeHtml(c.sticker)}</span>` : ''}
           </div>
         `).join('')}</div>`;
@@ -2275,6 +3777,26 @@
       const nameDisp = isBlank ? '＿＿＿＿＿＿＿＿＿＿' : escapeHtml(rec.childName || '＿＿＿＿＿＿');
       const dateDisp = isBlank ? '202＿年 ＿月 ＿日' : escapeHtml(rec.dateLabel || todayLabel());
       const heartDisp = isBlank ? '＿＿＿＿＿＿＿＿＿＿' : escapeHtml(rec.heartName || 'すてきな心（ハート）');
+
+      const leftTag = placeMode ? `🏡 ${escapeHtml(placeA)}で「ある」ね！` : '🌱 いつも「ある」ね！';
+      const rightTag = placeMode ? `🌼 ${escapeHtml(placeB)}で「ある」ね！` : '🌷 あたらしく「ある」ね！';
+      const leftBlank = placeMode ? `${escapeHtml(placeA)}で見つけた「ある」の付箋をはろう！` : 'まえから ずっとできていること の 付箋をはろう！';
+      const rightBlank = placeMode ? `${escapeHtml(placeB)}で見つけた「ある」の付箋をはろう！` : 'あたらしく できるようになったこと の 付箋をはろう！';
+
+      const centerBridgeHtml = placeMode
+        ? `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+            <svg width="34" height="32" viewBox="0 0 44 40">
+              <path d="M22 35 C22 35 6 25 6 14 C6 8.5 10.5 5 15.5 5 C18.8 5 21 6.8 22 9 C23 6.8 25.2 5 28.5 5 C33.5 5 38 8.5 38 14 C38 25 22 35 22 35 Z" fill="#f472b6" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" />
+            </svg>
+            <span style="font-size:9px;font-weight:900;color:#9d174d;text-align:center;">どっちも<br />あるね</span>
+          </div>`
+        : `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+            <svg width="38" height="30" viewBox="0 0 46 34">
+              <path d="M 40 24 Q 23 6 8 18" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <path d="M 15 10 L 6 19 L 17 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span style="font-size:9px;font-weight:900;color:#b45309;text-align:center;">お引越し</span>
+          </div>`;
 
       return `
         <div class="a4-sheet">
@@ -2285,7 +3807,7 @@
                 <path d="M16 18 C16 14 21 14 20 18 C19 14 24 14 24 18 C24 22 20 25 20 25 C20 25 16 22 16 18 Z" fill="#f43f5e" />
                 <line x1="30" y1="30" x2="42" y2="42" stroke="#b45309" stroke-width="5" stroke-linecap="round" />
               </svg>
-              <div class="a4-title">あるある発見シート</div>
+              <div class="a4-title">${placeMode ? 'あるある発見シート（ばしょで発見）' : 'あるある発見シート'}</div>
               <span style="font-size:20px;">💖✨</span>
             </div>
             <div class="a4-meta">
@@ -2296,33 +3818,33 @@
 
           <div class="a4-zones">
             <div class="a4-zone aa">
-              <div class="a4-zone-tag">🌱 いつも「ある」ね！</div>
-              ${renderZoneBody(aaCards, 'まえから ずっとできていること の 付箋をはろう！')}
+              <div class="a4-zone-tag">${leftTag}</div>
+              ${renderZoneBody(aaCards, leftBlank)}
             </div>
 
-            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
-              <svg width="38" height="30" viewBox="0 0 46 34">
-                <path d="M 40 24 Q 23 6 8 18" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-                <path d="M 15 10 L 6 19 L 17 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span style="font-size:9px;font-weight:900;color:#b45309;text-align:center;">お引越し</span>
-            </div>
+            ${centerBridgeHtml}
 
             <div class="a4-zone na">
-              <div class="a4-zone-tag">🌷 あたらしく「ある」ね！</div>
-              ${renderZoneBody(naCards, 'あたらしく できるようになったこと の 付箋をはろう！')}
+              <div class="a4-zone-tag">${rightTag}</div>
+              ${renderZoneBody(naCards, rightBlank)}
             </div>
           </div>
 
           <div class="a4-heart-bar">
             <span>💖「それって、<strong>${heartDisp}</strong> があるってことだね！」</span>
-            <span style="font-size:11.5px;color:#78716c;">おやこの問いかけ：①つぎは何が入れられる？ ②どうすると入るかな？ ③どれが「いつも」に入ると嬉しい？</span>
+            <span style="font-size:11.5px;color:#78716c;">${placeMode ? 'おやこの問いかけ：①どんなときできた？ ②どうするとホッとできる？ ③どっちもできたね！' : 'おやこの問いかけ：①つぎは何が入れられる？ ②どうすると入るかな？ ③どれが「いつも」に入ると嬉しい？'}</span>
           </div>
 
           ${(!isBlank && (rec.feedbackMsg || rec.q2)) ? `
             <div class="a4-msg-box">
               ${rec.feedbackMsg ? `<div><strong>💌 あったかメッセージ：</strong>${escapeHtml(rec.feedbackMsg)}</div>` : ''}
               ${rec.q2 ? `<div style="margin-top:3px;"><strong>🛠️ 工夫の作戦メモ：</strong>${escapeHtml(rec.q2)}</div>` : ''}
+            </div>
+          ` : ''}
+
+          ${placeMode ? `
+            <div style="font-size:10px;font-weight:700;color:#57534e;text-align:center;line-height:1.45;">
+              ※ えんやおそとで『ある』を出すために、子どもはたくさんのエネルギーを使っています。おうちで見られないときは、おうちがホッと休める『あんしん基地』になっている証拠でもありますよ。
             </div>
           ` : ''}
 
@@ -2361,9 +3883,129 @@
     function renderRecordSelect() {
       const sel = document.getElementById('recordSelect');
       sel.innerHTML = appState.records.map((r, i) => {
-        const label = (r.childName || `シート${i + 1}`) + (r.dateLabel ? ` (${r.dateLabel})` : '');
-        return `<option value="${escapeHtml(r.id)}" ${r.id === appState.activeId ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+        const nr = normalizeRecord(r);
+        const modeTag = nr.mode === 'place' ? ' [ばしょ]' : '';
+        const label = (nr.childName || `シート${i + 1}`) + modeTag + (nr.dateLabel ? ` (${nr.dateLabel})` : '');
+        return `<option value="${escapeHtml(nr.id)}" ${nr.id === appState.activeId ? 'selected' : ''}>${escapeHtml(label)}</option>`;
       }).join('');
+    }
+
+    function renderPlacePresets() {
+      const rec = currentRecord();
+      const box = document.getElementById('placePresetList');
+      if (!box) return;
+      const curA = (rec.placeA || '').trim();
+      const curB = (rec.placeB || '').trim();
+      box.innerHTML = PLACE_PRESETS.map(pr => {
+        const active = curA === pr.a && curB === pr.b;
+        return `<button type="button" class="place-preset-btn ${active ? 'active' : ''}" onclick="selectPlacePreset('${pr.a}', '${pr.b}')">${escapeHtml(pr.a)} × ${escapeHtml(pr.b)}</button>`;
+      }).join('');
+    }
+
+    function renderDynamicModeText() {
+      const rec = currentRecord();
+      const k = appState.kidsMode;
+      const placeMode = isPlaceMode(rec);
+      const { a: placeA, b: placeB } = getPlaceLabels(rec);
+      const zAA = getZoneInfo('AA', rec);
+      const zNA = getZoneInfo('NA', rec);
+
+      const tabTimeline = document.getElementById('tabModeTimeline');
+      const tabPlace = document.getElementById('tabModePlace');
+      if (tabTimeline && tabPlace) {
+        tabTimeline.classList.toggle('active', !placeMode);
+        tabTimeline.setAttribute('aria-selected', String(!placeMode));
+        tabPlace.classList.toggle('active', placeMode);
+        tabPlace.setAttribute('aria-selected', String(placeMode));
+        tabPlace.textContent = k ? '🏡 ばしょで はっけん' : '🏡 ばしょで発見';
+      }
+
+      const descBadge = document.getElementById('uiModeDescBadge');
+      if (descBadge) {
+        descBadge.textContent = placeMode
+          ? (k ? '2つの ばしょの「ある」を ならべて たのしもう！' : '2つの場所の「ある」を並べて見つけよう！')
+          : (k ? '「いつも」と「あたらしく」の 2わくで よろこぼう！' : '「まえから」と「あたらしく」の2枠でよろこぼう！');
+      }
+
+      const pickerBar = document.getElementById('placePickerBar');
+      if (pickerBar) pickerBar.classList.toggle('show', placeMode);
+
+      const guideEl = document.getElementById('placeGentleGuide');
+      if (guideEl) guideEl.classList.toggle('show', placeMode);
+
+      const childBanner = document.getElementById('childViewBannerText');
+      if (childBanner) {
+        childBanner.textContent = placeMode
+          ? '👀 いっしょに見るモード中！（消えちゃうボタンをロックしているよ🌸 シール貼り・「どっちも！」は押せるよ）'
+          : '👀 いっしょに見るモード中！（消えちゃうボタンをロックしているよ🌸 シール貼り・お引越しはできるよ）';
+      }
+
+      document.getElementById('uiBoardHint').textContent = placeMode
+        ? (k ? `「${placeA}」と「${placeB}」で みつけた いいところを ならべて よろこぼう！` : `「${placeA}」と「${placeB}」の2枠で「ある」を並べて、100%喜びましょう！`)
+        : (k ? '「できた！」「がんばってる！」の 2つのおへやで いっぱい よろこぼう！' : '「ある（できた・やろうとしている）」2枠だけを見て、100%喜びましょう！');
+
+      document.getElementById('uiZoneAA').textContent = zAA.heading;
+      document.getElementById('uiZoneAASub').textContent = placeMode
+        ? (k ? `${placeA}で みつけた すごいところ！` : `${placeA}で見つけた「ある（できた・やろうとしている）」`)
+        : (k ? 'まえから ずっと できている すごいところ' : 'まえからずっと続けている良さ・強み【AA】');
+
+      document.getElementById('uiZoneNA').textContent = zNA.heading;
+      document.getElementById('uiZoneNASub').textContent = placeMode
+        ? (k ? `${placeB}で みつけた すごいところ！` : `${placeB}で見つけた「ある（できた・やろうとしている）」`)
+        : (k ? 'あたらしく できた！がんばった！' : '新しく芽生えた行動・自発的なチャレンジ【NA】');
+
+      const bridge = document.getElementById('moveBridge');
+      const arrowSvg = document.getElementById('moveBridgeArrowSvg');
+      const heartSvg = document.getElementById('moveBridgeHeartSvg');
+      const moveLbl = document.getElementById('uiMoveLabel');
+      if (bridge) bridge.classList.toggle('place-mode', placeMode);
+      if (arrowSvg) arrowSvg.style.display = placeMode ? 'none' : 'block';
+      if (heartSvg) heartSvg.style.display = placeMode ? 'block' : 'none';
+      if (moveLbl) {
+        moveLbl.innerHTML = placeMode ? 'どっちも<br />あるね' : (k ? 'おひっこし' : '付箋の<br />お引越し');
+      }
+
+      const btnAddAA = document.getElementById('btnCustomAddAA');
+      const btnAddNA = document.getElementById('btnCustomAddNA');
+      if (btnAddAA) btnAddAA.textContent = zAA.addBtn;
+      if (btnAddNA) btnAddNA.textContent = zNA.addBtn;
+
+      const aaCnt = rec.cards.filter(c => c.zone === 'AA').length;
+      const naCnt = rec.cards.filter(c => c.zone === 'NA').length;
+      const bothCnt = rec.cards.filter(c => c.bothPlaces).length;
+      document.getElementById('aaCountBadge').textContent = `${zAA.icon} ${zAA.short} ${aaCnt}まい`;
+      document.getElementById('naCountBadge').textContent = `${zNA.icon} ${zNA.short} ${naCnt}まい`;
+      const bothPill = document.getElementById('bothCountBadge');
+      if (bothPill) {
+        bothPill.style.display = placeMode && bothCnt > 0 ? 'inline-flex' : 'none';
+        bothPill.textContent = `💖 どっちも ${bothCnt}まい`;
+      }
+
+      // Questions Panel wording per mode
+      const q1K = document.getElementById('uiQ1Kicker');
+      const q1P = document.getElementById('uiQ1');
+      const q1Btn = document.getElementById('uiQ1Btn');
+      const q2K = document.getElementById('uiQ2Kicker');
+      const q2P = document.getElementById('uiQ2');
+      const q3K = document.getElementById('uiQ3Kicker');
+      const q3P = document.getElementById('uiQ3');
+      if (placeMode) {
+        if (q1K) q1K.textContent = '① ばしょの『ある』をみつけよう';
+        if (q1P) q1P.textContent = `「${placeA}や${placeB}で、つぎはどんな『ある』がみつかるかなぁ？」`;
+        if (q1Btn) q1Btn.textContent = `🌼 できた！${placeB}の枠へ追加`;
+        if (q2K) q2K.textContent = '② あんしんの工夫・作戦会議';
+        if (q2P) q2P.textContent = `「どうすると、${placeA}や${placeB}でも ホッと『ある』が出せるかな？」`;
+        if (q3K) q3K.textContent = '③ どっちも『ある』ね！コレクション';
+        if (q3P) q3P.textContent = `「${placeA}でも${placeB}でも できたことはどれかな？」`;
+      } else {
+        if (q1K) q1K.textContent = '① 新行動の創出';
+        if (q1P) q1P.textContent = '「つぎは『あたらしくあるね！』に何がいれられるかなぁ？」';
+        if (q1Btn) q1Btn.textContent = '🌷 できた！右枠へカード追加';
+        if (q2K) q2K.textContent = '② 環境・工夫の作戦会議';
+        if (q2P) q2P.textContent = '「どうすると、◇◇が入ってくるかな？」';
+        if (q3K) q3K.textContent = '③ 付箋のお引越し';
+        if (q3P) q3P.textContent = '「どれが『いつも“ある”ね！』に入ると嬉しい？」';
+      }
     }
 
     function renderHeartChips() {
@@ -2373,19 +4015,82 @@
       `).join('');
     }
 
+    function renderFlowerGarden() {
+      const rec = currentRecord();
+      const k = appState.kidsMode;
+      const placeMode = isPlaceMode(rec);
+      const { a: placeA, b: placeB } = getPlaceLabels(rec);
+      const el = document.getElementById('flowerGardenBar');
+      if (!el) return;
+
+      const aaCards = rec.cards.filter(c => c.zone === 'AA');
+      const naCards = rec.cards.filter(c => c.zone === 'NA');
+      const total = aaCards.length + naCards.length;
+      const movedCnt = aaCards.filter(c => c.movedToAADate).length;
+      const bothCnt = rec.cards.filter(c => c.bothPlaces).length;
+      const starCnt = placeMode ? bothCnt : movedCnt;
+
+      let skyBadge = '🌱 たねまきタイム';
+      if (total >= 8 || starCnt >= 3) skyBadge = '🌈 にじの おはなばたけ！';
+      else if (total >= 5 || starCnt >= 2) skyBadge = '🦋 ちょうちょが あそびにきたよ！';
+      else if (total >= 3) skyBadge = '☀️ おひさま ぽかぽか！';
+      else if (total >= 1) skyBadge = '🌿 めが でたよ！';
+
+      const emptyMsg = placeMode
+        ? (k ? '🌱 カードを はると ここに おはなが いっぱい さくよ！' : '🌱 カードを貼るたびにここにお花が咲いていきます（「どっちも！」を押すとキラキラのお花になるよ✨）')
+        : (k ? '🌱 カードを はると ここに おはなが いっぱい さくよ！' : '🌱 カードを貼るたびにここにお花が咲いていきます（お引越しするとキラキラのお花になるよ✨）');
+
+      const flowersHtml = total === 0
+        ? `<span style="font-size:12px;font-weight:800;color:#57534e;padding:4px 2px;">${emptyMsg}</span>`
+        : [
+            ...aaCards.map(c => {
+              const sparkle = placeMode ? c.bothPlaces : c.movedToAADate;
+              const bloomIcon = placeMode ? (c.bothPlaces ? '💐' : '🌸') : (c.movedToAADate ? '🌻' : '🌸');
+              const tip = placeMode ? `${placeA}で「ある」ね：${c.text}` : `いつも「ある」ね：${c.text}`;
+              return `<span class="garden-bloom ${sparkle ? 'moved-star' : ''}" title="${escapeHtml(tip)}">${bloomIcon}</span>`;
+            }),
+            ...naCards.map(c => {
+              const sparkle = placeMode && c.bothPlaces;
+              const bloomIcon = placeMode && c.bothPlaces ? '💐' : '🌷';
+              const tip = placeMode ? `${placeB}で「ある」ね：${c.text}` : `あたらしく「ある」ね：${c.text}`;
+              return `<span class="garden-bloom ${sparkle ? 'moved-star' : ''}" title="${escapeHtml(tip)}">${bloomIcon}</span>`;
+            })
+          ].join('');
+
+      const extraStat = placeMode
+        ? (bothCnt > 0 ? ` ／ 💖どっちも ${bothCnt}こ` : '')
+        : (movedCnt > 0 ? ` ／ 🏡おひっこし ${movedCnt}こ` : '');
+
+      el.innerHTML = `
+        <div class="garden-top">
+          <span>🌼 ${k ? 'あるあるの おはなばたけ' : 'あるあるのお花ばたけ（成長メーター）'}：ぜんぶで <strong>${total}こ</strong>${extraStat}</span>
+          <span class="garden-sky-stage">${skyBadge}</span>
+        </div>
+        <div class="garden-flowers">${flowersHtml}</div>
+      `;
+    }
+
     function renderZoneCards(zone) {
       const rec = currentRecord();
       const k = appState.kidsMode;
+      const placeMode = isPlaceMode(rec);
+      const { a: placeA, b: placeB } = getPlaceLabels(rec);
       const cards = rec.cards.filter(c => c.zone === zone);
       const stack = document.getElementById('stack-' + zone);
 
       if (cards.length === 0) {
+        const emptyIcon = placeMode ? (zone === 'AA' ? '🏡' : '🌼') : (zone === 'AA' ? '🌱' : '🌷');
+        const emptyText = placeMode
+          ? (zone === 'AA'
+              ? (k ? `${placeA}で みつけた カードを ここに はろう！` : `${placeA}で見つけた「ある（できた・やろうとしている）」をここに貼ります`)
+              : (k ? `${placeB}で みつけた カードを ここに はろう！` : `${placeB}で見つけた「ある（できた・やろうとしている）」をここに貼ります`))
+          : (zone === 'AA'
+              ? (k ? 'まえから ずっとできている カードを ここに はろう！' : '以前からずっと続けている良さ・強み【AA】をここに貼ります')
+              : (k ? 'あたらしく できた カードを ここに はろう！' : '新しくできるようになった行動・チャレンジ【NA】をここに貼ります'));
         stack.innerHTML = `
           <div class="empty-hint">
-            <div style="font-size:26px;margin-bottom:4px;">${zone === 'AA' ? '🌱' : '🌷'}</div>
-            <div>${zone === 'AA'
-              ? (k ? 'まえから ずっとできている カードを ここに はろう！' : '以前からずっと続けている良さ・強み【AA】をここに貼ります')
-              : (k ? 'あたらしく できた カードを ここに はろう！' : '新しくできるようになった行動・チャレンジ【NA】をここに貼ります')}</div>
+            <div style="font-size:26px;margin-bottom:4px;">${emptyIcon}</div>
+            <div>${escapeHtml(emptyText)}</div>
           </div>
         `;
         return;
@@ -2394,24 +4099,54 @@
       stack.innerHTML = '';
       cards.forEach(c => {
         const div = document.createElement('div');
-        div.className = 'placed-card' + (c.moveWish ? ' move-wish' : '') + (justMovedId === c.id ? ' pop-in' : '');
+        const highlightClass = placeMode
+          ? (c.bothPlaces ? ' both-places' : '')
+          : (c.moveWish ? ' move-wish' : '');
+        div.className = 'placed-card' + highlightClass + (justMovedId === c.id ? ' pop-in' : '');
         div.draggable = true;
         div.ondragstart = (ev) => onDragStartPlaced(ev, c.id);
         const disp = escapeHtml(k && c.kana ? c.kana : c.text);
 
+        const metaChips = [];
+        if (placeMode && c.bothPlaces) {
+          metaChips.push(`<span class="card-meta-chip both">💖 どっちも「ある」ね！✨</span>`);
+        }
+        if (c.foundDate) metaChips.push(`<span class="card-meta-chip">📅 ${escapeHtml(c.foundDate)}</span>`);
+        if (!placeMode && zone === 'AA' && c.movedToAADate) {
+          metaChips.push(`<span class="card-meta-chip moved">🏡 お引越し記念 (${escapeHtml(c.movedToAADate)})</span>`);
+        }
+        const metaHtml = metaChips.length > 0 ? `<div class="card-meta-row">${metaChips.join('')}</div>` : '';
+        const memoHtml = c.memo
+          ? `<div class="card-memo-box clickable-memo ${placeMode ? 'place-hint' : ''}" title="クリックしてメモを編集" onclick="handleCardMemoClick('${c.id}')">${placeMode ? '💡 あんしんのヒント：' : '📝 '}${escapeHtml(c.memo)}</div>`
+          : '';
+
+        const primaryBtnsHtml = placeMode
+          ? `<button type="button" class="card-mini-btn ${c.bothPlaces ? 'both-on' : 'both-off'}" onclick="toggleBothPlaces('${c.id}')" title="どちらの場所でもできたことを一緒に喜ぶバッジです">${c.bothPlaces ? '💖 どっちも！ON ✨' : '✨ どっちも！'}</button>
+             <button type="button" class="card-mini-btn child-hide" onclick="moveCardZone('${c.id}', '${zone === 'AA' ? 'NA' : 'AA'}')">${zone === 'AA' ? `➡️ ${escapeHtml(placeB)}へ` : `⬅️ ${escapeHtml(placeA)}へ`}</button>`
+          : (zone === 'NA'
+              ? `<button type="button" class="card-mini-btn move-to-aa" onclick="moveCardZone('${c.id}', 'AA')">⬅️ ${k ? 'いつもへ おひっこし！' : 'いつもへお引越し'}</button>
+                 <button type="button" class="card-mini-btn ${c.moveWish ? 'wish-on' : ''}" onclick="toggleMoveWish('${c.id}')">⭐ ${k ? 'おひっこし もくひょう' : 'お引越し目標'}</button>`
+              : `<button type="button" class="card-mini-btn" onclick="moveCardZone('${c.id}', 'NA')">➡️ ${k ? 'あたらしくへ' : 'あたらしくへ戻す'}</button>`);
+
+        const editBtnLabel = placeMode
+          ? (k ? '✏️ あんしんメモ' : '✏️ あんしんメモ')
+          : '✏️ なおす・メモ';
+
         div.innerHTML = `
-          <div class="placed-top">
+          <div class="placed-top clickable-memo" title="クリックで「どんなときできた？（あんしんのヒント）」をメモ" onclick="handleCardMemoClick('${c.id}')">
             <span class="placed-emoji">${escapeHtml(c.emoji)}</span>
-            <div class="placed-text">${disp}</div>
+            <div style="flex:1;min-width:0;">
+              <div class="placed-text">${disp}</div>
+              ${metaHtml}
+            </div>
             ${c.sticker ? `<span class="placed-sticker-badge" title="ごほうびシール">${escapeHtml(c.sticker)}</span>` : ''}
           </div>
+          ${memoHtml}
           <div class="placed-actions">
             <div style="display:flex;gap:4px;flex-wrap:wrap;">
-              ${zone === 'NA'
-                ? `<button type="button" class="card-mini-btn move-to-aa" onclick="moveCardZone('${c.id}', 'AA')">⬅️ ${k ? 'いつもへ おひっこし！' : 'いつもへお引越し'}</button>
-                   <button type="button" class="card-mini-btn ${c.moveWish ? 'wish-on' : ''}" onclick="toggleMoveWish('${c.id}')">⭐ ${k ? 'おひっこし もくひょう' : 'お引越し目標'}</button>`
-                : `<button type="button" class="card-mini-btn" onclick="moveCardZone('${c.id}', 'NA')">➡️ ${k ? 'あたらしくへ' : 'あたらしくへ戻す'}</button>`}
-              <button type="button" class="card-mini-btn" onclick="openStickerModal('${c.id}')">🌸 ${k ? 'シール' : 'シール'}</button>
+              ${primaryBtnsHtml}
+              <button type="button" class="card-mini-btn" onclick="openStickerModal('${c.id}')">🌸 シール</button>
+              <button type="button" class="card-mini-btn edit-btn" onclick="openEditCardModal('${c.id}', ${placeMode})" title="カードの編集・あんしんのヒントメモ">${editBtnLabel}</button>
             </div>
             <button type="button" class="card-mini-btn del" title="ボードから外す" onclick="removeCard('${c.id}')">✕</button>
           </div>
@@ -2424,6 +4159,8 @@
     function renderPalette() {
       const rec = currentRecord();
       const k = appState.kidsMode;
+      const zAA = getZoneInfo('AA', rec);
+      const zNA = getZoneInfo('NA', rec);
       const placedSet = new Set(rec.cards.map(c => c.presetId).filter(Boolean));
 
       document.getElementById('catTabs').innerHTML = CATEGORIES.map(cat => `
@@ -2446,8 +4183,8 @@
             ${isPlaced ? '<span style="font-size:10.5px;color:#059669;font-weight:900;">済</span>' : ''}
           </div>
           <div class="preset-actions">
-            <button type="button" class="p-add aa" onclick="addPresetCard('${p.id}', 'AA')">＋ 🌱 いつも</button>
-            <button type="button" class="p-add na" onclick="addPresetCard('${p.id}', 'NA')">＋ 🌷 あたらしく</button>
+            <button type="button" class="p-add aa" onclick="addPresetCard('${p.id}', 'AA')">${escapeHtml(zAA.paletteBtn)}</button>
+            <button type="button" class="p-add na" onclick="addPresetCard('${p.id}', 'NA')">${escapeHtml(zNA.paletteBtn)}</button>
           </div>
         `;
         bindTouchDrag(item, { type: 'preset', presetId: p.id }, `${p.emoji} ${disp}`);
@@ -2458,8 +4195,27 @@
     function renderQ3WishArea() {
       const rec = currentRecord();
       const k = appState.kidsMode;
-      const wishes = rec.cards.filter(c => c.zone === 'NA' && c.moveWish);
+      const placeMode = isPlaceMode(rec);
       const area = document.getElementById('q3WishArea');
+
+      if (placeMode) {
+        const bothCards = rec.cards.filter(c => c.bothPlaces);
+        if (bothCards.length === 0) {
+          area.innerHTML = k
+            ? 'カードの <strong>✨ どっちも！</strong> を おすと ここに たまっていくよ！'
+            : 'カードの <strong>✨ どっちも！</strong> ボタンを押すと、「どっちも『ある』ね！」の行動がここに集まります。';
+          return;
+        }
+        area.innerHTML = bothCards.map(c => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fdf2f8;border:1.5px solid #f9a8d4;border-radius:10px;padding:6px 9px;margin-bottom:5px;color:#9d174d;">
+            <span>💖 ${escapeHtml(c.emoji)} ${escapeHtml(k && c.kana ? c.kana : c.text)}</span>
+            <span style="font-size:11px;font-weight:900;">どっちも！✨</span>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const wishes = rec.cards.filter(c => c.zone === 'NA' && c.moveWish);
       if (wishes.length === 0) {
         area.innerHTML = k
           ? 'みぎの「あたらしく あるね！」カードの <strong>⭐おひっこし もくひょう</strong> を おすと ここに でるよ！'
@@ -2483,13 +4239,6 @@
       document.getElementById('btnKidsMode').textContent = k ? '🧒 ひらがなON' : '🧒 ひらがなモード';
       document.getElementById('uiAppTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
       document.getElementById('uiBoardTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
-      document.getElementById('uiBoardHint').textContent = k
-        ? '「できた！」「がんばってる！」の 2つのおへやで いっぱい よろこぼう！'
-        : '「ある（できた・やろうとしている）」2枠だけを見て、100%喜びましょう！';
-      document.getElementById('uiZoneAA').textContent = k ? '🌱 いつも「ある」ね！' : '🌱 いつも「ある」ね！';
-      document.getElementById('uiZoneAASub').textContent = k ? 'まえから ずっと できている すごいところ' : 'まえからずっと続けている良さ・強み【AA】';
-      document.getElementById('uiZoneNA').textContent = k ? '🌷 あたらしく「ある」ね！' : '🌷 あたらしく「ある」ね！';
-      document.getElementById('uiZoneNASub').textContent = k ? 'あたらしく できた！がんばった！' : '新しく芽生えた行動・自発的なチャレンジ【NA】';
       document.getElementById('uiHeartTitle').textContent = k ? '💖 すてきな こころ（ハート）に なまえを つけよう！' : '💖 ハート発見ルール：素敵な心に名前をつけよう！';
       document.getElementById('uiQuestionsTitle').textContent = k ? '💬 おやこで おはなし 3つのといかけ' : '💬 子どもの主体性をひらく「おやこの3つの問いかけ」';
 
@@ -2500,17 +4249,23 @@
       document.getElementById('q1Input').value = rec.q1 || '';
       document.getElementById('q2Input').value = rec.q2 || '';
 
-      const aaCnt = rec.cards.filter(c => c.zone === 'AA').length;
-      const naCnt = rec.cards.filter(c => c.zone === 'NA').length;
-      document.getElementById('aaCountBadge').textContent = `🌱 いつも ${aaCnt}まい`;
-      document.getElementById('naCountBadge').textContent = `🌷 あたらしく ${naCnt}まい`;
+      const pAIn = document.getElementById('placeAInput');
+      const pBIn = document.getElementById('placeBInput');
+      if (pAIn && document.activeElement !== pAIn) pAIn.value = rec.placeA || '';
+      if (pBIn && document.activeElement !== pBIn) pBIn.value = rec.placeB || '';
 
+      renderDynamicModeText();
+      renderPlacePresets();
       renderRecordSelect();
       renderHeartChips();
+      renderFlowerGarden();
       renderZoneCards('AA');
       renderZoneCards('NA');
       renderPalette();
       renderQ3WishArea();
+      checkDakedoMessage(rec.feedbackMsg || '');
+      updateSoundBtn();
+      updateUndoBtn();
 
       justMovedId = null;
     }
