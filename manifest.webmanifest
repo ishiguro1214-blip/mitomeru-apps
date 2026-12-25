@@ -1,13 +1,13 @@
 {
-  "name": "認める指導・実践アプリセット（オフライン対応）",
-  "short_name": "認める指導",
-  "description": "3軸三角形モデル（学校版・幼保版）とある-ない分析（Pro版・幼保家庭版）をiPadやタブレットで完全オフライン実行できる統合アプリセット",
+  "name": "あるある発見ボード｜認める指導・実践アプリセット",
+  "short_name": "あるある発見",
+  "description": "幼稚園・保育園・低学年・おうちで子どもの『ある（できた・やろうとしている）』を100%喜び合うオフライン対応アプリ",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f2042",
-  "theme_color": "#0f2042",
+  "background_color": "#fffcf7",
+  "theme_color": "#059669",
   "lang": "ja",
   "icons": [
     {

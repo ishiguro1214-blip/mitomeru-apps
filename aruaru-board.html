@@ -1900,6 +1900,256 @@
       accent-color: #db2777;
       cursor: pointer;
     }
+    /* =====================================================================
+       12. Mobile Compact Header, Bottom Palette Drawer & Onboarding Polish
+       ===================================================================== */
+    .mobile-only { display: none !important; }
+    .desktop-only-inline { display: inline-flex; }
+
+    .first-visit-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 52%, #f0fdf4 100%);
+      border: 2px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .first-visit-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: #44403c;
+      line-height: 1.5;
+      flex: 1;
+      min-width: 220px;
+    }
+    .first-visit-text strong { color: #be123c; }
+    .first-visit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mobile-fab-bar {
+      display: none;
+    }
+
+    .palette-close-btn {
+      display: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #292524;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .palette-backdrop {
+      display: none;
+    }
+
+    .toast-undo-btn {
+      margin-left: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fef08a;
+      color: #713f12;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid #f59e0b;
+      pointer-events: auto;
+    }
+
+    .toast.has-action {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mobile-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mobile-menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-mid);
+      background: #fffcf7;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .mobile-menu-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .profile-toggle-btn {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .mobile-only { display: inline-flex !important; }
+      .desktop-only-inline { display: none !important; }
+
+      body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .topbar {
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+      }
+      .topbar-inner {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .brand {
+        gap: 7px;
+        min-width: 0;
+        flex: 1;
+      }
+      .brand-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        border-radius: 9px;
+      }
+      .brand-title {
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand-sub { display: none; }
+      .topbar-actions {
+        flex-wrap: nowrap;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .tbtn {
+        padding: 6px 8px;
+        min-height: 34px;
+        font-size: 11.5px;
+      }
+      #btnPrintTop {
+        display: none;
+      }
+
+      .profile-toggle-btn {
+        display: inline-flex;
+      }
+      .profile-right.mobile-collapsed {
+        display: none;
+      }
+
+      .rules-ribbon {
+        padding: 7px 10px;
+      }
+      .rules-chips {
+        gap: 4px;
+      }
+      .rule-chip {
+        font-size: 11px;
+        padding: 3px 8px;
+      }
+
+      /* Floating bottom button to open Card Palette without scrolling */
+      .mobile-fab-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255, 252, 247, 0.94);
+        backdrop-filter: blur(8px);
+        border-top: 1.5px solid #f0dec8;
+        box-shadow: 0 -6px 20px rgba(41, 37, 36, 0.10);
+      }
+      body.view-with-child .mobile-fab-bar {
+        display: none !important;
+      }
+      .mobile-fab-primary {
+        flex: 1;
+        max-width: 360px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #059669 0%, #f43f5e 100%);
+        color: #ffffff;
+        font-size: 14.5px;
+        font-weight: 900;
+        box-shadow: 0 6px 18px rgba(244, 63, 94, 0.28);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .mobile-fab-sub {
+        padding: 11px 13px;
+        border-radius: 999px;
+        background: #fffbeb;
+        border: 1.5px solid #fcd34d;
+        color: #92400e;
+        font-size: 12.5px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      /* Mobile Card Palette Drawer */
+      .palette-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 8400;
+        background: rgba(28, 25, 23, 0.45);
+        backdrop-filter: blur(2px);
+      }
+      .palette-shell.mobile-drawer-open {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 8500;
+        max-height: 84dvh;
+        overflow-y: auto;
+        border-radius: 24px 24px 0 0;
+        border-bottom: none;
+        padding: 16px 14px calc(22px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.28);
+        animation: drawerUp 0.22s ease-out;
+      }
+      .palette-shell.mobile-drawer-open .palette-close-btn {
+        display: inline-flex;
+      }
+      .palette-shell.mobile-drawer-open .palette-list {
+        max-height: 44dvh;
+      }
+      @keyframes drawerUp {
+        from { transform: translateY(28px); opacity: 0.7; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      .toast {
+        bottom: 78px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1919,15 +2169,16 @@
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="tbtn" id="btnUndo" onclick="undoAction()" disabled title="直前の操作を元に戻します（Ctrl+Z）">↩ もどす</button>
+        <button type="button" class="tbtn desktop-only-inline" id="btnUndo" onclick="undoAction()" disabled title="直前の操作を元に戻します（Ctrl+Z）">↩ もどす</button>
         <button type="button" class="tbtn" id="btnChildView" onclick="toggleChildViewMode()" title="管理ボタンを隠して子どもと一緒に大きくボードを見られます">👀 子どもと見る</button>
-        <button type="button" class="tbtn" id="btnSound" onclick="toggleSound()" title="やさしい効果音のON/OFFを切り替えます">🔊 おと ON</button>
-        <button type="button" class="tbtn" onclick="openGrowthModal()" title="過去のシートを並べて子どもの成長を振り返ります">📈 せいちょうのあゆみ</button>
-        <button type="button" class="tbtn" id="btnKidsMode" onclick="toggleKidsMode()">🧒 ひらがなモード</button>
-        <button type="button" class="tbtn" onclick="openModal('rulesModal')">📖 4つのルール</button>
-        <button type="button" class="tbtn" id="btnBrightness" onclick="cycleBrightness()">☀️ あかるさ 100%</button>
-        <button type="button" class="tbtn print-cta" onclick="openPrintModal()">🖨️ 発見シート印刷</button>
-        <a class="tbtn" href="./index.html" id="portalBackLink">🏠 一覧へ</a>
+        <button type="button" class="tbtn desktop-only-inline" id="btnSound" onclick="toggleSound()" title="やさしい効果音のON/OFFを切り替えます">🔊 おと ON</button>
+        <button type="button" class="tbtn desktop-only-inline" id="btnGrowth" onclick="openGrowthModal()" title="過去のシートを並べて子どもの成長を振り返ります">📈 せいちょうのあゆみ</button>
+        <button type="button" class="tbtn" id="btnKidsMode" onclick="toggleKidsMode()">🧒 ひらがな</button>
+        <button type="button" class="tbtn desktop-only-inline" id="btnRules" onclick="openModal('rulesModal')">📖 4つのルール</button>
+        <button type="button" class="tbtn desktop-only-inline" id="btnBrightness" onclick="cycleBrightness()">☀️ あかるさ 100%</button>
+        <button type="button" class="tbtn print-cta" id="btnPrintTop" onclick="openPrintModal()">🖨️ 印刷</button>
+        <a class="tbtn desktop-only-inline" href="./index.html" id="portalBackLink">🏠 一覧へ</a>
+        <button type="button" class="tbtn mobile-only" id="btnMobileMenu" onclick="openMobileMenuModal()" aria-label="メニューを開く">☰ メニュー</button>
       </div>
     </div>
   </header>
@@ -1940,7 +2191,10 @@
     <!-- Child Viewing Mode Banner -->
     <div class="child-view-banner" id="childViewBanner">
       <span id="childViewBannerText">👀 いっしょに見るモード中！（消えちゃうボタンをロックしているよ🌸 シール貼り・お引越しはできるよ）</span>
-      <button type="button" class="pill-btn" style="background:#ffffff;border-color:#d97706;color:#92400e;" onclick="toggleChildViewMode()">✏️ 編集画面にもどる</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="pill-btn" id="btnChildBannerKana" style="background:#ffffff;border-color:#f59e0b;color:#92400e;" onclick="toggleKidsMode()">🧒 ひらがな切替</button>
+        <button type="button" class="pill-btn" id="btnChildBannerBack" style="background:#ffffff;border-color:#d97706;color:#92400e;" onclick="toggleChildViewMode()">✏️ 編集画面にもどる</button>
+      </div>
     </div>
 
     <!-- Easy Mode Switcher ("いつも × あたらしく" / "ばしょで発見") & Place Picker -->
@@ -1990,7 +2244,12 @@
         </label>
       </div>
 
-      <div class="profile-right">
+      <div class="profile-toggle-btn">
+        <button type="button" class="pill-btn sample" onclick="loadSampleBoard()">✨ サンプル</button>
+        <button type="button" class="pill-btn" id="btnToggleProfileTools" onclick="toggleProfileTools()">⚙️ シート管理 ▾</button>
+      </div>
+
+      <div class="profile-right mobile-collapsed" id="profileToolsRow">
         <button type="button" class="pill-btn" style="background:#ecfdf5;border-color:#86efac;color:#15803d;" onclick="createCarryoverRecord()" title="今のシートのカードを引き継いで新しい日付のシートを作ります">📅 前回を引き継ぐ</button>
         <button type="button" class="pill-btn" onclick="createNewRecord()">＋ 白紙シート</button>
         <button type="button" class="pill-btn sample" onclick="loadSampleBoard()">✨ サンプル体験</button>
@@ -2005,13 +2264,13 @@
 
     <!-- 4 Rules Ribbon -->
     <section class="rules-ribbon" aria-label="あるある発見ボード 4つのルール">
-      <div class="rules-chips">
+      <div class="rules-chips" id="rulesChipsWrap">
         <span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（生きた行動だけ）</span>
         <span class="rule-chip c2"><span class="rnum">2</span>「だけど」はナシ！（100%喜ぶ）</span>
         <span class="rule-chip c3"><span class="rnum">3</span>ハート発見ルール（素敵な心に名前）</span>
         <span class="rule-chip c4"><span class="rnum">4</span>じぶんで選ぶ（自己決定）</span>
       </div>
-      <button type="button" class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="openModal('rulesModal')">💡 くわしく見る</button>
+      <button type="button" class="pill-btn" id="btnRulesMore" style="font-size:11.5px;padding:4px 10px;" onclick="openModal('rulesModal')">💡 くわしく見る</button>
     </section>
 
     <!-- Main Workspace: Left 2-Zone Board + Right Palette -->
@@ -2044,13 +2303,25 @@
         <!-- あるあるのお花ばたけ（成長ビジュアルメーター） -->
         <div id="flowerGardenBar" class="garden-bar" aria-label="あるあるのお花ばたけ"></div>
 
+        <!-- はじめての方へのやさしいガイド（カード0枚のときだけ表示） -->
+        <div id="firstVisitCard" class="first-visit-card child-hide" style="display:none;">
+          <div class="first-visit-text" id="firstVisitText">
+            🌸 <strong>まずは1枚だけでOK！（30秒でスタート）</strong><br />
+            お子さんの「できた！」「がんばってた！」を下のカードから1つ選んでみましょう。どんな様子か試したいときはサンプルもおすすめです。
+          </div>
+          <div class="first-visit-actions">
+            <button type="button" class="add-zone-btn na" style="padding:8px 14px;" onclick="openCardPaletteSmart()">🃏 カードからえらぶ</button>
+            <button type="button" class="pill-btn sample" onclick="loadSampleBoard()">✨ サンプルを見てみる</button>
+          </div>
+        </div>
+
         <!-- 2 Zones (Left: AA / Center: Move Arrow / Right: NA) -->
         <div class="two-zones-wrap">
           <!-- LEFT ZONE: AA -->
           <div class="drop-zone aa" id="zone-AA" data-zone="AA" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDropZone(event, 'AA')">
             <div class="zone-head">
               <div class="zone-badge" id="uiZoneAA">🌱 いつも「ある」ね！</div>
-              <div class="zone-sub" id="uiZoneAASub">まえからずっと続けている良さ・強み【AA】</div>
+              <div class="zone-sub" id="uiZoneAASub">まえからずっと続けている良さ・強み</div>
             </div>
             <div class="cards-stack" id="stack-AA"></div>
           </div>
@@ -2072,7 +2343,7 @@
           <div class="drop-zone na" id="zone-NA" data-zone="NA" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDropZone(event, 'NA')">
             <div class="zone-head">
               <div class="zone-badge" id="uiZoneNA">🌷 あたらしく「ある」ね！</div>
-              <div class="zone-sub" id="uiZoneNASub">新しく芽生えた行動・自発的なチャレンジ【NA】</div>
+              <div class="zone-sub" id="uiZoneNASub">新しく芽生えた行動・自発的なチャレンジ</div>
             </div>
             <div class="cards-stack" id="stack-NA"></div>
           </div>
@@ -2111,10 +2382,14 @@
       </section>
 
       <!-- RIGHT: Living Action Card Palette & Custom Card Form -->
-      <aside class="palette-shell">
+      <div id="paletteBackdrop" class="palette-backdrop" onclick="closeMobilePalette()"></div>
+      <aside class="palette-shell" id="paletteShell">
         <div class="palette-head">
           <h2 id="uiPaletteTitle">🃏 「ある（生きた行動）」カード</h2>
-          <span style="font-size:11px;font-weight:800;color:#78716c;">タップ or 長押しドラッグ</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="desktop-only-inline" style="font-size:11px;font-weight:800;color:#78716c;">タップ or 長押しドラッグ</span>
+            <button type="button" class="palette-close-btn" onclick="closeMobilePalette()">✓ ボードを見る</button>
+          </div>
         </div>
 
         <!-- Custom Living-Action Creator + Doll Test Checker -->
@@ -2166,18 +2441,18 @@
       </h2>
       <div class="questions-grid">
         <div class="q-box q1">
-          <div class="q-kicker" id="uiQ1Kicker">① 新行動の創出</div>
+          <div class="q-kicker" id="uiQ1Kicker">① つぎのチャレンジをえらぶ</div>
           <div class="q-prompt" id="uiQ1">「つぎは『あたらしくあるね！』に何がいれられるかなぁ？」</div>
           <input type="text" id="q1Input" class="q-input" placeholder="子どもが選んだ次のチャレンジ..." oninput="updateMeta('q1', this.value)" />
           <button type="button" class="q-add-btn" id="uiQ1Btn" onclick="promoteQ1ToBoard()">🌷 できた！右枠へカード追加</button>
         </div>
         <div class="q-box q2">
-          <div class="q-kicker" id="uiQ2Kicker">② 環境・工夫の作戦会議</div>
-          <div class="q-prompt" id="uiQ2">「どうすると、◇◇が入ってくるかな？」</div>
+          <div class="q-kicker" id="uiQ2Kicker">② やりやすくする作戦会議</div>
+          <div class="q-prompt" id="uiQ2">「どうすると、このチャレンジが入ってくるかな？」</div>
           <input type="text" id="q2Input" class="q-input" placeholder="例：くつばこにシールをはる／いっしょに数える" oninput="updateMeta('q2', this.value)" />
         </div>
         <div class="q-box q3">
-          <div class="q-kicker" id="uiQ3Kicker">③ 付箋のお引越し</div>
+          <div class="q-kicker" id="uiQ3Kicker">③「いつも」へのお引越し目標</div>
           <div class="q-prompt" id="uiQ3">「どれが『いつも“ある”ね！』に入ると嬉しい？」</div>
           <div id="q3WishArea" style="font-size:12px;font-weight:800;color:#14532d;line-height:1.5;">
             右枠（あたらしく「ある」ね！）のカードにある「⭐ お引越し目標」を押すと、ここに表示されます。
@@ -2192,9 +2467,16 @@
     </div>
 
     <footer class="app-footer">
-      あるある発見ボード（幼稚園・保育園・低学年・おうち専用 ／ 完全オフライン動作・個人情報の外部送信ゼロ） ｜ 桜美林大学　石黒康夫
+      <div>あるある発見ボード（幼稚園・保育園・低学年・おうち専用 ／ 完全オフライン動作・個人情報の外部送信ゼロ） ｜ 桜美林大学　石黒康夫</div>
+      <div style="margin-top:4px;font-size:10.8px;color:#78716c;">💡 記録を長く残すには、スマホ・iPadの「ホーム画面に追加」または「💾 保存（JSON）」のご利用がおすすめです。</div>
     </footer>
   </main>
+
+  <!-- Mobile Bottom Floating Action Bar -->
+  <div class="mobile-fab-bar no-print" id="mobileFabBar">
+    <button type="button" class="mobile-fab-primary" id="btnMobileOpenPalette" onclick="openMobilePalette()">🃏 ＋ カードをえらぶ・つくる</button>
+    <button type="button" class="mobile-fab-sub" id="btnMobileUndoFab" onclick="undoAction()" style="display:none;">↩ もどす</button>
+  </div>
 
   <!-- =================================================================
        PRINT-ONLY A4 LANDSCAPE SHEET AREA
@@ -2365,6 +2647,29 @@
     </div>
   </div>
 
+  <!-- 7. Mobile Menu Modal -->
+  <div id="mobileMenuModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('mobileMenuModal')">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>☰ メニュー・せってい</h3>
+        <button type="button" class="close-btn" onclick="closeModal('mobileMenuModal')">✕</button>
+      </div>
+      <div class="mobile-menu-grid">
+        <button type="button" class="mobile-menu-btn" id="mBtnUndo" onclick="undoAction(); closeModal('mobileMenuModal');">↩ ひとつもどす</button>
+        <button type="button" class="mobile-menu-btn" id="mBtnSound" onclick="toggleSound(); syncMobileMenuButtons();">🔊 おと ON</button>
+        <button type="button" class="mobile-menu-btn" onclick="closeModal('mobileMenuModal'); openGrowthModal();">📈 せいちょうのあゆみ</button>
+        <button type="button" class="mobile-menu-btn" onclick="closeModal('mobileMenuModal'); openModal('rulesModal');">📖 4つのルール</button>
+        <button type="button" class="mobile-menu-btn" id="mBtnBrightness" onclick="cycleBrightness(); syncMobileMenuButtons();">☀️ あかるさ 100%</button>
+        <button type="button" class="mobile-menu-btn" onclick="closeModal('mobileMenuModal'); loadSampleBoard();">✨ サンプル体験</button>
+        <button type="button" class="mobile-menu-btn" onclick="closeModal('mobileMenuModal'); openPrintModal();">🖨️ A4印刷 / PDF</button>
+        <a class="mobile-menu-btn" id="mPortalBackLink" href="./index.html">🏠 アプリ一覧へ</a>
+      </div>
+      <div style="margin-top:12px;font-size:11.5px;color:#57534e;background:#fffcf5;border:1px solid #f0dec8;border-radius:12px;padding:9px 11px;line-height:1.5;">
+        💡 データはこの端末の中だけに保存されます。Safariの「ホーム画面に追加」をしておくと、オフラインでも使えてデータも消えにくくなります。
+      </div>
+    </div>
+  </div>
+
   <!-- Confetti & Celebration Banner -->
   <div id="confettiLayer" class="no-print" aria-hidden="true"></div>
   <div id="celebrateBanner" class="celebrate-banner no-print" role="status" aria-live="polite">
@@ -2376,12 +2681,14 @@
 
   <script>
     /* =========================================================================
-       1. Master Data: 32 Living-Action Cards (Doll-Test Passed) & Heart Chips
+       1. Master Data: 44 Living-Action Cards (Doll-Test Passed) & Heart Chips
        ========================================================================= */
     const STORAGE_KEY = 'aruaru_discovery_board_v1';
 
     const CATEGORIES = [
       { id: 'all', label: 'すべて' },
+      { id: 'home', label: '🏡 おうち' },
+      { id: 'baby', label: '👶 0〜2さい' },
       { id: 'life', label: '🏠 せいかつ' },
       { id: 'kind', label: '💖 やさしさ' },
       { id: 'try', label: '🌟 チャレンジ' },
@@ -2389,6 +2696,22 @@
     ];
 
     const PRESET_CARDS = [
+      // 🏡 おうち・まいにち
+      { id: 'p_home_1', cat: 'home', emoji: '🪥', text: '歯みがきに口を開けてくれた', kana: 'はみがきに くちを あけてくれた' },
+      { id: 'p_home_2', cat: 'home', emoji: '🛁', text: '自分からおふろに向かった', kana: 'じぶんから おふろに むかった' },
+      { id: 'p_home_3', cat: 'home', emoji: '😋', text: '「おいしい！」と笑顔で食べた', kana: '「おいしい！」と えがおで たべた' },
+      { id: 'p_home_4', cat: 'home', emoji: '🌙', text: 'イヤイヤのあと気持ちを切り替えられた', kana: 'イヤイヤの あと きもちを きりかえられた' },
+      { id: 'p_home_5', cat: 'home', emoji: '📕', text: '絵本を持ってきて「よんで」と伝えた', kana: 'えほんを もってきて「よんで」と つたえた' },
+      { id: 'p_home_6', cat: 'home', emoji: '👋', text: '「いってきます」「ただいま」を言えた', kana: '「いってきます」「ただいま」を いえた' },
+
+      // 👶 0〜2さい・ちいさいこ
+      { id: 'p_baby_1', cat: 'baby', emoji: '👀', text: '目が合ってニコッと笑った', kana: 'めが あって ニコッと わらった' },
+      { id: 'p_baby_2', cat: 'baby', emoji: '🥄', text: 'スプーンや手で自分から食べた', kana: 'スプーンや てで じぶんから たべた' },
+      { id: 'p_baby_3', cat: 'baby', emoji: '👆', text: '指さしや声で「これ！」と伝えた', kana: 'ゆびさしや こえで「これ！」と つたえた' },
+      { id: 'p_baby_4', cat: 'baby', emoji: '🙌', text: '名前を呼ばれて手を挙げた・振り向いた', kana: 'なまえを よばれて てを あげた・ふりむいた' },
+      { id: 'p_baby_5', cat: 'baby', emoji: '🧦', text: 'くつや靴下を自分で脱ごう・履こうとした', kana: 'くつや くつしたを じぶんで ぬごう・はこうとした' },
+      { id: 'p_baby_6', cat: 'baby', emoji: '🤗', text: '抱っこやタッチで安心を受け取った', kana: 'だっこや タッチで あんしんを うけとった' },
+
       // 🏠 せいかつ・じゅんび
       { id: 'p_life_1', cat: 'life', emoji: '👟', text: '脱いだくつをそろえた', kana: 'ぬいだ くつを そろえた' },
       { id: 'p_life_2', cat: 'life', emoji: '😊', text: '毎朝笑顔で靴箱に来られた', kana: 'まいあさ えがおで くつばこに こられた' },
@@ -2431,14 +2754,14 @@
     ];
 
     const HEART_CHIPS = [
-      'やさしい心（ハート）',
-      '思いやりの心',
-      'がんばる心',
-      'チャレンジする心',
-      'ありがとうの心',
-      'みんなを大切にする心',
-      'じぶんを大切にする心',
-      'くふうする心'
+      { text: 'やさしい心（ハート）', kana: 'やさしい こころ（ハート）' },
+      { text: '思いやりの心', kana: 'おもいやりの こころ' },
+      { text: 'がんばる心', kana: 'がんばる こころ' },
+      { text: 'チャレンジする心', kana: 'チャレンジする こころ' },
+      { text: 'ありがとうの心', kana: 'ありがとうの こころ' },
+      { text: 'みんなを大切にする心', kana: 'みんなを たいせつにする こころ' },
+      { text: 'じぶんを大切にする心', kana: 'じぶんを たいせつにする こころ' },
+      { text: 'くふうする心', kana: 'くふうする こころ' }
     ];
 
     const STICKERS = [
@@ -2673,6 +2996,10 @@
     function updateUndoBtn() {
       const btn = document.getElementById('btnUndo');
       if (btn) btn.disabled = undoStack.length === 0;
+      const mBtn = document.getElementById('mBtnUndo');
+      if (mBtn) mBtn.disabled = undoStack.length === 0;
+      const fabUndo = document.getElementById('btnMobileUndoFab');
+      if (fabUndo) fabUndo.style.display = undoStack.length > 0 ? 'inline-flex' : 'none';
     }
 
     function undoAction() {
@@ -2791,12 +3118,66 @@
     function toggleChildViewMode() {
       childViewMode = !childViewMode;
       document.body.classList.toggle('view-with-child', childViewMode);
-      const btn = document.getElementById('btnChildView');
-      if (btn) {
-        btn.classList.toggle('active', childViewMode);
-        btn.textContent = childViewMode ? '✏️ 編集にもどる' : '👀 子どもと見る';
-      }
+      if (childViewMode) closeMobilePalette();
+      renderAll();
       showToast(childViewMode ? '👀 子どもと一緒に見るすっきり画面にしました' : '✏️ 編集画面にもどりました');
+    }
+
+    function openMobilePalette() {
+      const shell = document.getElementById('paletteShell');
+      const bd = document.getElementById('paletteBackdrop');
+      if (shell) shell.classList.add('mobile-drawer-open');
+      if (bd) bd.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobilePalette() {
+      const shell = document.getElementById('paletteShell');
+      const bd = document.getElementById('paletteBackdrop');
+      if (shell) shell.classList.remove('mobile-drawer-open');
+      if (bd) bd.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openCardPaletteSmart() {
+      if (window.innerWidth <= 960) {
+        openMobilePalette();
+      } else {
+        const shell = document.getElementById('paletteShell');
+        if (shell) {
+          shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          shell.style.boxShadow = '0 0 0 4px rgba(244, 63, 94, 0.35)';
+          setTimeout(() => { shell.style.boxShadow = ''; }, 1200);
+        }
+      }
+    }
+
+    function toggleProfileTools() {
+      const row = document.getElementById('profileToolsRow');
+      const btn = document.getElementById('btnToggleProfileTools');
+      if (!row) return;
+      const collapsed = row.classList.toggle('mobile-collapsed');
+      if (btn) btn.textContent = collapsed ? '⚙️ シート管理 ▾' : '⚙️ シート管理 ▴';
+    }
+
+    function openMobileMenuModal() {
+      syncMobileMenuButtons();
+      openModal('mobileMenuModal');
+    }
+
+    function syncMobileMenuButtons() {
+      const mSound = document.getElementById('mBtnSound');
+      const on = appState.soundEnabled !== false;
+      if (mSound) {
+        mSound.textContent = on ? '🔊 おと ON' : '🔇 おと OFF';
+        mSound.classList.toggle('active', on);
+      }
+      const mBright = document.getElementById('mBtnBrightness');
+      if (mBright) {
+        mBright.textContent = BRIGHTNESS_LEVELS[brightnessIdx].label;
+      }
+      const mUndo = document.getElementById('mBtnUndo');
+      if (mUndo) mUndo.disabled = undoStack.length === 0;
     }
 
     function saveState() {
@@ -2825,12 +3206,18 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, opts = {}) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      if (opts.withUndo) {
+        el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="toast-undo-btn" onclick="undoAction(); document.getElementById('toast').classList.remove('show');">↩ もどす</button>`;
+        el.classList.add('has-action');
+      } else {
+        el.textContent = msg;
+        el.classList.remove('has-action');
+      }
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => el.classList.remove('show'), opts.withUndo ? 4800 : 2800);
     }
 
     /* =========================================================================
@@ -3037,6 +3424,9 @@
       if (key === 'heartName') {
         renderHeartChips();
       }
+      if (key === 'q1') {
+        renderDynamicModeText();
+      }
     }
 
     function addPresetCard(presetId, zone) {
@@ -3045,7 +3435,18 @@
       const rec = currentRecord();
       const existing = rec.cards.find(c => c.presetId === presetId);
       if (existing) {
-        if (existing.zone === zone) return;
+        if (existing.zone === zone) {
+          showToast('このカードはすでに同じ枠に貼られています');
+          return;
+        }
+        if (isPlaceMode(rec)) {
+          if (!existing.bothPlaces) {
+            toggleBothPlaces(existing.id);
+          } else {
+            showToast('💖 すでに「どっちも！」ONになっています（枠を移すときはカード上の矢印ボタンを使ってね）');
+          }
+          return;
+        }
         moveCardZone(existing.id, zone);
         return;
       }
@@ -3173,7 +3574,7 @@
       rec.cards = rec.cards.filter(c => c.id !== cardId);
       saveState();
       renderAll();
-      showToast('カードをボードから外しました（↩ もどすで戻せます）');
+      showToast('カードをボードから外しました', { withUndo: true });
     }
 
     function promoteQ1ToBoard() {
@@ -3424,26 +3825,51 @@
       const cur = currentRecord();
       pushUndo();
       if (isPlaceMode(cur)) {
-        const samplePlace = createSamplePlaceRecord();
-        appState.records.unshift(samplePlace);
-        appState.activeId = samplePlace.id;
+        const existingPlace = appState.records.find(r => r.id && r.id.startsWith('rec_sample_place_'));
+        if (existingPlace) {
+          if (!existingPlace.cards || existingPlace.cards.length === 0) {
+            const fresh = createSamplePlaceRecord();
+            fresh.id = existingPlace.id;
+            Object.assign(existingPlace, fresh);
+          }
+          appState.activeId = existingPlace.id;
+        } else {
+          const samplePlace = createSamplePlaceRecord();
+          appState.records.unshift(samplePlace);
+          appState.activeId = samplePlace.id;
+        }
         saveState();
         renderAll();
         playGentleSound('move');
-        launchCelebration('✨ ばしょで発見サンプルを読み込みました！', 'おうち × えんの『ある』と どっちも！バッジ・あんしんのヒントを体験できるよ🌸', false);
-        showToast('✨「おうち × えん」のサンプルシートを読み込みました！');
+        launchCelebration('✨ ばしょで発見サンプルを開きました！', 'おうち × えんの『ある』と どっちも！バッジ・あんしんのヒントを体験できるよ🌸', false);
+        showToast('✨「おうち × えん」のサンプルシートを開きました！');
         return;
       }
-      const prevSample = createSamplePrevRecord();
-      const sample = createSampleRecord();
-      appState.records.unshift(prevSample);
-      appState.records.unshift(sample);
-      appState.activeId = sample.id;
+
+      const existingCur = appState.records.find(r => r.id && r.id.startsWith('rec_sample_') && !r.id.startsWith('rec_sample_prev_') && !r.id.startsWith('rec_sample_place_'));
+      const existingPrev = appState.records.find(r => r.id && r.id.startsWith('rec_sample_prev_'));
+      if (existingCur) {
+        if (!existingCur.cards || existingCur.cards.length === 0) {
+          const fresh = createSampleRecord();
+          fresh.id = existingCur.id;
+          Object.assign(existingCur, fresh);
+        }
+        if (!existingPrev) {
+          appState.records.splice(appState.records.indexOf(existingCur) + 1, 0, createSamplePrevRecord());
+        }
+        appState.activeId = existingCur.id;
+      } else {
+        const prevSample = createSamplePrevRecord();
+        const sample = createSampleRecord();
+        if (!existingPrev) appState.records.unshift(prevSample);
+        appState.records.unshift(sample);
+        appState.activeId = sample.id;
+      }
       saveState();
       renderAll();
       playGentleSound('move');
-      launchCelebration('✨ サンプル体験を読み込みました！', '先月と今月の2シート入り！「📈 せいちょうのあゆみ」で比較もできるよ🌸', false);
-      showToast('✨ 先月・今月の2シート入りサンプルを読み込みました！');
+      launchCelebration('✨ サンプル体験を開きました！', '先月と今月の2シート入り！「📈 せいちょうのあゆみ」で比較もできるよ🌸', false);
+      showToast('✨ 先月・今月の2シート入りサンプルを開きました！');
     }
 
     function confirmResetBoard() {
@@ -3503,24 +3929,46 @@
         ? appState.records.filter(r => (r.childName || '').trim() === curName)
         : appState.records;
 
-      const totalAA = list.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'AA').length, 0);
-      const totalNA = list.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'NA').length, 0);
-      const totalMoved = list.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'AA' && c.movedToAADate).length, 0);
+      const timelineList = list.filter(r => normalizeRecord(r).mode !== 'place');
+      const placeList = list.filter(r => normalizeRecord(r).mode === 'place');
 
-      document.getElementById('growthSummaryStrip').innerHTML = `
-        <div class="growth-kpi">
-          <div class="growth-kpi-num" style="color:#15803d;">🌱 ${totalAA}</div>
-          <div class="growth-kpi-lbl">いつも「ある」ね！の累計（${list.length}シート）</div>
-        </div>
-        <div class="growth-kpi">
-          <div class="growth-kpi-num" style="color:#be123c;">🌷 ${totalNA}</div>
-          <div class="growth-kpi-lbl">あたらしく「ある」ね！の累計</div>
-        </div>
-        <div class="growth-kpi">
-          <div class="growth-kpi-num" style="color:#b45309;">🏡 ${totalMoved}</div>
-          <div class="growth-kpi-lbl">お引越し達成バッジの累計</div>
-        </div>
-      `;
+      const totalAA = timelineList.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'AA').length, 0);
+      const totalNA = timelineList.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'NA').length, 0);
+      const totalMoved = timelineList.reduce((sum, r) => sum + r.cards.filter(c => c.zone === 'AA' && c.movedToAADate).length, 0);
+      const totalPlaceCards = placeList.reduce((sum, r) => sum + r.cards.length, 0);
+      const totalBoth = placeList.reduce((sum, r) => sum + r.cards.filter(c => c.bothPlaces).length, 0);
+
+      if (timelineList.length === 0 && placeList.length > 0) {
+        document.getElementById('growthSummaryStrip').innerHTML = `
+          <div class="growth-kpi">
+            <div class="growth-kpi-num" style="color:#15803d;">🏡 ${placeList.length}</div>
+            <div class="growth-kpi-lbl">ばしょで発見シート数</div>
+          </div>
+          <div class="growth-kpi">
+            <div class="growth-kpi-num" style="color:#be123c;">🌸 ${totalPlaceCards}</div>
+            <div class="growth-kpi-lbl">見つけた「ある」の累計</div>
+          </div>
+          <div class="growth-kpi">
+            <div class="growth-kpi-num" style="color:#9d174d;">💖 ${totalBoth}</div>
+            <div class="growth-kpi-lbl">どっちも「ある」ね！累計</div>
+          </div>
+        `;
+      } else {
+        document.getElementById('growthSummaryStrip').innerHTML = `
+          <div class="growth-kpi">
+            <div class="growth-kpi-num" style="color:#15803d;">🌱 ${totalAA}</div>
+            <div class="growth-kpi-lbl">いつも「ある」ね！累計（${timelineList.length}シート）</div>
+          </div>
+          <div class="growth-kpi">
+            <div class="growth-kpi-num" style="color:#be123c;">🌷 ${totalNA}</div>
+            <div class="growth-kpi-lbl">あたらしく「ある」ね！累計</div>
+          </div>
+          <div class="growth-kpi">
+            <div class="growth-kpi-num" style="color:#b45309;">🏡 ${totalMoved}</div>
+            <div class="growth-kpi-lbl">お引越し達成${placeList.length > 0 ? ` ／ ばしょ発見 ${placeList.length}シート(💖${totalBoth})` : 'バッジ累計'}</div>
+          </div>
+        `;
+      }
 
       const maxCards = Math.max(6, ...list.map(r => r.cards.length));
       const container = document.getElementById('growthTimelineList');
@@ -3936,9 +4384,17 @@
       const childBanner = document.getElementById('childViewBannerText');
       if (childBanner) {
         childBanner.textContent = placeMode
-          ? '👀 いっしょに見るモード中！（消えちゃうボタンをロックしているよ🌸 シール貼り・「どっちも！」は押せるよ）'
-          : '👀 いっしょに見るモード中！（消えちゃうボタンをロックしているよ🌸 シール貼り・お引越しはできるよ）';
+          ? (k
+              ? '👀 いっしょに みる モードちゅう！（シールはったり「どっちも！」おせるよ🌸）'
+              : '👀 いっしょに見るモード中！（消えちゃうボタンをロック中🌸 シール貼り・「どっちも！」は押せるよ）')
+          : (k
+              ? '👀 いっしょに みる モードちゅう！（シールはったり おひっこし できるよ🌸）'
+              : '👀 いっしょに見るモード中！（消えちゃうボタンをロック中🌸 シール貼り・お引越しはできるよ）');
       }
+      const btnChildBannerBack = document.getElementById('btnChildBannerBack');
+      if (btnChildBannerBack) btnChildBannerBack.textContent = k ? '✏️ もとの がめんへ' : '✏️ 編集画面にもどる';
+      const btnChildBannerKana = document.getElementById('btnChildBannerKana');
+      if (btnChildBannerKana) btnChildBannerKana.textContent = k ? '🔤 かんじに もどす' : '🧒 ひらがなにする';
 
       document.getElementById('uiBoardHint').textContent = placeMode
         ? (k ? `「${placeA}」と「${placeB}」で みつけた いいところを ならべて よろこぼう！` : `「${placeA}」と「${placeB}」の2枠で「ある」を並べて、100%喜びましょう！`)
@@ -3947,12 +4403,12 @@
       document.getElementById('uiZoneAA').textContent = zAA.heading;
       document.getElementById('uiZoneAASub').textContent = placeMode
         ? (k ? `${placeA}で みつけた すごいところ！` : `${placeA}で見つけた「ある（できた・やろうとしている）」`)
-        : (k ? 'まえから ずっと できている すごいところ' : 'まえからずっと続けている良さ・強み【AA】');
+        : (k ? 'まえから ずっと できている すごいところ' : 'まえからずっと続けている良さ・強み');
 
       document.getElementById('uiZoneNA').textContent = zNA.heading;
       document.getElementById('uiZoneNASub').textContent = placeMode
         ? (k ? `${placeB}で みつけた すごいところ！` : `${placeB}で見つけた「ある（できた・やろうとしている）」`)
-        : (k ? 'あたらしく できた！がんばった！' : '新しく芽生えた行動・自発的なチャレンジ【NA】');
+        : (k ? 'あたらしく できた！がんばった！' : '新しく芽生えた行動・自発的なチャレンジ');
 
       const bridge = document.getElementById('moveBridge');
       const arrowSvg = document.getElementById('moveBridgeArrowSvg');
@@ -3981,7 +4437,15 @@
         bothPill.textContent = `💖 どっちも ${bothCnt}まい`;
       }
 
-      // Questions Panel wording per mode
+      // First-visit onboarding card (shown only when 0 cards)
+      const firstCard = document.getElementById('firstVisitCard');
+      if (firstCard) {
+        firstCard.style.display = rec.cards.length === 0 ? 'flex' : 'none';
+      }
+
+      // Questions Panel wording per mode + live Q1 -> Q2 sync
+      const q1Val = (rec.q1 || '').trim();
+      const q1Target = q1Val ? `「${q1Val}」` : (k ? 'この チャレンジ' : 'このチャレンジ');
       const q1K = document.getElementById('uiQ1Kicker');
       const q1P = document.getElementById('uiQ1');
       const q1Btn = document.getElementById('uiQ1Btn');
@@ -3992,27 +4456,32 @@
       if (placeMode) {
         if (q1K) q1K.textContent = '① ばしょの『ある』をみつけよう';
         if (q1P) q1P.textContent = `「${placeA}や${placeB}で、つぎはどんな『ある』がみつかるかなぁ？」`;
-        if (q1Btn) q1Btn.textContent = `🌼 できた！${placeB}の枠へ追加`;
-        if (q2K) q2K.textContent = '② あんしんの工夫・作戦会議';
-        if (q2P) q2P.textContent = `「どうすると、${placeA}や${placeB}でも ホッと『ある』が出せるかな？」`;
+        if (q1Btn) q1Btn.textContent = k ? `🌼 できた！${placeB}へ ついか` : `🌼 できた！${placeB}の枠へ追加`;
+        if (q2K) q2K.textContent = k ? '② あんしんの さくせんかいぎ' : '② あんしんの工夫・作戦会議';
+        if (q2P) q2P.textContent = q1Val
+          ? `「どうすると、${placeA}や${placeB}でも『${q1Val}』が ホッと出せるかな？」`
+          : `「どうすると、${placeA}や${placeB}でも ホッと『ある』が出せるかな？」`;
         if (q3K) q3K.textContent = '③ どっちも『ある』ね！コレクション';
         if (q3P) q3P.textContent = `「${placeA}でも${placeB}でも できたことはどれかな？」`;
       } else {
-        if (q1K) q1K.textContent = '① 新行動の創出';
+        if (q1K) q1K.textContent = k ? '① つぎの チャレンジを えらぶ' : '① つぎのチャレンジをえらぶ';
         if (q1P) q1P.textContent = '「つぎは『あたらしくあるね！』に何がいれられるかなぁ？」';
-        if (q1Btn) q1Btn.textContent = '🌷 できた！右枠へカード追加';
-        if (q2K) q2K.textContent = '② 環境・工夫の作戦会議';
-        if (q2P) q2P.textContent = '「どうすると、◇◇が入ってくるかな？」';
-        if (q3K) q3K.textContent = '③ 付箋のお引越し';
+        if (q1Btn) q1Btn.textContent = k ? '🌷 できた！みぎの わくへ ついか' : '🌷 できた！右枠へカード追加';
+        if (q2K) q2K.textContent = k ? '② やりやすくする さくせんかいぎ' : '② やりやすくする作戦会議';
+        if (q2P) q2P.textContent = `「どうすると、${q1Target}が入ってくるかな？」`;
+        if (q3K) q3K.textContent = k ? '③「いつも」への おひっこし もくひょう' : '③「いつも」へのお引越し目標';
         if (q3P) q3P.textContent = '「どれが『いつも“ある”ね！』に入ると嬉しい？」';
       }
     }
 
     function renderHeartChips() {
       const rec = currentRecord();
-      document.getElementById('heartChipList').innerHTML = HEART_CHIPS.map(name => `
-        <button type="button" class="heart-chip ${rec.heartName === name ? 'active' : ''}" onclick="selectHeartChip('${name}')">${name}</button>
-      `).join('');
+      const k = appState.kidsMode;
+      document.getElementById('heartChipList').innerHTML = HEART_CHIPS.map(item => {
+        const disp = k ? item.kana : item.text;
+        const isActive = rec.heartName === item.text || rec.heartName === item.kana;
+        return `<button type="button" class="heart-chip ${isActive ? 'active' : ''}" onclick="selectHeartChip('${disp}')">${disp}</button>`;
+      }).join('');
     }
 
     function renderFlowerGarden() {
@@ -4085,8 +4554,8 @@
               ? (k ? `${placeA}で みつけた カードを ここに はろう！` : `${placeA}で見つけた「ある（できた・やろうとしている）」をここに貼ります`)
               : (k ? `${placeB}で みつけた カードを ここに はろう！` : `${placeB}で見つけた「ある（できた・やろうとしている）」をここに貼ります`))
           : (zone === 'AA'
-              ? (k ? 'まえから ずっとできている カードを ここに はろう！' : '以前からずっと続けている良さ・強み【AA】をここに貼ります')
-              : (k ? 'あたらしく できた カードを ここに はろう！' : '新しくできるようになった行動・チャレンジ【NA】をここに貼ります'));
+              ? (k ? 'まえから ずっとできている カードを ここに はろう！' : 'まえからずっと続けている良さ・強みをここに貼ります')
+              : (k ? 'あたらしく できた カードを ここに はろう！' : '新しくできるようになった行動・チャレンジをここに貼ります'));
         stack.innerHTML = `
           <div class="empty-hint">
             <div style="font-size:26px;margin-bottom:4px;">${emptyIcon}</div>
@@ -4113,7 +4582,7 @@
         }
         if (c.foundDate) metaChips.push(`<span class="card-meta-chip">📅 ${escapeHtml(c.foundDate)}</span>`);
         if (!placeMode && zone === 'AA' && c.movedToAADate) {
-          metaChips.push(`<span class="card-meta-chip moved">🏡 お引越し記念 (${escapeHtml(c.movedToAADate)})</span>`);
+          metaChips.push(`<span class="card-meta-chip moved">🏡 ${k ? 'おひっこし きねん' : 'お引越し記念'} (${escapeHtml(c.movedToAADate)})</span>`);
         }
         const metaHtml = metaChips.length > 0 ? `<div class="card-meta-row">${metaChips.join('')}</div>` : '';
         const memoHtml = c.memo
@@ -4129,8 +4598,8 @@
               : `<button type="button" class="card-mini-btn" onclick="moveCardZone('${c.id}', 'NA')">➡️ ${k ? 'あたらしくへ' : 'あたらしくへ戻す'}</button>`);
 
         const editBtnLabel = placeMode
-          ? (k ? '✏️ あんしんメモ' : '✏️ あんしんメモ')
-          : '✏️ なおす・メモ';
+          ? '✏️ あんしんメモ'
+          : (k ? '✏️ なおす・メモ' : '✏️ なおす・メモ');
 
         div.innerHTML = `
           <div class="placed-top clickable-memo" title="クリックで「どんなときできた？（あんしんのヒント）」をメモ" onclick="handleCardMemoClick('${c.id}')">
@@ -4236,7 +4705,36 @@
 
       document.body.classList.toggle('kids-mode', k);
       document.getElementById('btnKidsMode').classList.toggle('active', k);
-      document.getElementById('btnKidsMode').textContent = k ? '🧒 ひらがなON' : '🧒 ひらがなモード';
+      document.getElementById('btnKidsMode').textContent = k ? '🧒 ひらがなON' : '🧒 ひらがな';
+      const btnChildView = document.getElementById('btnChildView');
+      if (btnChildView) {
+        btnChildView.classList.toggle('active', childViewMode);
+        btnChildView.textContent = childViewMode
+          ? (k ? '✏️ もどる' : '✏️ 編集にもどる')
+          : (k ? '👀 いっしょに見る' : '👀 子どもと見る');
+      }
+      const btnPrintTop = document.getElementById('btnPrintTop');
+      if (btnPrintTop) btnPrintTop.textContent = k ? '🖨️ いんさつ' : '🖨️ 印刷';
+      const btnRules = document.getElementById('btnRules');
+      if (btnRules) btnRules.textContent = k ? '📖 4つの ルール' : '📖 4つのルール';
+      const rulesChipsWrap = document.getElementById('rulesChipsWrap');
+      if (rulesChipsWrap) {
+        rulesChipsWrap.innerHTML = k
+          ? `<span class="rule-chip c1"><span class="rnum">1</span>おにんぎょうさん ルール</span>
+             <span class="rule-chip c2"><span class="rnum">2</span>「だけど」は ナシ！</span>
+             <span class="rule-chip c3"><span class="rnum">3</span>ハート はっけん ルール</span>
+             <span class="rule-chip c4"><span class="rnum">4</span>じぶんで えらぶ</span>`
+          : `<span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（生きた行動だけ）</span>
+             <span class="rule-chip c2"><span class="rnum">2</span>「だけど」はナシ！（100%喜ぶ）</span>
+             <span class="rule-chip c3"><span class="rnum">3</span>ハート発見ルール（素敵な心に名前）</span>
+             <span class="rule-chip c4"><span class="rnum">4</span>じぶんで選ぶ（自己決定）</span>`;
+      }
+      const btnRulesMore = document.getElementById('btnRulesMore');
+      if (btnRulesMore) btnRulesMore.textContent = k ? '💡 くわしく みる' : '💡 くわしく見る';
+      const uiPaletteTitle = document.getElementById('uiPaletteTitle');
+      if (uiPaletteTitle) uiPaletteTitle.textContent = k ? '🃏 いいところ カード（44まい）' : '🃏 「ある（生きた行動）」カード（44枚）';
+      const btnMobileOpenPalette = document.getElementById('btnMobileOpenPalette');
+      if (btnMobileOpenPalette) btnMobileOpenPalette.textContent = k ? '🃏 ＋ カードを えらぶ・つくる' : '🃏 ＋ カードをえらぶ・つくる';
       document.getElementById('uiAppTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
       document.getElementById('uiBoardTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
       document.getElementById('uiHeartTitle').textContent = k ? '💖 すてきな こころ（ハート）に なまえを つけよう！' : '💖 ハート発見ルール：素敵な心に名前をつけよう！';
@@ -4266,14 +4764,24 @@
       checkDakedoMessage(rec.feedbackMsg || '');
       updateSoundBtn();
       updateUndoBtn();
+      syncMobileMenuButtons();
 
       justMovedId = null;
     }
 
     // Hide portal link if opened directly from file:// inside standalone folder
-    if (location.protocol === 'file:' && !location.pathname.includes('04_iPad')) {
+    if (location.protocol === 'file:' && !location.pathname.includes('04_iPad') && !location.pathname.includes('ipad-pwa') && !location.pathname.includes('Phase')) {
       const back = document.getElementById('portalBackLink');
       if (back) back.style.display = 'none';
+      const mBack = document.getElementById('mPortalBackLink');
+      if (mBack) mBack.style.display = 'none';
+    }
+
+    // Register Service Worker for offline PWA support even when opened via direct URL
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     renderAll();

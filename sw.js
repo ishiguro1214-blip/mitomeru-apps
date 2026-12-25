@@ -1,19 +1,11 @@
-/* Service Worker for 認める指導・実践アプリセット (100% Offline PWA) */
-const CACHE_NAME = 'mitomeru-ipad-pwa-2026.12.17-v23';
+/* Service Worker for 認める指導・実践アプリセット (Phase 1: あるある発見ボード公開版) */
+const CACHE_NAME = 'mitomeru-ipad-pwa-2026.12.25-v25-phase1b';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./triangle-school.html",
-  "./triangle-nursery.html",
-  "./arunai-school.html",
-  "./arunai-kids.html",
   "./aruaru-board.html",
-  "./guide-triangle-school.html",
-  "./guide-triangle-nursery.html",
-  "./guide-triangle-theory.html",
-  "./guide-arunai-school.html",
-  "./guide-arunai-kids.html",
+  "./aruaru-board-sheet.pdf",
   "./ipad-setup-guide.html",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
