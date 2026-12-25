@@ -1,5 +1,5 @@
 /* Service Worker for 認める指導・実践アプリセット (Phase 1: あるある発見ボード公開版) */
-const CACHE_NAME = 'mitomeru-ipad-pwa-2026.12.25-v25-phase1d';
+const CACHE_NAME = 'mitomeru-ipad-pwa-2026.12.25-v25-phase1e';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
