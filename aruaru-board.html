@@ -2265,7 +2265,7 @@
     <!-- 4 Rules Ribbon -->
     <section class="rules-ribbon" aria-label="あるある発見ボード 4つのルール">
       <div class="rules-chips" id="rulesChipsWrap">
-        <span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（生きた行動だけ）</span>
+        <span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（うごきのある「〜した」行動だけ）</span>
         <span class="rule-chip c2"><span class="rnum">2</span>「だけど」はナシ！（100%喜ぶ）</span>
         <span class="rule-chip c3"><span class="rnum">3</span>ハート発見ルール（素敵な心に名前）</span>
         <span class="rule-chip c4"><span class="rnum">4</span>じぶんで選ぶ（自己決定）</span>
@@ -2385,7 +2385,7 @@
       <div id="paletteBackdrop" class="palette-backdrop" onclick="closeMobilePalette()"></div>
       <aside class="palette-shell" id="paletteShell">
         <div class="palette-head">
-          <h2 id="uiPaletteTitle">🃏 「ある（生きた行動）」カード</h2>
+          <h2 id="uiPaletteTitle">🃏 うごきのある「〜した」行動カード</h2>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="desktop-only-inline" style="font-size:11px;font-weight:800;color:#78716c;">タップ or 長押しドラッグ</span>
             <button type="button" class="palette-close-btn" onclick="closeMobilePalette()">✓ ボードを見る</button>
@@ -2498,7 +2498,7 @@
       </p>
       <div class="rule-detail-grid">
         <div class="rule-card">
-          <strong>① お人形さんルール（生きた行動だけ）</strong>
+          <strong>① お人形さんルール（うごきのある「〜した」行動だけ）</strong>
           お人形さんでもできること（ただ動かない・声を出さない）はカウントしません。子どもが生きて主体的に行った肯定的な行動を貼ります。
         </div>
         <div class="rule-card">
@@ -2523,7 +2523,7 @@
           ・「静かに座っていた」
         </div>
         <div class="doll-ok">
-          <strong style="color:#15803d;display:block;margin-bottom:4px;">◎ OK記述（生きた事実＝A）</strong>
+          <strong style="color:#15803d;display:block;margin-bottom:4px;">◎ OK記述（うごきのある「〜した」行動＝A）</strong>
           ・「10分間、自席で先生の絵カードを見ることができた」<br />
           ・「好きな図鑑のページを集中してめくった」<br />
           ・「泣いているお友だちにティッシュを渡した」
@@ -2588,7 +2588,7 @@
       </div>
       <div class="edit-form-grid">
         <div>
-          <label class="edit-label" for="editCardText">カードの言葉（生きた行動）</label>
+          <label class="edit-label" for="editCardText">カードの言葉（うごきのある「〜した」行動）</label>
           <div class="creator-row">
             <select id="editCardEmoji" class="emoji-select" aria-label="アイコン">
               <option value="🌟">🌟</option><option value="💖">💖</option><option value="🌱">🌱</option>
@@ -3224,7 +3224,7 @@
        3. Doll Test Checker (Slide 6: Living Action vs Static/Negative)
        ========================================================================= */
     const DOLL_NG_PATTERNS = [
-      { re: /(しない|しなかった|なかった|出さない|出さなかった|歩かない|歩かなかった|騒がない|騒がなかった|泣かない|泣かなかった|怒らない|怒らなかった)/, hint: '「〜しない／〜なかった」はお人形さんでもできてしまいます。代わりに「お話を聴いた」「自分の席で図鑑を見た」など<strong>生きた行動</strong>で書いてみましょう！' },
+      { re: /(しない|しなかった|なかった|出さない|出さなかった|歩かない|歩かなかった|騒がない|騒がなかった|泣かない|泣かなかった|怒らない|怒らなかった)/, hint: '「〜しない／〜なかった」はお人形さんでもできてしまいます。代わりに「お話を聴いた」「自分の席で図鑑を見た」など<strong>うごきのある「〜した」行動</strong>で書いてみましょう！' },
       { re: /(静かに座って|だまって座って|じっと座って|おとなしくして|動かずに)/, hint: '「静かに座っていた」だけだとお人形さんでもできます。「先生の絵カードを見ていた」「うなずいて聴いていた」など<strong>主体的な姿</strong>に言い換えるとさらに素敵です！' }
     ];
 
@@ -4297,7 +4297,7 @@
           ` : ''}
 
           <div class="a4-foot">
-            <span>4つのルール：①お人形さんルール（生きた行動だけ）　②「だけど」はナシ！（100%喜ぶ）　③ハート発見ルール　④じぶんで選ぶ</span>
+            <span>4つのルール：①お人形さんルール（うごきのある「〜した」行動だけ）　②「だけど」はナシ！（100%喜ぶ）　③ハート発見ルール　④じぶんで選ぶ</span>
             <span>桜美林大学　石黒康夫</span>
           </div>
         </div>
@@ -4724,7 +4724,7 @@
              <span class="rule-chip c2"><span class="rnum">2</span>「だけど」は ナシ！</span>
              <span class="rule-chip c3"><span class="rnum">3</span>ハート はっけん ルール</span>
              <span class="rule-chip c4"><span class="rnum">4</span>じぶんで えらぶ</span>`
-          : `<span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（生きた行動だけ）</span>
+          : `<span class="rule-chip c1"><span class="rnum">1</span>お人形さんルール（うごきのある「〜した」行動だけ）</span>
              <span class="rule-chip c2"><span class="rnum">2</span>「だけど」はナシ！（100%喜ぶ）</span>
              <span class="rule-chip c3"><span class="rnum">3</span>ハート発見ルール（素敵な心に名前）</span>
              <span class="rule-chip c4"><span class="rnum">4</span>じぶんで選ぶ（自己決定）</span>`;
@@ -4732,7 +4732,7 @@
       const btnRulesMore = document.getElementById('btnRulesMore');
       if (btnRulesMore) btnRulesMore.textContent = k ? '💡 くわしく みる' : '💡 くわしく見る';
       const uiPaletteTitle = document.getElementById('uiPaletteTitle');
-      if (uiPaletteTitle) uiPaletteTitle.textContent = k ? '🃏 いいところ カード（44まい）' : '🃏 「ある（生きた行動）」カード（44枚）';
+      if (uiPaletteTitle) uiPaletteTitle.textContent = k ? '🃏 いいところ カード（44まい）' : '🃏 うごきのある「〜した」行動カード（44枚）';
       const btnMobileOpenPalette = document.getElementById('btnMobileOpenPalette');
       if (btnMobileOpenPalette) btnMobileOpenPalette.textContent = k ? '🃏 ＋ カードを えらぶ・つくる' : '🃏 ＋ カードをえらぶ・つくる';
       document.getElementById('uiAppTitle').textContent = k ? 'あるある はっけんボード' : 'あるある発見ボード';
